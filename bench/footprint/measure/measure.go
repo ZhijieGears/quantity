@@ -37,12 +37,12 @@ func Run(each func(c map[string]any), files ...string) {
 			}()
 		}
 	}
+	all = nil
 	runtime.GC()
 	runtime.GC()
 	var m runtime.MemStats
 	runtime.ReadMemStats(&m)
 	fmt.Printf("heap_bytes %d\n", m.HeapAlloc)
-	runtime.KeepAlive(all)
 	runtime.KeepAlive(each)
 }
 
