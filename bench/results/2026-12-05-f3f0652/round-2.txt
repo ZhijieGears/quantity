@@ -1,0 +1,107 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit f3f0652; 2026-12-05T07:12:46Z
+# parts: 数值修约, 单位换算, 数字的读法, 按比例分摊, 按币种的小数位舍入, 按汇率换算; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/quantity/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkQuantity/数值修约/c0-12              	   26875	       127.1 B/value	         2.740 allocs/value	       303.6 cpu-ns/value	       265.1 ns/value
+BenchmarkQuantity/数值修约/c0-12              	   27614	       127.1 B/value	         2.740 allocs/value	       312.4 cpu-ns/value	       270.2 ns/value
+BenchmarkQuantity/数值修约/c0-12              	   23475	       127.2 B/value	         2.740 allocs/value	       327.2 cpu-ns/value	       282.0 ns/value
+BenchmarkQuantity/数值修约/c0-12              	   26031	       127.1 B/value	         2.740 allocs/value	       316.5 cpu-ns/value	       272.7 ns/value
+BenchmarkQuantity/数值修约/c0-12              	   27171	       127.1 B/value	         2.740 allocs/value	       305.0 cpu-ns/value	       265.5 ns/value
+BenchmarkQuantity/数值修约/c1-12              	   19046	       183.0 B/value	         7.516 allocs/value	       433.5 cpu-ns/value	       375.7 ns/value
+BenchmarkQuantity/数值修约/c1-12              	   19098	       183.0 B/value	         7.516 allocs/value	       436.7 cpu-ns/value	       375.2 ns/value
+BenchmarkQuantity/数值修约/c1-12              	   18436	       183.0 B/value	         7.516 allocs/value	       443.4 cpu-ns/value	       382.4 ns/value
+BenchmarkQuantity/数值修约/c1-12              	   18888	       183.0 B/value	         7.516 allocs/value	       433.7 cpu-ns/value	       372.3 ns/value
+BenchmarkQuantity/数值修约/c1-12              	   16716	       183.0 B/value	         7.516 allocs/value	       483.4 cpu-ns/value	       415.1 ns/value
+BenchmarkQuantity/数值修约/c2-12              	    3098	      2317 B/value	         9.345 allocs/value	      3249 cpu-ns/value	      2360 ns/value
+BenchmarkQuantity/数值修约/c2-12              	    3277	      2317 B/value	         9.345 allocs/value	      3212 cpu-ns/value	      2309 ns/value
+BenchmarkQuantity/数值修约/c2-12              	    2970	      2318 B/value	         9.346 allocs/value	      3234 cpu-ns/value	      2328 ns/value
+BenchmarkQuantity/数值修约/c2-12              	    2710	      2318 B/value	         9.346 allocs/value	      3318 cpu-ns/value	      2415 ns/value
+BenchmarkQuantity/数值修约/c2-12              	    2668	      2317 B/value	         9.346 allocs/value	      3471 cpu-ns/value	      2522 ns/value
+BenchmarkQuantity/数值修约/c3-12              	   42696	        24.38 B/value	         0.8582 allocs/value	       175.4 cpu-ns/value	       166.2 ns/value
+BenchmarkQuantity/数值修约/c3-12              	   42148	        24.37 B/value	         0.8582 allocs/value	       175.2 cpu-ns/value	       166.4 ns/value
+BenchmarkQuantity/数值修约/c3-12              	   41128	        24.37 B/value	         0.8581 allocs/value	       181.3 cpu-ns/value	       171.8 ns/value
+BenchmarkQuantity/数值修约/c3-12              	   37035	        24.37 B/value	         0.8582 allocs/value	       186.1 cpu-ns/value	       176.5 ns/value
+BenchmarkQuantity/数值修约/c3-12              	   42283	        24.38 B/value	         0.8582 allocs/value	       177.5 cpu-ns/value	       168.0 ns/value
+BenchmarkQuantity/单位换算/c0-12              	    9674	       368.2 B/value	        15.28 allocs/value	      1018 cpu-ns/value	       875.1 ns/value
+BenchmarkQuantity/单位换算/c0-12              	   10000	       368.2 B/value	        15.28 allocs/value	      1009 cpu-ns/value	       868.0 ns/value
+BenchmarkQuantity/单位换算/c0-12              	   11618	       368.2 B/value	        15.28 allocs/value	       988.8 cpu-ns/value	       848.7 ns/value
+BenchmarkQuantity/单位换算/c0-12              	   10000	       368.2 B/value	        15.28 allocs/value	       993.3 cpu-ns/value	       847.1 ns/value
+BenchmarkQuantity/单位换算/c0-12              	   10000	       368.2 B/value	        15.28 allocs/value	      1003 cpu-ns/value	       865.6 ns/value
+BenchmarkQuantity/单位换算/c1-12              	   55648	        18.62 B/value	         0.9672 allocs/value	       187.5 cpu-ns/value	       178.9 ns/value
+BenchmarkQuantity/单位换算/c1-12              	   55340	        18.62 B/value	         0.9672 allocs/value	       185.4 cpu-ns/value	       177.0 ns/value
+BenchmarkQuantity/单位换算/c1-12              	   57369	        18.62 B/value	         0.9672 allocs/value	       179.7 cpu-ns/value	       171.4 ns/value
+BenchmarkQuantity/单位换算/c1-12              	   55615	        18.62 B/value	         0.9672 allocs/value	       181.4 cpu-ns/value	       173.4 ns/value
+BenchmarkQuantity/单位换算/c1-12              	   56833	        18.62 B/value	         0.9672 allocs/value	       179.5 cpu-ns/value	       171.5 ns/value
+BenchmarkQuantity/单位换算/c2-12              	     478	     15926 B/value	       415.9 allocs/value	     27152 cpu-ns/value	     20760 ns/value
+BenchmarkQuantity/单位换算/c2-12              	     465	     15907 B/value	       415.4 allocs/value	     29085 cpu-ns/value	     22082 ns/value
+BenchmarkQuantity/单位换算/c2-12              	     478	     15905 B/value	       415.3 allocs/value	     27931 cpu-ns/value	     21355 ns/value
+BenchmarkQuantity/单位换算/c2-12              	     459	     15899 B/value	       415.2 allocs/value	     28193 cpu-ns/value	     21500 ns/value
+BenchmarkQuantity/单位换算/c2-12              	     460	     15916 B/value	       415.6 allocs/value	     27326 cpu-ns/value	     20818 ns/value
+BenchmarkQuantity/数字的读法/c0-12             	     952	       206.1 B/value	         7.779 allocs/value	       687.9 cpu-ns/value	       551.0 ns/value
+BenchmarkQuantity/数字的读法/c0-12             	    1028	       206.1 B/value	         7.779 allocs/value	       689.7 cpu-ns/value	       552.6 ns/value
+BenchmarkQuantity/数字的读法/c0-12             	    1070	       206.1 B/value	         7.779 allocs/value	       681.9 cpu-ns/value	       547.1 ns/value
+BenchmarkQuantity/数字的读法/c0-12             	     925	       206.1 B/value	         7.779 allocs/value	       705.8 cpu-ns/value	       571.9 ns/value
+BenchmarkQuantity/数字的读法/c0-12             	     859	       206.1 B/value	         7.779 allocs/value	       747.8 cpu-ns/value	       603.9 ns/value
+BenchmarkQuantity/数字的读法/c1-12             	    7153	        14.56 B/value	         0.5371 allocs/value	        90.70 cpu-ns/value	        79.72 ns/value
+BenchmarkQuantity/数字的读法/c1-12             	    7378	        14.56 B/value	         0.5371 allocs/value	        86.25 cpu-ns/value	        75.69 ns/value
+BenchmarkQuantity/数字的读法/c1-12             	    7656	        14.56 B/value	         0.5371 allocs/value	        85.66 cpu-ns/value	        75.06 ns/value
+BenchmarkQuantity/数字的读法/c1-12             	    7651	        14.56 B/value	         0.5371 allocs/value	        86.77 cpu-ns/value	        76.19 ns/value
+BenchmarkQuantity/数字的读法/c1-12             	    6891	        14.56 B/value	         0.5371 allocs/value	        85.62 cpu-ns/value	        75.05 ns/value
+BenchmarkQuantity/数字的读法/c2-12             	    8163	        22.21 B/value	         1.098 allocs/value	        83.96 cpu-ns/value	        68.68 ns/value
+BenchmarkQuantity/数字的读法/c2-12             	    7510	        22.21 B/value	         1.098 allocs/value	        84.39 cpu-ns/value	        69.70 ns/value
+BenchmarkQuantity/数字的读法/c2-12             	    7335	        22.21 B/value	         1.098 allocs/value	        87.58 cpu-ns/value	        72.38 ns/value
+BenchmarkQuantity/数字的读法/c2-12             	    8139	        22.21 B/value	         1.098 allocs/value	        86.73 cpu-ns/value	        71.10 ns/value
+BenchmarkQuantity/数字的读法/c2-12             	    6681	        22.21 B/value	         1.098 allocs/value	        87.56 cpu-ns/value	        72.18 ns/value
+BenchmarkQuantity/按比例分摊/c0-12             	  209005	       451.0 B/value	        14.50 allocs/value	       998.2 cpu-ns/value	       703.8 ns/value
+BenchmarkQuantity/按比例分摊/c0-12             	  212913	       451.0 B/value	        14.50 allocs/value	      1007 cpu-ns/value	       714.5 ns/value
+BenchmarkQuantity/按比例分摊/c0-12             	  199128	       451.0 B/value	        14.50 allocs/value	       997.4 cpu-ns/value	       708.7 ns/value
+BenchmarkQuantity/按比例分摊/c0-12             	  210510	       451.0 B/value	        14.50 allocs/value	      1007 cpu-ns/value	       710.7 ns/value
+BenchmarkQuantity/按比例分摊/c0-12             	  215674	       451.0 B/value	        14.50 allocs/value	      1050 cpu-ns/value	       740.6 ns/value
+BenchmarkQuantity/按比例分摊/c1-12             	  260470	       290.1 B/value	         7.126 allocs/value	       762.6 cpu-ns/value	       555.6 ns/value
+BenchmarkQuantity/按比例分摊/c1-12             	  287986	       290.1 B/value	         7.126 allocs/value	       744.3 cpu-ns/value	       548.0 ns/value
+BenchmarkQuantity/按比例分摊/c1-12             	  281768	       290.1 B/value	         7.126 allocs/value	       740.6 cpu-ns/value	       547.5 ns/value
+BenchmarkQuantity/按比例分摊/c1-12             	  251911	       290.1 B/value	         7.126 allocs/value	       757.0 cpu-ns/value	       559.6 ns/value
+BenchmarkQuantity/按比例分摊/c1-12             	  279496	       290.1 B/value	         7.126 allocs/value	       738.6 cpu-ns/value	       547.7 ns/value
+BenchmarkQuantity/按比例分摊/c2-12             	  116173	       649.0 B/value	        42.00 allocs/value	      1629 cpu-ns/value	      1211 ns/value
+BenchmarkQuantity/按比例分摊/c2-12             	  129045	       649.0 B/value	        42.00 allocs/value	      1640 cpu-ns/value	      1215 ns/value
+BenchmarkQuantity/按比例分摊/c2-12             	  108738	       649.0 B/value	        42.00 allocs/value	      1743 cpu-ns/value	      1285 ns/value
+BenchmarkQuantity/按比例分摊/c2-12             	  122966	       649.0 B/value	        42.00 allocs/value	      1738 cpu-ns/value	      1288 ns/value
+BenchmarkQuantity/按比例分摊/c2-12             	  125956	       649.0 B/value	        42.00 allocs/value	      1636 cpu-ns/value	      1223 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c0-12                        	  259924	        88.00 B/value	         5.273 allocs/value	       473.7 cpu-ns/value	       417.6 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c0-12                        	  258100	        88.00 B/value	         5.273 allocs/value	       487.5 cpu-ns/value	       431.1 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c0-12                        	  254912	        88.00 B/value	         5.273 allocs/value	       476.5 cpu-ns/value	       419.7 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c0-12                        	  246626	        88.00 B/value	         5.273 allocs/value	       494.3 cpu-ns/value	       433.9 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c0-12                        	  241158	        88.00 B/value	         5.273 allocs/value	       495.4 cpu-ns/value	       435.3 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c1-12                        	  341364	        45.84 B/value	         3.091 allocs/value	       349.6 cpu-ns/value	       317.9 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c1-12                        	  315091	        45.84 B/value	         3.091 allocs/value	       355.8 cpu-ns/value	       324.0 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c1-12                        	  339400	        45.84 B/value	         3.091 allocs/value	       341.8 cpu-ns/value	       310.2 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c1-12                        	  343550	        45.84 B/value	         3.091 allocs/value	       341.9 cpu-ns/value	       310.5 ns/value
+BenchmarkQuantity/按币种的小数位舍入/c1-12                        	  328605	        45.84 B/value	         3.091 allocs/value	       342.2 cpu-ns/value	       310.5 ns/value
+BenchmarkQuantity/按汇率换算/c0-12                            	  189397	       136.0 B/value	         7.200 allocs/value	       733.5 cpu-ns/value	       640.0 ns/value
+BenchmarkQuantity/按汇率换算/c0-12                            	  184453	       136.0 B/value	         7.200 allocs/value	       766.7 cpu-ns/value	       670.9 ns/value
+BenchmarkQuantity/按汇率换算/c0-12                            	  181444	       136.0 B/value	         7.200 allocs/value	       717.2 cpu-ns/value	       627.2 ns/value
+BenchmarkQuantity/按汇率换算/c0-12                            	  184606	       136.0 B/value	         7.200 allocs/value	       705.4 cpu-ns/value	       617.2 ns/value
+BenchmarkQuantity/按汇率换算/c0-12                            	  188396	       136.0 B/value	         7.200 allocs/value	       710.8 cpu-ns/value	       623.0 ns/value
+BenchmarkQuantity/按汇率换算/c1-12                            	  257280	        55.22 B/value	         3.300 allocs/value	       490.8 cpu-ns/value	       453.2 ns/value
+BenchmarkQuantity/按汇率换算/c1-12                            	  241728	        55.23 B/value	         3.300 allocs/value	       494.3 cpu-ns/value	       456.1 ns/value
+BenchmarkQuantity/按汇率换算/c1-12                            	  248178	        55.23 B/value	         3.300 allocs/value	       488.1 cpu-ns/value	       448.4 ns/value
+BenchmarkQuantity/按汇率换算/c1-12                            	  235780	        55.22 B/value	         3.300 allocs/value	       492.2 cpu-ns/value	       455.2 ns/value
+BenchmarkQuantity/按汇率换算/c1-12                            	  245431	        55.23 B/value	         3.300 allocs/value	       501.5 cpu-ns/value	       461.5 ns/value
+PASS
+ok  	github.com/ZhijieGears/quantity/bench/compare	100.042s
+footprint baseline heap_bytes 490744
+footprint own heap_bytes 4443472
+footprint shopspring heap_bytes 513344
+footprint apd heap_bytes 577192
+footprint govalues heap_bytes 546792
+footprint martinlindhe-unit heap_bytes 512760
+footprint go-units heap_bytes 860704
+footprint number-to-words heap_bytes 545192
+footprint num2words heap_bytes 534984
+footprint bojanz-currency heap_bytes 582984
+footprint go-money heap_bytes 539496
+# other programs used 1.34 cores during the round (limit 12.00)
