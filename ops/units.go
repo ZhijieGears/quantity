@@ -8,14 +8,10 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
 	"github.com/ZhijieGears/quantity/gen"
 )
-
-type UnitRow struct {
-	ID, Base, Factor, Offset string
-	Prefix, Approximate      bool
-	Special                  bool
-}
 
 type simpleUnit struct {
 	factor  *big.Rat
@@ -26,51 +22,110 @@ type simpleUnit struct {
 }
 
 type Units struct {
-	simple   map[string]*simpleUnit
-	prefixes map[string]*big.Rat
+	p        *datapack.Pack
+	prefixes []string
 	longest  int
 	mu       sync.RWMutex
+	simple   map[string]*simpleUnit
+	prefix   map[string]*big.Rat
 	cache    map[string]*Compound
 }
 
 const cacheSize = 4096
 
-func NewUnits(rows []UnitRow) (*Units, error) {
-	u := &Units{simple: map[string]*simpleUnit{}, prefixes: map[string]*big.Rat{}, cache: map[string]*Compound{}}
-	bases := map[string]string{}
-	for _, r := range rows {
-		f, ok := new(big.Rat).SetString(r.Factor)
-		if !ok {
-			return nil, fmt.Errorf("unit %s: factor %q", r.ID, r.Factor)
-		}
-		if r.Prefix {
-			u.prefixes[r.ID] = f
+func NewUnits(p *datapack.Pack) (*Units, error) {
+	u := &Units{p: p, simple: map[string]*simpleUnit{}, prefix: map[string]*big.Rat{}, cache: map[string]*Compound{}}
+	var ids []string
+	for r := range p.Rows() {
+		id := p.Value(r, "id")
+		if p.Value(r, "kind") == "prefix" {
+			u.prefixes = append(u.prefixes, id)
 			continue
 		}
-		s := &simpleUnit{factor: f, approx: r.Approximate, special: r.Special}
-		if r.Offset != "" {
-			if s.offset, ok = new(big.Rat).SetString(r.Offset); !ok {
-				return nil, fmt.Errorf("unit %s: offset %q", r.ID, r.Offset)
-			}
-		}
-		if r.Base == r.ID {
-			s.dims = map[string]int{r.ID: 1}
-		}
-		u.simple[r.ID] = s
-		bases[r.ID] = r.Base
-		u.longest = max(u.longest, strings.Count(r.ID, "-")+1)
+		ids = append(ids, id)
+		u.longest = max(u.longest, strings.Count(id, "-")+1)
 	}
-	for id, base := range bases {
-		if u.simple[id].dims != nil {
-			continue
+	for _, id := range u.prefixes {
+		if _, err := u.prefixFactor(id); err != nil {
+			return nil, err
 		}
+	}
+	for _, id := range ids {
+		if _, err := u.build(id); err != nil {
+			return nil, err
+		}
+	}
+	clear(u.simple)
+	clear(u.prefix)
+	return u, nil
+}
+
+func (u *Units) row(id string) (int, bool) {
+	var buf [1]int
+	rows := u.p.Find("id", id, buf[:0])
+	if len(rows) == 0 {
+		return 0, false
+	}
+	return rows[0], true
+}
+
+func (u *Units) prefixFactor(id string) (*big.Rat, error) {
+	u.mu.RLock()
+	f, ok := u.prefix[id]
+	u.mu.RUnlock()
+	if ok {
+		return f, nil
+	}
+	r, _ := u.row(id)
+	f, ok = new(big.Rat).SetString(u.p.Value(r, "factor"))
+	if !ok {
+		return nil, fmt.Errorf("prefix %s: factor %q", id, u.p.Value(r, "factor"))
+	}
+	u.mu.Lock()
+	u.prefix[id] = f
+	u.mu.Unlock()
+	return f, nil
+}
+
+func (u *Units) unit(id string) *simpleUnit {
+	u.mu.RLock()
+	s, ok := u.simple[id]
+	u.mu.RUnlock()
+	if ok {
+		return s
+	}
+	s, _ = u.build(id)
+	return s
+}
+
+func (u *Units) build(id string) (*simpleUnit, error) {
+	r, ok := u.row(id)
+	if !ok || u.p.Value(r, "kind") == "prefix" {
+		return nil, nil
+	}
+	factor, offset := u.p.Value(r, "factor"), u.p.Value(r, "offset")
+	s := &simpleUnit{approx: u.p.Value(r, "approximate") != "", special: u.p.Value(r, "special") != ""}
+	if s.factor, ok = new(big.Rat).SetString(factor); !ok {
+		return nil, fmt.Errorf("unit %s: factor %q", id, factor)
+	}
+	if offset != "" {
+		if s.offset, ok = new(big.Rat).SetString(offset); !ok {
+			return nil, fmt.Errorf("unit %s: offset %q", id, offset)
+		}
+	}
+	if base := u.p.Value(r, "base"); base == id {
+		s.dims = map[string]int{id: 1}
+	} else {
 		c, p := u.parse(base)
 		if p != "" || c.factor.Cmp(big.NewRat(1, 1)) != 0 {
 			return nil, fmt.Errorf("unit %s: base unit %s is not a product of base units", id, base)
 		}
-		u.simple[id].dims = c.dims
+		s.dims = c.dims
 	}
-	return u, nil
+	u.mu.Lock()
+	u.simple[id] = s
+	u.mu.Unlock()
+	return s, nil
 }
 
 type Compound struct {
@@ -185,12 +240,13 @@ func unitConstant(t string) (*big.Rat, bool) {
 func (u *Units) simpleAt(tokens []string) (*simpleUnit, *big.Rat, int) {
 	for n := min(len(tokens), u.longest); n > 0; n-- {
 		name := strings.Join(tokens[:n], "-")
-		if s, ok := u.simple[name]; ok {
+		if s := u.unit(name); s != nil {
 			return s, nil, n
 		}
-		for p, f := range u.prefixes {
+		for _, p := range u.prefixes {
 			if rest, ok := strings.CutPrefix(name, p); ok {
-				if s, ok := u.simple[rest]; ok {
+				if s := u.unit(rest); s != nil {
+					f, _ := u.prefixFactor(p)
 					return s, f, n
 				}
 			}
@@ -257,11 +313,23 @@ func (q Quantity) in(c *Compound) (*big.Rat, gen.ValueProblem) {
 }
 
 func decimalRat(d *Decimal) *big.Rat {
-	r := new(big.Rat).SetInt(&d.coef)
 	if d.exp >= 0 {
-		return r.Mul(r, new(big.Rat).SetInt(pow10(d.exp)))
+		n := new(big.Int).Mul(&d.coef, pow10(d.exp))
+		return new(big.Rat).SetInt(n)
 	}
-	return r.Quo(r, new(big.Rat).SetInt(pow10(-d.exp)))
+	return new(big.Rat).SetFrac(new(big.Int).Set(&d.coef), pow10(-d.exp))
+}
+
+func scaled(d *Decimal, from, to *big.Rat) *big.Rat {
+	num := new(big.Int).Mul(&d.coef, from.Num())
+	num.Mul(num, to.Denom())
+	den := new(big.Int).Mul(from.Denom(), to.Num())
+	if d.exp >= 0 {
+		num.Mul(num, pow10(d.exp))
+	} else {
+		den.Mul(den, pow10(-d.exp))
+	}
+	return new(big.Rat).SetFrac(num, den)
 }
 
 // Precision says how a rational result is written: at places, at significant digits, or exactly when its decimal
@@ -277,17 +345,17 @@ const defaultSignificant = 34
 func (p Precision) write(r *big.Rat) (string, bool) {
 	switch {
 	case p.Places != nil:
-		d := ratAt(r, -*p.Places, p.Mode)
-		return d.String(), new(big.Rat).Sub(decimalRat(&d), r).Sign() == 0
+		d, exact := ratAt(r, -*p.Places, p.Mode)
+		return d.String(), exact
 	case p.Significant > 0:
-		d := ratSignificant(r, p.Significant, p.Mode)
-		return d.String(), new(big.Rat).Sub(decimalRat(&d), r).Sign() == 0
+		d, exact := ratSignificant(r, p.Significant, p.Mode)
+		return d.String(), exact
 	}
 	if places, ok := terminating(r.Denom()); ok {
-		d := ratAt(r, -places, p.Mode)
+		d, _ := ratAt(r, -places, p.Mode)
 		return d.String(), true
 	}
-	d := ratSignificant(r, defaultSignificant, p.Mode)
+	d, _ := ratSignificant(r, defaultSignificant, p.Mode)
 	return d.String(), false
 }
 
@@ -309,41 +377,51 @@ func terminating(q *big.Int) (int, bool) {
 
 var bigFive = big.NewInt(5)
 
-func ratAt(r *big.Rat, exp int, mode gen.RoundingMode) Decimal {
+func ratAt(r *big.Rat, exp int, mode gen.RoundingMode) (Decimal, bool) {
 	var d Decimal
 	d.exp = exp
-	n := new(big.Int).Set(r.Num())
-	den := new(big.Int).Set(r.Denom())
+	n, den := r.Num(), r.Denom()
 	if exp < 0 {
-		n.Mul(n, pow10(-exp))
-	} else {
-		den.Mul(den, pow10(exp))
+		n = new(big.Int).Mul(n, pow10(-exp))
+	} else if exp > 0 {
+		den = new(big.Int).Mul(den, pow10(exp))
 	}
-	d.coef.Set(divRound(n, den, mode))
-	return d
+	exact := divRoundInto(&d.coef, n, den, mode)
+	return d, exact
 }
 
-func ratSignificant(r *big.Rat, sig int, mode gen.RoundingMode) Decimal {
+func decimalDigits(x *big.Int) int {
+	n := int(float64(x.BitLen()-1)*0.30102999) + 1
+	for x.CmpAbs(pow10(n)) >= 0 {
+		n++
+	}
+	return n
+}
+
+func ratSignificant(r *big.Rat, sig int, mode gen.RoundingMode) (Decimal, bool) {
 	if r.Sign() == 0 {
-		return Decimal{}
+		return Decimal{}, true
 	}
-	num := new(big.Int).Abs(r.Num())
-	e := len(absDigits(num)) - len(absDigits(r.Denom()))
-	lhs, rhs := new(big.Int).Set(num), new(big.Int).Set(r.Denom())
+	num, den := r.Num(), r.Denom()
+	e := decimalDigits(num) - decimalDigits(den)
+	var lhs, rhs big.Int
 	if e >= 0 {
-		rhs.Mul(rhs, pow10(e))
+		lhs.Abs(num)
+		rhs.Mul(den, pow10(e))
 	} else {
-		lhs.Mul(lhs, pow10(-e))
+		lhs.Mul(num, pow10(-e))
+		lhs.Abs(&lhs)
+		rhs.Set(den)
 	}
-	if lhs.Cmp(rhs) < 0 {
+	if lhs.Cmp(&rhs) < 0 {
 		e--
 	}
-	d := ratAt(r, e-sig+1, mode)
-	if len(absDigits(&d.coef)) > sig {
+	d, exact := ratAt(r, e-sig+1, mode)
+	if d.coef.CmpAbs(pow10(sig)) >= 0 {
 		d.coef.Quo(&d.coef, bigTen)
 		d.exp++
 	}
-	return d
+	return d, exact
 }
 
 func quantityProblem(p gen.ValueProblem) gen.QuantityResult {
@@ -374,6 +452,10 @@ func (u *Units) Convert(to string, p Precision, v gen.UnitValue) gen.QuantityRes
 	}
 	if from.special || target.special {
 		return quantityProblem(ProblemUnsupportedUnit)
+	}
+	if from.offset == nil && target.offset == nil && sameDims(from.dims, target.dims) {
+		s, exact := p.write(scaled(&d, from.factor, target.factor))
+		return gen.QuantityResult{Number: gen.NewOptString(s), Exact: gen.NewOptBool(exact && !from.approx && !target.approx)}
 	}
 	return u.result(toBase(decimalRat(&d), from), target, p)
 }
