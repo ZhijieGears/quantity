@@ -4,8 +4,9 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
-- Go：`github.com/ZhijieGears/quantity`；`quantity.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`quantity.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
-- 单独运行：`gear-quantity serve --data DIR` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+- Go：`github.com/ZhijieGears/quantity`；`quantity.New(dataDir, config)` 读数据包目录、实现生成的 `gen.Handler`，并给出它的加载单位（`*gearkit.Units`）；`quantity.Open(dataDir, config)` 给出 `http.Handler`。launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 单独运行：`gear-quantity serve --data DIR` 加 `--socket PATH` 或 `--port N`，`--config FILE` 给配置；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+- 加载单位：数据包 `iso4217`、`units`、`spellout-common` 与每个 `spellout-lang-<语言>`（各自连同从它读出的表），加上自己的表 `decimal`（大数的常数与 10 的幂）与 `chinese`（大写日期的读法）。默认都在启动时加载，配置的 `lazy` 列出第一次用到时才加载的（例如 `["spellout-lang-*"]`）。
 
 | 操作 | 做什么 |
 | --- | --- |
@@ -42,9 +43,10 @@
 
 | 数据包 | 来源 | 更新 |
 | --- | --- | --- |
-| `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `ops/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`，把印出的版本、大小与 sha256 写进 `gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
+| `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `ops/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`、`go run ./data/build list units dist https://github.com/ZhijieGears/quantity gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
+| `spellout` | cldr-json 48.0.0 的 `cldr-rbnf`（RBNF 规则文件）、`cldr-core`（复数规则、父区域、likely subtags、记数系统）与 `cldr-numbers-full`（各区域的数字符号），Unicode License v3 | 与 `units` 一样跟 CLDR 换版本（fetch、build、list 都换成 `spellout`），跑测试（用例来自 ICU，换版本时用同一版 CLDR 的 ICU 重新对照），打 `data/spellout/<版本>`。CLDR 的语言变了时，构建报错列出多出或缺少的语言，照着改 [`data/spellout_languages.go`](data/spellout_languages.go) |
 
-| `spellout` | cldr-json 48.0.0 的 `cldr-rbnf`（RBNF 规则文件）、`cldr-core`（复数规则、父区域、likely subtags、记数系统）与 `cldr-numbers-full`（各区域的数字符号），Unicode License v3 | 与 `units` 一样跟 CLDR 换版本：改 `data/units.go` 的版本号，`go run ./data/build fetch spellout data/spellout/sources`，再 build，把大小与 sha256 写进 `gear.yaml`，跑测试（用例来自 ICU，换版本时用同一版 CLDR 的 ICU 重新对照），打 `data/spellout/<版本>` |
+`spellout` 按语言拆开（launchpad `docs/platform/gears.md` 3.3 节）：`spellout-common` 是 root（罗马、希伯来等记数法），每种语言一个 `spellout-lang-<语言>`，放这种语言各区域的规则文件、复数规则与数字符号，连同解析它的标签要的 likely subtags 与父区域，以及它的区域退到的别的语言的区域（CLDR 48 的 parentLocales：`nb`、`nn` 退到 `no`，`hi-Latn` 退到 `en-IN`）。CLDR 48 有 330 种语言，一种语言的包 1–62 KB（`ru` 最大），全部约 0.9 MB。一次请求只打开它的语言的包：清单列了而没装的语言报 `data_missing`（503），清单里没有的语言只有 root 的规则（默认规则集报 `unsupported_locale`，`roman-upper` 这类照常）。
 
 来源存档在 `data/<数据包>/sources/`，`sources.json` 记着网址、取回日期与 sha256。
 
@@ -78,7 +80,9 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 - 按币种的小数位舍入：11/11（bojanz/currency 7，小数位是 CLDR 的）；420、431 ns（516、514），bojanz 快约 1.4 倍。
 - 按汇率换算：10/10（bojanz/currency 6）；626、627 ns（780、781），bojanz 快约 1.4 倍。
 
-常驻内存（整个 Gear 的 footprint，跑过全部部分的全部用例）：3.97、3.95 MB（第一次 20.6 MB：全部规则文本一开始就读进来，一份规则文件按不同的数字符号与复数规则编译多次）。现在规则文件、复数规则与数字符号在某个语言第一次用到时才从数据包读出、编译，每份规则文件只编译一次；单位也在第一次用到时才建。两个数据包共 0.54 MB，读入后只用一种语言时多几十 KB（en）到约 240 KB（ru，规则最多的语言之一；按编译前后的堆读数）；3.97 MB 是 90 种语言的 129 份规则文件全部编译过的情形（按堆剖析，其中约 2.9 MB 是编译好的规则）。与 lexical 的 collation、dates 一样，全部语言都建过的情形只记下、不算超出“包文件 2 倍”的目标：那些规则只在有人用到那种语言时才建。
+常驻内存（整个 Gear 的 footprint，跑过全部部分的全部用例）：3.97、3.95 MB（第一次 20.6 MB：全部规则文本一开始就读进来，一份规则文件按不同的数字符号与复数规则编译多次）。现在规则文件、复数规则与数字符号在某个语言第一次用到时才从数据包读出、编译，每份规则文件只编译一次；单位也在第一次用到时才建。只用一种语言时多几十 KB（en）到约 240 KB（ru，规则最多的语言之一；按编译前后的堆读数）；3.97 MB 是 90 种语言的 129 份规则文件全部编译过的情形（按堆剖析，其中约 2.9 MB 是编译好的规则）。与 lexical 的 collation、dates 一样，全部语言都建过的情形只记下、不算超出“包文件 2 倍”的目标：那些规则只在有人用到那种语言时才建。
+
+这些读数量在 `spellout` 按语言拆开之前（f3f0652）：拆开只改了从哪个包读规则，编译与计算没变，没有重测（launchpad `docs/platform/gears.md` 2.3 节“什么时候量”）。六个部分都已足够强（`candidates.yaml` 的 `strong`），复查时不再找新候选；中文大写与带单位的计算还没有读数。
 
 ## 版本
 
