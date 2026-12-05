@@ -4,8 +4,19 @@ functions:
     - {part: 数字的读法, status: 未开始, note: "按语言把数写成文字与读回：CLDR RBNF（cldr-json cldr-rbnf）做成数据包，对照 ICU 78"}
     - {part: 中文大写金额与票据日期, status: 未开始, country: CN, note: 按中国人民银行《正确填写票据和结算凭证的基本规定》写与读}
   "单位换算（含各地的传统单位）与带单位的计算":
-    - {part: 单位换算, status: 未开始, note: "CLDR 的单位与换算（UTS #35 第 6 部分）做成数据包，另加各地的传统单位；精确的有理数计算"}
-    - {part: 带单位的计算, status: 未开始}
+    - part: 单位换算
+      status: 进行中
+      note: "convertUnits：单位用 CLDR 48 的单位标识（UTS #35 第 6 部分：前缀、square/cubic/powN、per、数字分量，例如 kilometer-per-hour、liter-per-100-kilometer），按 CLDR 的有理数换算系数精确计算；量纲互为倒数的单位取倒数（升每百公里与英里每加仑），温度带偏移。数据包 units：cldr-core 48.0.0 的 units.json（155 个单位、32 个前缀，常数化成有理数），加上 CLDR 没有的 33 个传统单位（市制、香港 Cap. 68、台制、日本的坪与匁、韩国的坪、美制与英制的英担、长吨、金衡磅等，每个写明法定来源）。改正 CLDR 48 的两处：shaku_to_m 写成 4/121 m（ICU 78.3 也照此算出 1 尺 = 0.033 m），按 1891 年《度量衡法》改为 10/33 m；ounce-troy 写成 31.10348 g（舍入过），按 NIST Handbook 44 改为 480 格令 = 31.1034768 g。结果能写尽的写精确值，写不尽的按 34 位有效数字（decimal128），也可指定小数位或有效数字；exact 表示写出的是不是精确值（PI 这类近似常数算不精确）。用例 122 个：66 个 CLDR 单位的换算与 ICU4J 78.3 的 UnitsConverter 对照，13 位有效数字以内一致（ICU 用 DECIMAL128 计算，温度等处末位有舍入，本 Gear 是精确值）；传统单位、前缀与幂、指定精度与各种问题按定义手算。martinlindhe/unit 与 bcicen/go-units 都用 float64：0.3048 写成 0.30479999999999996 这类二进制误差，没有传统单位（martinlindhe 有台制的坪与甲），go-units 的单位名与 CLDR 不同、按名字逐个查找很慢"
+      refs: [{title: "UTS #35 Part 6: Supplemental（单位标识与换算，CLDR 48）", url: https://www.unicode.org/reports/tr35/tr35-info.html}, {title: "cldr-json 48.0.0 cldr-core（supplemental/units.json）", url: https://github.com/unicode-org/cldr-json/tree/48.0.0}, {title: "NIST Handbook 44 (2024) Appendix C", url: https://www.nist.gov/pml/owm/publications/nist-handbooks/handbook-44}, {title: 国务院《关于统一我国计量制度的命令》（1959）}, {title: "Weights and Measures Ordinance (Cap. 68), Schedule 1", url: https://www.elegislation.gov.hk/hk/cap68}, {title: "Weights and Measures Act 1985, Schedule 1", url: https://www.legislation.gov.uk/ukpga/1985/72/schedule/1}, {title: ICU4J 78.3 UnitsConverter（对照）}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: martinlindhe/unit, project: https://github.com/martinlindhe/unit, version: v0.0.0-20261202080512-eac5e02b8bb2, lang: go, license: MIT, note: 单位是 float64 的常数，按 CLDR 标识对上它的常数}
+        - {name: bcicen/go-units, project: https://github.com/bcicen/go-units, version: v1.0.5, lang: go, license: MIT, note: 按单位名查找（units.Find）}
+    - part: 带单位的计算
+      status: 进行中
+      note: "calculateQuantities：表达式里的数各带单位，+ - * / 与括号，在 CLDR 的基本单位上精确计算，再写成要的单位；和与差要量纲相同，带偏移的单位（摄氏度）只能单独出现。用例 24 个，手算。Go 里没有算带单位表达式的库，不比"
+      candidates:
+        - {own: true, lang: go}
   "数值修约规则：四舍五入、四舍六入五成双等（ISO 80000-1 与各国标准）":
     - part: 数值修约
       status: 进行中

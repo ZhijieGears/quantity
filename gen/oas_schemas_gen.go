@@ -268,6 +268,82 @@ func (s *AmountResult) SetProblem(val OptValueProblem) {
 	s.Problem = val
 }
 
+type CalculateQuantitiesOK struct {
+	Results []QuantityResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *CalculateQuantitiesOK) GetResults() []QuantityResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *CalculateQuantitiesOK) SetResults(val []QuantityResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/CalculateRequest
+type CalculateRequest struct {
+	// Unit identifier of the results; none for a result without dimension.
+	To OptString `json:"to"`
+	// Decimal places of the results.
+	Places OptInt `json:"places"`
+	// Significant digits of the results; used when places is not given.
+	Significant OptInt          `json:"significant"`
+	Mode        OptRoundingMode `json:"mode"`
+	Values      []string        `json:"values"`
+}
+
+// GetTo returns the value of To.
+func (s *CalculateRequest) GetTo() OptString {
+	return s.To
+}
+
+// GetPlaces returns the value of Places.
+func (s *CalculateRequest) GetPlaces() OptInt {
+	return s.Places
+}
+
+// GetSignificant returns the value of Significant.
+func (s *CalculateRequest) GetSignificant() OptInt {
+	return s.Significant
+}
+
+// GetMode returns the value of Mode.
+func (s *CalculateRequest) GetMode() OptRoundingMode {
+	return s.Mode
+}
+
+// GetValues returns the value of Values.
+func (s *CalculateRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetTo sets the value of To.
+func (s *CalculateRequest) SetTo(val OptString) {
+	s.To = val
+}
+
+// SetPlaces sets the value of Places.
+func (s *CalculateRequest) SetPlaces(val OptInt) {
+	s.Places = val
+}
+
+// SetSignificant sets the value of Significant.
+func (s *CalculateRequest) SetSignificant(val OptInt) {
+	s.Significant = val
+}
+
+// SetMode sets the value of Mode.
+func (s *CalculateRequest) SetMode(val OptRoundingMode) {
+	s.Mode = val
+}
+
+// SetValues sets the value of Values.
+func (s *CalculateRequest) SetValues(val []string) {
+	s.Values = val
+}
+
 // Ref: #/components/schemas/Conversion
 type Conversion struct {
 	Amount Decimal `json:"amount"`
@@ -368,6 +444,82 @@ func (s *ConvertCurrenciesRequest) SetDate(val OptDate) {
 
 // SetValues sets the value of Values.
 func (s *ConvertCurrenciesRequest) SetValues(val []Conversion) {
+	s.Values = val
+}
+
+type ConvertUnitsOK struct {
+	Results []QuantityResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ConvertUnitsOK) GetResults() []QuantityResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ConvertUnitsOK) SetResults(val []QuantityResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ConvertUnitsRequest
+type ConvertUnitsRequest struct {
+	// Unit identifier to write the numbers in.
+	To string `json:"to"`
+	// Decimal places of the results.
+	Places OptInt `json:"places"`
+	// Significant digits of the results; used when places is not given.
+	Significant OptInt          `json:"significant"`
+	Mode        OptRoundingMode `json:"mode"`
+	Values      []UnitValue     `json:"values"`
+}
+
+// GetTo returns the value of To.
+func (s *ConvertUnitsRequest) GetTo() string {
+	return s.To
+}
+
+// GetPlaces returns the value of Places.
+func (s *ConvertUnitsRequest) GetPlaces() OptInt {
+	return s.Places
+}
+
+// GetSignificant returns the value of Significant.
+func (s *ConvertUnitsRequest) GetSignificant() OptInt {
+	return s.Significant
+}
+
+// GetMode returns the value of Mode.
+func (s *ConvertUnitsRequest) GetMode() OptRoundingMode {
+	return s.Mode
+}
+
+// GetValues returns the value of Values.
+func (s *ConvertUnitsRequest) GetValues() []UnitValue {
+	return s.Values
+}
+
+// SetTo sets the value of To.
+func (s *ConvertUnitsRequest) SetTo(val string) {
+	s.To = val
+}
+
+// SetPlaces sets the value of Places.
+func (s *ConvertUnitsRequest) SetPlaces(val OptInt) {
+	s.Places = val
+}
+
+// SetSignificant sets the value of Significant.
+func (s *ConvertUnitsRequest) SetSignificant(val OptInt) {
+	s.Significant = val
+}
+
+// SetMode sets the value of Mode.
+func (s *ConvertUnitsRequest) SetMode(val OptRoundingMode) {
+	s.Mode = val
+}
+
+// SetValues sets the value of Values.
+func (s *ConvertUnitsRequest) SetValues(val []UnitValue) {
 	s.Values = val
 }
 
@@ -586,6 +738,52 @@ func (s *NumberResult) SetNumber(val OptString) {
 // SetProblem sets the value of Problem.
 func (s *NumberResult) SetProblem(val OptValueProblem) {
 	s.Problem = val
+}
+
+// NewOptBool returns new OptBool with value set to v.
+func NewOptBool(v bool) OptBool {
+	return OptBool{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptBool is optional bool.
+type OptBool struct {
+	Value bool
+	Set   bool
+}
+
+// IsSet returns true if OptBool was set.
+func (o OptBool) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptBool) Reset() {
+	var v bool
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptBool) SetTo(v bool) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptBool) Get() (v bool, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptBool) Or(d bool) bool {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
 }
 
 // NewOptDate returns new OptDate with value set to v.
@@ -905,6 +1103,45 @@ func (s *ProblemStatusCode) SetResponse(val Problem) {
 	s.Response = val
 }
 
+// Ref: #/components/schemas/QuantityResult
+type QuantityResult struct {
+	// The result in the target unit.
+	Number OptString `json:"number"`
+	// Whether the number is the exact value.
+	Exact   OptBool         `json:"exact"`
+	Problem OptValueProblem `json:"problem"`
+}
+
+// GetNumber returns the value of Number.
+func (s *QuantityResult) GetNumber() OptString {
+	return s.Number
+}
+
+// GetExact returns the value of Exact.
+func (s *QuantityResult) GetExact() OptBool {
+	return s.Exact
+}
+
+// GetProblem returns the value of Problem.
+func (s *QuantityResult) GetProblem() OptValueProblem {
+	return s.Problem
+}
+
+// SetNumber sets the value of Number.
+func (s *QuantityResult) SetNumber(val OptString) {
+	s.Number = val
+}
+
+// SetExact sets the value of Exact.
+func (s *QuantityResult) SetExact(val OptBool) {
+	s.Exact = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *QuantityResult) SetProblem(val OptValueProblem) {
+	s.Problem = val
+}
+
 type RoundAmountsOK struct {
 	Results []AmountResult `json:"results"`
 }
@@ -1129,6 +1366,32 @@ func (s *RoundingMode) UnmarshalText(data []byte) error {
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
+}
+
+// Ref: #/components/schemas/UnitValue
+type UnitValue struct {
+	Number Decimal `json:"number"`
+	Unit   string  `json:"unit"`
+}
+
+// GetNumber returns the value of Number.
+func (s *UnitValue) GetNumber() Decimal {
+	return s.Number
+}
+
+// GetUnit returns the value of Unit.
+func (s *UnitValue) GetUnit() string {
+	return s.Unit
+}
+
+// SetNumber sets the value of Number.
+func (s *UnitValue) SetNumber(val Decimal) {
+	s.Number = val
+}
+
+// SetUnit sets the value of Unit.
+func (s *UnitValue) SetUnit(val string) {
+	s.Unit = val
 }
 
 type ValueProblem string

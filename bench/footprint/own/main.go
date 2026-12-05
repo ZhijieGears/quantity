@@ -10,6 +10,7 @@ import (
 
 func main() {
 	currencies := tables.Currencies()
+	units := tables.Units()
 	rounding := ops.Rounding{Mode: gen.RoundingModeHalfEven, Places: 2}
 	day := ops.Day(tables.Today)
 	measure.Run(func(c map[string]any) {
@@ -17,8 +18,13 @@ func main() {
 			rounding.Round(v)
 			return
 		}
+		if u := measure.Field(c, "unit"); u != "" {
+			units.Convert(measure.Str(measure.Param(c, "to")), ops.Precision{Mode: gen.RoundingModeHalfEven},
+				gen.UnitValue{Number: gen.Decimal(measure.Field(c, "number")), Unit: u})
+			return
+		}
 		currencies.Round(day, gen.RoundingModeHalfUp, gen.Amount{Amount: gen.Decimal(measure.Field(c, "amount")), Currency: "EUR"})
 		ops.Allocate(ops.AllocateOptions{Method: gen.AllocateRequestMethodInOrder, Places: 2},
 			gen.Allocation{Total: gen.Decimal(measure.Field(c, "total")), Weights: []gen.Decimal{"1", "2"}})
-	}, "round-numbers.json", "allocate-amounts.json", "round-amounts.json")
+	}, "round-numbers.json", "allocate-amounts.json", "round-amounts.json", "convert-units.json")
 }

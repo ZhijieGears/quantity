@@ -14,6 +14,8 @@
 | `describeCurrencies` | 按日期查 ISO 4217 的币种：状态、数字代码、名称、小数位 |
 | `roundAmounts` | 金额按币种那一天的小数位修约 |
 | `convertCurrencies` | 按调用方给的汇率换算，修约到目标币种的小数位；Gear 不取汇率 |
+| `convertUnits` | 单位换算：CLDR 的单位标识与各地的传统单位，精确计算 |
+| `calculateQuantities` | 带单位的计算：`3 foot + 2 inch`、`60 kilometer / 1.5 hour`，结果写成要的单位 |
 
 数一律是十进制字符串，不用二进制浮点：可带符号、小数点与指数（`-12.50`、`1.25E-3`），指数超出 ±1000 报 `out_of_range`；结果不带指数，零不带负号。修约在精确值上做，九种方式（`half_even` 是 ISO 80000-1 附录 B 的规则 A、GB/T 8170 的四舍六入五成双；`half_up` 是规则 B、四舍五入，负数按绝对值）；0.5 与 0.2 单位修约照 GB/T 8170 3.3 节，即修约间隔 0.5、0.2（或 5、20……）。
 
@@ -27,6 +29,16 @@
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
+单位是 CLDR 48 的单位标识（UTS #35 第 6 部分）：`meter`、`fluid-ounce-imperial`、`kilometer-per-hour`、`square-foot`，带 SI 与二进制前缀、`square`/`cubic`/`powN` 与 `per`。CLDR 没有的传统单位用地区后缀：市制 `chi-cn`（1/3 米）、`cun-cn`、`zhang-cn`、`li-cn`、`mu-cn`（2000/3 平方米）、`qing-cn`、`jin-cn`（0.5 千克）、`liang-cn`、`qian-cn`、`dan-cn`、`sheng-cn`、`dou-cn`；香港 `jin-hk`、`liang-hk`、`dan-hk`、`chi-hk`、`cun-hk`；台湾 `jin-tw`、`liang-tw`、`ping-tw`、`jia-tw`；日本 `tsubo-jp`、`monme-jp`、`kan-jp`、`kin-jp`（尺、寸、間、里用 CLDR 的 `shaku-length`、`sun`、`ken`、`ri-jp`）；韩国 `pyeong-kr`；美制与英制 `hundredweight`、`hundredweight-imperial`、`ton-imperial`、`pennyweight`、`pound-troy`、`peck`、`gill-imperial`。每个的来源写在 [`ops/units_traditional.go`](ops/units_traditional.go)。CLDR 48 的两处错误在构建时改正：日本的尺（`shaku_to_m`，CLDR 是 4/121 米，按 1891 年《度量衡法》是 10/33 米）与金衡盎司（`ounce-troy`，CLDR 是舍入过的 31.10348 克，按 NIST Handbook 44 是 31.1034768 克）。
+
+### 数据包
+
+| 数据包 | 来源 | 更新 |
+| --- | --- | --- |
+| `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `ops/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`，把印出的版本、大小与 sha256 写进 `gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
+
+来源存档在 [`data/units/sources/`](data/units/sources/)，`sources.json` 记着网址、取回日期与 sha256。
+
 ### 由项目提供的表
 
 ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供（与 refcodes 的 ISO 3166、639 一样）；列与索引写在 [`gear.yaml`](gear.yaml) 的 `provided`。项目这样做出数据包，放进 `--data` 的目录：
@@ -35,7 +47,7 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 | --- | --- | --- |
 | `iso4217` | 项目的 CSV：`go run github.com/ZhijieGears/quantity/data/build@<版本> csv iso4217 <文件.csv> <目录>`，表头是 `valid_from,valid_to,code,numeric,minor_units,name`；`minor_units` 是小数位数，没有小数位的写 `N.A.`（与 ISO 的表一样） | 项目写进 CSV 的期间：ISO 的表一（现行）不写起止，表三（已停用）的停用年月写成 `valid_to`；小数位改过的币种，每段一行 |
 
-没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例现场构建。
+没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503）；没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例现场构建。
 
 ## 性能目标
 

@@ -24,8 +24,36 @@ func encodeAllocateAmountsRequest(
 	return nil
 }
 
+func encodeCalculateQuantitiesRequest(
+	req *CalculateRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeConvertCurrenciesRequest(
 	req *ConvertCurrenciesRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeConvertUnitsRequest(
+	req *ConvertUnitsRequest,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

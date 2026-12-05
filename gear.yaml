@@ -9,10 +9,20 @@ operations:
   describeCurrencies: {call: request}
   roundAmounts: {call: request}
   convertCurrencies: {call: request}
+  convertUnits: {call: request}
+  calculateQuantities: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: units
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/units/2026.12.05/units.gpk
+    size: 17880
+    sha256: 6ce716ec288668e7be3c92cee290b067cdc7425805ddad6a8b177bc2d12b2cf6
+    license: Unicode-3.0
+    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
 provided:
   - name: iso4217
     format: 1

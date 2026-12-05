@@ -3,19 +3,26 @@ package ops
 import "github.com/ZhijieGears/quantity/gen"
 
 const (
-	ProblemNotANumber       gen.ValueProblem = "not_a_number"
-	ProblemOutOfRange       gen.ValueProblem = "out_of_range"
-	ProblemNegativeWeight   gen.ValueProblem = "negative_weight"
-	ProblemZeroWeights      gen.ValueProblem = "zero_weights"
-	ProblemTotalNotOnPlaces gen.ValueProblem = "total_not_on_places"
-	ProblemUnknownCurrency  gen.ValueProblem = "unknown_currency"
-	ProblemCurrencyNotInUse gen.ValueProblem = "currency_not_in_use"
-	ProblemNoMinorUnit      gen.ValueProblem = "no_minor_unit"
+	ProblemNotANumber        gen.ValueProblem = "not_a_number"
+	ProblemOutOfRange        gen.ValueProblem = "out_of_range"
+	ProblemNegativeWeight    gen.ValueProblem = "negative_weight"
+	ProblemZeroWeights       gen.ValueProblem = "zero_weights"
+	ProblemTotalNotOnPlaces  gen.ValueProblem = "total_not_on_places"
+	ProblemUnknownCurrency   gen.ValueProblem = "unknown_currency"
+	ProblemCurrencyNotInUse  gen.ValueProblem = "currency_not_in_use"
+	ProblemNoMinorUnit       gen.ValueProblem = "no_minor_unit"
+	ProblemUnknownUnit       gen.ValueProblem = "unknown_unit"
+	ProblemIncompatibleUnits gen.ValueProblem = "incompatible_units"
+	ProblemUnsupportedUnit   gen.ValueProblem = "unsupported_unit"
+	ProblemOffsetUnit        gen.ValueProblem = "offset_unit"
+	ProblemNotAnExpression   gen.ValueProblem = "not_an_expression"
+	ProblemDivisionByZero    gen.ValueProblem = "division_by_zero"
 )
 
 var Problems = []gen.ValueProblem{
 	ProblemNotANumber, ProblemOutOfRange, ProblemNegativeWeight, ProblemZeroWeights, ProblemTotalNotOnPlaces,
-	ProblemUnknownCurrency, ProblemCurrencyNotInUse, ProblemNoMinorUnit,
+	ProblemUnknownCurrency, ProblemCurrencyNotInUse, ProblemNoMinorUnit, ProblemUnknownUnit, ProblemIncompatibleUnits,
+	ProblemUnsupportedUnit, ProblemOffsetUnit, ProblemNotAnExpression, ProblemDivisionByZero,
 }
 
 type Rounding struct {

@@ -25,6 +25,21 @@ func (UnimplementedHandler) AllocateAmounts(ctx context.Context, req *AllocateRe
 	return r, ht.ErrNotImplemented
 }
 
+// CalculateQuantities implements calculateQuantities operation.
+//
+// Each value is an expression: numbers, each with an optional unit identifier after it (as in
+// convertUnits), joined by + - * / and parentheses: "3 foot + 2 inch", "60 kilometer / 1.5 hour", "2
+// jin-cn * 3". Sums and differences need the same dimension; products and quotients combine them. The
+// result is written in the unit to, which must have the dimension of the result (or its inverse);
+// without to, the result must have no dimension. A unit with an offset (celsius) may only be the
+// single number of an expression. Exactness and precision as in convertUnits. Needs the data package
+// units.
+//
+// POST /units/calculate
+func (UnimplementedHandler) CalculateQuantities(ctx context.Context, req *CalculateRequest) (r *CalculateQuantitiesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // ConvertCurrencies implements convertCurrencies operation.
 //
 // Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
@@ -34,6 +49,29 @@ func (UnimplementedHandler) AllocateAmounts(ctx context.Context, req *AllocateRe
 //
 // POST /currencies/convert
 func (UnimplementedHandler) ConvertCurrencies(ctx context.Context, req *ConvertCurrenciesRequest) (r *ConvertCurrenciesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ConvertUnits implements convertUnits operation.
+//
+// Units are the unit identifiers of Unicode CLDR 48 (UTS #35 part 6): meter, foot,
+// fluid-ounce-imperial, kilometer-per-hour, square-foot, liter-per-100-kilometer, with SI and binary
+// prefixes (kilo, mebi), powers (square, cubic, pow2 to pow15), "per" and number components
+// (100-kilometer). Next to the CLDR units the units data package has traditional units CLDR lacks,
+// each with its legal source: 市制 (chi-cn, jin-cn, mu-cn...), Hong Kong (jin-hk, chi-hk...), Taiwan
+// (jin-tw, ping-tw...), Japan (tsubo-jp, monme-jp...), Korea (pyeong-kr), and US and imperial units
+// (hundredweight, ton-imperial, pound-troy...). Japanese units are those of CLDR (shaku-length, sun,
+// ken, ri-jp...).
+//
+// The conversion is exact, by the rational factors of CLDR; a unit of the inverse dimension takes the
+// reciprocal (liter-per-100-kilometer to mile-per-gallon). The result is written at places or
+// significant digits when the request gives them; otherwise exactly when its decimal expansion ends,
+// else at 34 significant digits, rounded by the mode (half_even when not given). exact is false when
+// the number written is not the exact value or a factor is approximate in CLDR (pi, the dalton). Units
+// with offsets convert as temperatures (celsius, fahrenheit). Needs the data package units.
+//
+// POST /units/convert
+func (UnimplementedHandler) ConvertUnits(ctx context.Context, req *ConvertUnitsRequest) (r *ConvertUnitsOK, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

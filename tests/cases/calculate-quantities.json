@@ -1,0 +1,178 @@
+{
+ "operation": "calculateQuantities",
+ "note": "By hand: exact sums, products and quotients in the base units of CLDR 48, written in the unit asked for.",
+ "cases": [
+  {
+   "params": {
+    "to": "inch"
+   },
+   "value": "3 foot + 2 inch",
+   "number": "38",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "value": "60 kilometer / 1.5 hour",
+   "number": "40",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "kilogram"
+   },
+   "value": "2 jin-cn * 3",
+   "number": "3",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "square-meter"
+   },
+   "value": "1 meter * 1 meter",
+   "number": "1",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "meter"
+   },
+   "value": "(1 mile - 1 kilometer) / 2",
+   "number": "304.672",
+   "exact": true
+  },
+  {
+   "value": "100 / 3",
+   "number": "33.33333333333333333333333333333333",
+   "exact": false
+  },
+  {
+   "params": {
+    "to": "fahrenheit"
+   },
+   "value": "-20 celsius",
+   "number": "-4",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "kelvin"
+   },
+   "value": "20 celsius + 1 kelvin",
+   "problem": "offset_unit"
+  },
+  {
+   "params": {
+    "to": "meter"
+   },
+   "value": "1 meter + 1 second",
+   "problem": "incompatible_units"
+  },
+  {
+   "value": "1 / 0",
+   "problem": "division_by_zero"
+  },
+  {
+   "params": {
+    "to": "foot"
+   },
+   "value": "3 foot +",
+   "problem": "not_an_expression"
+  },
+  {
+   "params": {
+    "to": "newton"
+   },
+   "value": "2 kilogram * 9.80665 meter-per-square-second",
+   "number": "19.6133",
+   "exact": true
+  },
+  {
+   "value": "1 meter",
+   "problem": "incompatible_units"
+  },
+  {
+   "params": {
+    "to": "meter"
+   },
+   "value": "10 xyz",
+   "problem": "unknown_unit"
+  },
+  {
+   "params": {
+    "to": "foot"
+   },
+   "value": "1 acre / 1 foot",
+   "number": "43560",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "mile-per-gallon"
+   },
+   "value": "5 liter-per-100-kilometer",
+   "number": "47.04291666666666666666666666666667",
+   "exact": false
+  },
+  {
+   "params": {
+    "to": "radian"
+   },
+   "value": "1 degree",
+   "number": "0.01745329251994329587681360086896889",
+   "exact": false
+  },
+  {
+   "params": {
+    "to": "jin-cn"
+   },
+   "value": "1.5E3 gram - 0.5 kilogram",
+   "number": "2",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "centimeter"
+   },
+   "value": "-(2 meter - 5 meter)",
+   "number": "300",
+   "exact": true
+  },
+  {
+   "value": "2 * (3 + 4)",
+   "number": "14",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "parsec"
+   },
+   "value": "1 meter",
+   "number": "0.00000000000000003240779289444365043212848213979160",
+   "exact": false
+  },
+  {
+   "params": {
+    "to": "meter"
+   },
+   "value": "((1 meter)",
+   "problem": "not_an_expression"
+  },
+  {
+   "params": {
+    "to": "hectare"
+   },
+   "value": "1 mu-cn * 15",
+   "number": "1",
+   "exact": true
+  },
+  {
+   "params": {
+    "to": "meter-per-second"
+   },
+   "value": "1 beaufort",
+   "problem": "unsupported_unit"
+  }
+ ]
+}

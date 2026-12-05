@@ -149,6 +149,72 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/AmountResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /units/convert:
+    post:
+      operationId: convertUnits
+      summary: Converts numbers between units, exactly
+      description: |
+        Units are the unit identifiers of Unicode CLDR 48 (UTS #35 part 6): meter, foot, fluid-ounce-imperial,
+        kilometer-per-hour, square-foot, liter-per-100-kilometer, with SI and binary prefixes (kilo, mebi), powers
+        (square, cubic, pow2 to pow15), "per" and number components (100-kilometer). Next to the CLDR units the units
+        data package has traditional units CLDR lacks, each with its legal source: 市制 (chi-cn, jin-cn, mu-cn...),
+        Hong Kong (jin-hk, chi-hk...), Taiwan (jin-tw, ping-tw...), Japan (tsubo-jp, monme-jp...), Korea
+        (pyeong-kr), and US and imperial units (hundredweight, ton-imperial, pound-troy...). Japanese units are those
+        of CLDR (shaku-length, sun, ken, ri-jp...).
+
+        The conversion is exact, by the rational factors of CLDR; a unit of the inverse dimension takes the
+        reciprocal (liter-per-100-kilometer to mile-per-gallon). The result is written at places or significant
+        digits when the request gives them; otherwise exactly when its decimal expansion ends, else at 34 significant
+        digits, rounded by the mode (half_even when not given). exact is false when the number written is not the exact value or a factor is approximate in CLDR (pi,
+        the dalton). Units with offsets convert as temperatures (celsius, fahrenheit). Needs the data package
+        units.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConvertUnitsRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/QuantityResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /units/calculate:
+    post:
+      operationId: calculateQuantities
+      summary: Calculates with numbers in units and writes the result in a unit
+      description: |
+        Each value is an expression: numbers, each with an optional unit identifier after it (as in convertUnits),
+        joined by + - * / and parentheses: "3 foot + 2 inch", "60 kilometer / 1.5 hour", "2 jin-cn * 3". Sums and
+        differences need the same dimension; products and quotients combine them. The result is written in the
+        unit to, which must have the dimension of the result (or its inverse); without to, the result must have no
+        dimension. A unit with an offset (celsius) may only be the single number of an expression. Exactness and
+        precision as in convertUnits. Needs the data package units.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CalculateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/QuantityResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -194,8 +260,13 @@ components:
         total_not_on_places: the total has more decimal places than the shares may have.
         unknown_currency: the table has no such code. currency_not_in_use: the code is withdrawn or not yet valid
         on the date. no_minor_unit: the currency has no minor unit (gold, special drawing rights, testing codes).
+        unknown_unit: a unit identifier names no unit. incompatible_units: the dimensions do not match.
+        unsupported_unit: a unit CLDR converts by a scale, not a factor (beaufort). offset_unit: a unit with an
+        offset (celsius) in an expression of more than one number. not_an_expression: the expression cannot be read.
+        division_by_zero: a division by zero, or the reciprocal of zero.
       x-extensible-enum: [not_a_number, out_of_range, negative_weight, zero_weights, total_not_on_places,
-        unknown_currency, currency_not_in_use, no_minor_unit]
+        unknown_currency, currency_not_in_use, no_minor_unit, unknown_unit, incompatible_units, unsupported_unit,
+        offset_unit, not_an_expression, division_by_zero]
     RoundRequest:
       type: object
       required: [mode, values]
@@ -360,4 +431,58 @@ components:
       properties:
         amount: {type: string, description: The amount with the minor units of its currency}
         currency: {type: string, description: Alphabetic code of the currency of the amount}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+    ConvertUnitsRequest:
+      type: object
+      required: [to, values]
+      properties:
+        to: {type: string, maxLength: 256, description: Unit identifier to write the numbers in}
+        places:
+          type: integer
+          minimum: -1000
+          maximum: 1000
+          description: Decimal places of the results
+        significant:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          description: Significant digits of the results; used when places is not given
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/UnitValue'}
+    UnitValue:
+      type: object
+      required: [number, unit]
+      properties:
+        number: {$ref: '#/components/schemas/Decimal'}
+        unit: {type: string, maxLength: 256}
+    CalculateRequest:
+      type: object
+      required: [values]
+      properties:
+        to: {type: string, maxLength: 256, description: Unit identifier of the results; none for a result without dimension}
+        places:
+          type: integer
+          minimum: -1000
+          maximum: 1000
+          description: Decimal places of the results
+        significant:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          description: Significant digits of the results; used when places is not given
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 4096}
+    QuantityResult:
+      type: object
+      properties:
+        number: {type: string, description: The result in the target unit}
+        exact: {type: boolean, description: Whether the number is the exact value}
         problem: {$ref: '#/components/schemas/ValueProblem'}

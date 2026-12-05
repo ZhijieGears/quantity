@@ -36,6 +36,18 @@ type Invoker interface {
 	//
 	// POST /amounts/allocate
 	AllocateAmounts(ctx context.Context, request *AllocateRequest) (*AllocateAmountsOK, error)
+	// CalculateQuantities invokes calculateQuantities operation.
+	//
+	// Each value is an expression: numbers, each with an optional unit identifier after it (as in
+	// convertUnits), joined by + - * / and parentheses: "3 foot + 2 inch", "60 kilometer / 1.5 hour", "2
+	// jin-cn * 3". Sums and differences need the same dimension; products and quotients combine them. The
+	// result is written in the unit to, which must have the dimension of the result (or its inverse);
+	// without to, the result must have no dimension. A unit with an offset (celsius) may only be the
+	// single number of an expression. Exactness and precision as in convertUnits. Needs the data package
+	// units.
+	//
+	// POST /units/calculate
+	CalculateQuantities(ctx context.Context, request *CalculateRequest) (*CalculateQuantitiesOK, error)
 	// ConvertCurrencies invokes convertCurrencies operation.
 	//
 	// Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
@@ -45,6 +57,26 @@ type Invoker interface {
 	//
 	// POST /currencies/convert
 	ConvertCurrencies(ctx context.Context, request *ConvertCurrenciesRequest) (*ConvertCurrenciesOK, error)
+	// ConvertUnits invokes convertUnits operation.
+	//
+	// Units are the unit identifiers of Unicode CLDR 48 (UTS #35 part 6): meter, foot,
+	// fluid-ounce-imperial, kilometer-per-hour, square-foot, liter-per-100-kilometer, with SI and binary
+	// prefixes (kilo, mebi), powers (square, cubic, pow2 to pow15), "per" and number components
+	// (100-kilometer). Next to the CLDR units the units data package has traditional units CLDR lacks,
+	// each with its legal source: 市制 (chi-cn, jin-cn, mu-cn...), Hong Kong (jin-hk, chi-hk...), Taiwan
+	// (jin-tw, ping-tw...), Japan (tsubo-jp, monme-jp...), Korea (pyeong-kr), and US and imperial units
+	// (hundredweight, ton-imperial, pound-troy...). Japanese units are those of CLDR (shaku-length, sun,
+	// ken, ri-jp...).
+	//
+	// The conversion is exact, by the rational factors of CLDR; a unit of the inverse dimension takes the
+	// reciprocal (liter-per-100-kilometer to mile-per-gallon). The result is written at places or
+	// significant digits when the request gives them; otherwise exactly when its decimal expansion ends,
+	// else at 34 significant digits, rounded by the mode (half_even when not given). exact is false when
+	// the number written is not the exact value or a factor is approximate in CLDR (pi, the dalton). Units
+	// with offsets convert as temperatures (celsius, fahrenheit). Needs the data package units.
+	//
+	// POST /units/convert
+	ConvertUnits(ctx context.Context, request *ConvertUnitsRequest) (*ConvertUnitsOK, error)
 	// DescribeCurrencies invokes describeCurrencies operation.
 	//
 	// Each value is an ISO 4217 alphabetic (EUR) or numeric (978) code. Reads the provided table iso4217
@@ -200,6 +232,95 @@ func (c *Client) sendAllocateAmounts(ctx context.Context, request *AllocateReque
 	return result, nil
 }
 
+// CalculateQuantities invokes calculateQuantities operation.
+//
+// Each value is an expression: numbers, each with an optional unit identifier after it (as in
+// convertUnits), joined by + - * / and parentheses: "3 foot + 2 inch", "60 kilometer / 1.5 hour", "2
+// jin-cn * 3". Sums and differences need the same dimension; products and quotients combine them. The
+// result is written in the unit to, which must have the dimension of the result (or its inverse);
+// without to, the result must have no dimension. A unit with an offset (celsius) may only be the
+// single number of an expression. Exactness and precision as in convertUnits. Needs the data package
+// units.
+//
+// POST /units/calculate
+func (c *Client) CalculateQuantities(ctx context.Context, request *CalculateRequest) (*CalculateQuantitiesOK, error) {
+	res, err := c.sendCalculateQuantities(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCalculateQuantities(ctx context.Context, request *CalculateRequest) (res *CalculateQuantitiesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("calculateQuantities"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/units/calculate"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CalculateQuantitiesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/units/calculate"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCalculateQuantitiesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCalculateQuantitiesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ConvertCurrencies invokes convertCurrencies operation.
 //
 // Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
@@ -279,6 +400,103 @@ func (c *Client) sendConvertCurrencies(ctx context.Context, request *ConvertCurr
 
 	stage = "DecodeResponse"
 	result, err := decodeConvertCurrenciesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConvertUnits invokes convertUnits operation.
+//
+// Units are the unit identifiers of Unicode CLDR 48 (UTS #35 part 6): meter, foot,
+// fluid-ounce-imperial, kilometer-per-hour, square-foot, liter-per-100-kilometer, with SI and binary
+// prefixes (kilo, mebi), powers (square, cubic, pow2 to pow15), "per" and number components
+// (100-kilometer). Next to the CLDR units the units data package has traditional units CLDR lacks,
+// each with its legal source: 市制 (chi-cn, jin-cn, mu-cn...), Hong Kong (jin-hk, chi-hk...), Taiwan
+// (jin-tw, ping-tw...), Japan (tsubo-jp, monme-jp...), Korea (pyeong-kr), and US and imperial units
+// (hundredweight, ton-imperial, pound-troy...). Japanese units are those of CLDR (shaku-length, sun,
+// ken, ri-jp...).
+//
+// The conversion is exact, by the rational factors of CLDR; a unit of the inverse dimension takes the
+// reciprocal (liter-per-100-kilometer to mile-per-gallon). The result is written at places or
+// significant digits when the request gives them; otherwise exactly when its decimal expansion ends,
+// else at 34 significant digits, rounded by the mode (half_even when not given). exact is false when
+// the number written is not the exact value or a factor is approximate in CLDR (pi, the dalton). Units
+// with offsets convert as temperatures (celsius, fahrenheit). Needs the data package units.
+//
+// POST /units/convert
+func (c *Client) ConvertUnits(ctx context.Context, request *ConvertUnitsRequest) (*ConvertUnitsOK, error) {
+	res, err := c.sendConvertUnits(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendConvertUnits(ctx context.Context, request *ConvertUnitsRequest) (res *ConvertUnitsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("convertUnits"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/units/convert"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ConvertUnitsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/units/convert"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConvertUnitsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeConvertUnitsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

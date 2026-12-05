@@ -71,6 +71,11 @@ var Parts = []Part{
 		{"cockroachdb/apd", apdRound, "apd"},
 		{"govalues/decimal", govaluesRound, "govalues"},
 	}},
+	{"单位换算", "convert-units.json", all, answer("number"), []Candidate{
+		{Own, ownConvertUnits, "own"},
+		{"martinlindhe/unit", martinlindheConvert, "martinlindhe-unit"},
+		{"bcicen/go-units", goUnitsConvert, "go-units"},
+	}},
 	{"按比例分摊", "allocate-amounts.json", inOrder, answer("shares"), []Candidate{
 		{Own, ownAllocate, "own"},
 		{"bojanz/currency", bojanzAllocate, "bojanz-currency"},

@@ -6,9 +6,11 @@ package gen
 type OperationName = string
 
 const (
-	AllocateAmountsOperation    OperationName = "AllocateAmounts"
-	ConvertCurrenciesOperation  OperationName = "ConvertCurrencies"
-	DescribeCurrenciesOperation OperationName = "DescribeCurrencies"
-	RoundAmountsOperation       OperationName = "RoundAmounts"
-	RoundNumbersOperation       OperationName = "RoundNumbers"
+	AllocateAmountsOperation     OperationName = "AllocateAmounts"
+	CalculateQuantitiesOperation OperationName = "CalculateQuantities"
+	ConvertCurrenciesOperation   OperationName = "ConvertCurrencies"
+	ConvertUnitsOperation        OperationName = "ConvertUnits"
+	DescribeCurrenciesOperation  OperationName = "DescribeCurrencies"
+	RoundAmountsOperation        OperationName = "RoundAmounts"
+	RoundNumbersOperation        OperationName = "RoundNumbers"
 )

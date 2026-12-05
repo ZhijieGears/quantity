@@ -10,6 +10,7 @@ import (
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
+	"github.com/ZhijieGears/quantity/data"
 	"github.com/ZhijieGears/quantity/gen"
 	"github.com/ZhijieGears/quantity/ops"
 )
@@ -20,6 +21,8 @@ var Manifest []byte
 type Gear struct {
 	currencies        *ops.Currencies
 	currenciesMissing error
+	units             *ops.Units
+	unitsMissing      error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -45,6 +48,12 @@ func New(dataDir string) (*Gear, error) {
 	if err := load(s, "iso4217", &g.currenciesMissing, func(p *datapack.Pack) error {
 		g.currencies = ops.NewCurrencies(p)
 		return nil
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "units", &g.unitsMissing, func(p *datapack.Pack) (err error) {
+		g.units, err = data.UnitsOf(p)
+		return err
 	}); err != nil {
 		return nil, err
 	}
@@ -103,6 +112,31 @@ func (g *Gear) ConvertCurrencies(_ context.Context, req *gen.ConvertCurrenciesRe
 	}
 	d := day(req.Date)
 	return &gen.ConvertCurrenciesOK{Results: each(req.Values, func(c gen.Conversion) gen.AmountResult { return g.currencies.Convert(d, req.Mode, c) })}, nil
+}
+
+func precision(places, significant gen.OptInt, mode gen.OptRoundingMode) ops.Precision {
+	p := ops.Precision{Significant: significant.Or(0), Mode: mode.Or(gen.RoundingModeHalfEven)}
+	if n, ok := places.Get(); ok {
+		p.Places = &n
+	}
+	return p
+}
+
+func (g *Gear) ConvertUnits(_ context.Context, req *gen.ConvertUnitsRequest) (*gen.ConvertUnitsOK, error) {
+	if g.unitsMissing != nil {
+		return nil, g.unitsMissing
+	}
+	p := precision(req.Places, req.Significant, req.Mode)
+	return &gen.ConvertUnitsOK{Results: each(req.Values, func(v gen.UnitValue) gen.QuantityResult { return g.units.Convert(req.To, p, v) })}, nil
+}
+
+func (g *Gear) CalculateQuantities(_ context.Context, req *gen.CalculateRequest) (*gen.CalculateQuantitiesOK, error) {
+	if g.unitsMissing != nil {
+		return nil, g.unitsMissing
+	}
+	p := precision(req.Places, req.Significant, req.Mode)
+	to := req.To.Or("")
+	return &gen.CalculateQuantitiesOK{Results: each(req.Values, func(v string) gen.QuantityResult { return g.units.Calculate(to, p, v) })}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

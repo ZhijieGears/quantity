@@ -9,6 +9,7 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/quantity"
+	"github.com/ZhijieGears/quantity/data"
 	"github.com/ZhijieGears/quantity/ops"
 )
 
@@ -52,3 +53,29 @@ var Currencies = sync.OnceValue(func() *ops.Currencies {
 })
 
 var Today = time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
+
+var Units = sync.OnceValue(func() *ops.Units {
+	root, err := os.OpenRoot(filepath.Join(repo(), "data", "units", "sources"))
+	if err != nil {
+		panic(err)
+	}
+	defer func() { _ = root.Close() }()
+	meta, rows, err := data.Recipes["units"].Build(root, nil)
+	if err != nil {
+		panic(err)
+	}
+	meta.Name, meta.Snapshot = "units", true
+	b, err := datapack.Build(meta, rows)
+	if err != nil {
+		panic(err)
+	}
+	p, err := datapack.Parse(b)
+	if err != nil {
+		panic(err)
+	}
+	u, err := data.UnitsOf(p)
+	if err != nil {
+		panic(err)
+	}
+	return u
+})

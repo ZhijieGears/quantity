@@ -8,13 +8,17 @@ require (
 	github.com/Rhymond/go-money v1.0.15
 	github.com/ZhijieGears/gearkit/go v0.2.1
 	github.com/ZhijieGears/quantity v0.0.0
+	github.com/bcicen/go-units v1.0.5
 	github.com/bojanz/currency v1.5.1
 	github.com/cockroachdb/apd/v3 v3.2.3
 	github.com/govalues/decimal v0.1.36
+	github.com/martinlindhe/unit v0.0.0-20261202080512-eac5e02b8bb2
 	github.com/shopspring/decimal v1.6.0
 )
 
 require (
+	github.com/Knetic/govaluate v3.0.0+incompatible // indirect
+	github.com/bcicen/bfstree v1.0.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
