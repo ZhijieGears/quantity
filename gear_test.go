@@ -21,7 +21,7 @@ import (
 
 var dataDir string
 
-var packages = []string{"units"}
+var packages = []string{"units", "spellout"}
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
@@ -205,6 +205,9 @@ func TestRejectedRequests(t *testing.T) {
 		{"no weights", "/amounts/allocate", map[string]any{"method": "in_order", "places": 2, "values": []any{map[string]any{"total": "1", "weights": []string{}}}}},
 		{"bad date", "/currencies/describe", map[string]any{"date": "5/12/2026", "values": []string{"EUR"}}},
 		{"no rate", "/currencies/convert", map[string]any{"mode": "half_up", "values": []any{map[string]any{"amount": "1", "from": "EUR", "to": "USD"}}}},
+		{"no locale", "/numbers/spell", map[string]any{"values": []string{"1"}}},
+		{"no locale to read", "/numbers/read", map[string]any{"values": []string{"one"}}},
+		{"not a date", "/dates/chinese", map[string]any{"values": []string{"2026-13-01"}}},
 		{"no target unit", "/units/convert", map[string]any{"values": []any{map[string]any{"number": "1", "unit": "meter"}}}},
 		{"no unit", "/units/convert", map[string]any{"to": "foot", "values": []any{map[string]any{"number": "1"}}}},
 		{"expression too long", "/units/calculate", map[string]any{"values": []string{strings.Repeat("1+", 2049)}}},
@@ -228,10 +231,13 @@ func TestOperationsWithoutTheirData(t *testing.T) {
 	s := serverWith(t, t.TempDir())
 	amount := map[string]any{"amount": "1", "currency": "EUR"}
 	for path, req := range map[string]any{
-		"/currencies/describe": map[string]any{"values": []string{"EUR"}},
-		"/currencies/round":    map[string]any{"mode": "half_up", "values": []any{amount}},
-		"/units/convert":       map[string]any{"to": "foot", "values": []any{map[string]any{"number": "1", "unit": "meter"}}},
-		"/units/calculate":     map[string]any{"values": []string{"1 + 1"}},
+		"/currencies/describe":      map[string]any{"values": []string{"EUR"}},
+		"/currencies/round":         map[string]any{"mode": "half_up", "values": []any{amount}},
+		"/units/convert":            map[string]any{"to": "foot", "values": []any{map[string]any{"number": "1", "unit": "meter"}}},
+		"/units/calculate":          map[string]any{"values": []string{"1 + 1"}},
+		"/numbers/spell":            map[string]any{"locale": "en", "values": []string{"1"}},
+		"/numbers/read":             map[string]any{"locale": "en", "values": []string{"one"}},
+		"/numbers/spellout-locales": map[string]any{"values": []string{"en"}},
 		"/currencies/convert": map[string]any{"mode": "half_up", "values": []any{
 			map[string]any{"amount": "1", "from": "EUR", "to": "USD", "rate": "1.1"},
 		}},
@@ -243,9 +249,14 @@ func TestOperationsWithoutTheirData(t *testing.T) {
 			t.Errorf("%s without its data: %d %s", path, code, body)
 		}
 	}
-	code, _, body := post(t, s.URL+"/numbers/round", map[string]any{"mode": "half_up", "values": []string{"1.5"}})
-	if code != http.StatusOK {
-		t.Errorf("rounding without data packages: %d %s", code, body)
+	for path, req := range map[string]any{
+		"/numbers/round":   map[string]any{"mode": "half_up", "values": []string{"1.5"}},
+		"/amounts/chinese": map[string]any{"values": []string{"1.5"}},
+		"/dates/chinese":   map[string]any{"values": []string{"2026-01-01"}},
+	} {
+		if code, _, body := post(t, s.URL+path, req); code != http.StatusOK {
+			t.Errorf("%s without data packages: %d %s", path, code, body)
+		}
 	}
 }
 

@@ -1,0 +1,149 @@
+{
+ "operation": "readChineseAmounts",
+ "note": "The forms writeChineseAmounts writes and the other forms rules 2 (5), 2 (6) and 2 (8) of the PBOC rules allow (零 left out, 整 after 角, 正, 圆); the rest by hand.",
+ "cases": [
+  {
+   "value": "人民币壹仟肆佰零玖元伍角",
+   "number": "1409.50"
+  },
+  {
+   "value": "人民币陆仟零柒元壹角肆分",
+   "number": "6007.14"
+  },
+  {
+   "value": "人民币壹仟陆佰捌拾元零叁角贰分",
+   "number": "1680.32"
+  },
+  {
+   "value": "人民币壹拾万柒仟元零伍角叁分",
+   "number": "107000.53"
+  },
+  {
+   "value": "人民币壹万陆仟肆佰零玖元零贰分",
+   "number": "16409.02"
+  },
+  {
+   "value": "人民币叁佰贰拾伍元零肆分",
+   "number": "325.04"
+  },
+  {
+   "value": "人民币壹拾元整",
+   "number": "10.00"
+  },
+  {
+   "value": "人民币零元整",
+   "number": "0.00"
+  },
+  {
+   "value": "人民币伍分",
+   "number": "0.05"
+  },
+  {
+   "value": "人民币伍角",
+   "number": "0.50"
+  },
+  {
+   "value": "人民币壹拾万零伍佰元整",
+   "number": "100500.00"
+  },
+  {
+   "value": "人民币壹亿元整",
+   "number": "100000000.00"
+  },
+  {
+   "value": "人民币壹亿零伍佰元整",
+   "number": "100000500.00"
+  },
+  {
+   "value": "人民币壹拾亿零伍万元整",
+   "number": "1000050000.00"
+  },
+  {
+   "value": "人民币壹仟贰佰叁拾肆亿伍仟陆佰柒拾捌万玖仟零壹拾贰元叁角肆分",
+   "number": "123456789012.34"
+  },
+  {
+   "value": "人民币壹仟贰佰叁拾肆万亿元整",
+   "number": "1234000000000000.00"
+  },
+  {
+   "value": "人民币玖仟玖佰玖拾玖万玖仟玖佰玖拾玖亿玖仟玖佰玖拾玖万玖仟玖佰玖拾玖元玖角玖分",
+   "number": "9999999999999999.99"
+  },
+  {
+   "value": "人民币负壹拾贰元伍角",
+   "number": "-12.50"
+  },
+  {
+   "value": "人民币贰拾元零壹角",
+   "number": "20.10"
+  },
+  {
+   "value": "人民币壹佰伍拾元整",
+   "number": "150.00"
+  },
+  {
+   "value": "壹仟陆佰捌拾元叁角贰分",
+   "number": "1680.32"
+  },
+  {
+   "value": "人民币壹拾万零柒仟元伍角叁分",
+   "number": "107000.53"
+  },
+  {
+   "value": "壹仟肆佰零玖元伍角整",
+   "number": "1409.50"
+  },
+  {
+   "value": "壹仟肆佰零玖圆正",
+   "number": "1409.00"
+  },
+  {
+   "value": "壹佰贰",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "壹佰贰元整",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "壹万伍元整",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "伍佰陆仟元整",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "壹贰元整",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "壹元",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "壹元伍分",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "零壹元整",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "one",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "",
+   "problem": "not_recognized"
+  },
+  {
+   "params": {
+    "prefix": "港币"
+   },
+   "value": "港币捌元整",
+   "number": "8.00"
+  }
+ ]
+}

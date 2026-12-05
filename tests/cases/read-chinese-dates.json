@@ -1,0 +1,54 @@
+{
+ "operation": "readChineseDates",
+ "note": "The inverse of writeChineseDates; dates without the 零 or 壹 the rules require, and days that do not exist, are not recognized.",
+ "cases": [
+  {
+   "value": "贰零贰陆年零壹月零壹日",
+   "date": "2026-01-01"
+  },
+  {
+   "value": "贰零贰陆年零贰月零壹拾日",
+   "date": "2026-02-10"
+  },
+  {
+   "value": "贰零贰陆年叁月壹拾伍日",
+   "date": "2026-03-15"
+  },
+  {
+   "value": "贰零贰陆年零壹拾月零贰拾日",
+   "date": "2026-10-20"
+  },
+  {
+   "value": "贰零贰陆年壹拾壹月零叁拾日",
+   "date": "2026-11-30"
+  },
+  {
+   "value": "贰零贰陆年壹拾贰月叁拾壹日",
+   "date": "2026-12-31"
+  },
+  {
+   "value": "壹玖玖玖年玖月零玖日",
+   "date": "1999-09-09"
+  },
+  {
+   "value": "贰零零零年柒月贰拾壹日",
+   "date": "2000-07-21"
+  },
+  {
+   "value": "贰零贰陆年壹月壹日",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "贰零贰陆年零贰月叁拾日",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "贰零贰陆年拾伍月零壹日",
+   "problem": "not_recognized"
+  },
+  {
+   "value": "二〇二六年一月一日",
+   "problem": "not_recognized"
+  }
+ ]
+}

@@ -14,16 +14,37 @@ var (
 	rn1AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn19AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn11AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 	rn4AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn8AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn9AllowedHeaders = map[string]string{
+	rn15AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
-	rn10AllowedHeaders = map[string]string{
+	rn20AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn12AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn14AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn17AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn18AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
+	rn9AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn3AllowedHeaders = map[string]string{
@@ -84,29 +105,94 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			switch elem[0] {
-			case 'a': // Prefix: "amounts/allocate"
+			case 'a': // Prefix: "amounts/"
 
-				if l := len("amounts/allocate"); len(elem) >= l && elem[0:l] == "amounts/allocate" {
+				if l := len("amounts/"); len(elem) >= l && elem[0:l] == "amounts/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "POST":
-						s.handleAllocateAmountsRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, notAllowedParams{
-							allowedMethods: "POST",
-							allowedHeaders: rn1AllowedHeaders,
-							acceptPost:     "application/json",
-							acceptPatch:    "",
-						})
+					break
+				}
+				switch elem[0] {
+				case 'a': // Prefix: "allocate"
+
+					if l := len("allocate"); len(elem) >= l && elem[0:l] == "allocate" {
+						elem = elem[l:]
+					} else {
+						break
 					}
 
-					return
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleAllocateAmountsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn1AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'c': // Prefix: "chinese"
+
+					if l := len("chinese"); len(elem) >= l && elem[0:l] == "chinese" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						switch r.Method {
+						case "POST":
+							s.handleWriteChineseAmountsRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn19AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+					switch elem[0] {
+					case '/': // Prefix: "/read"
+
+						if l := len("/read"); len(elem) >= l && elem[0:l] == "/read" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "POST":
+								s.handleReadChineseAmountsRequest([0]string{}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, notAllowedParams{
+									allowedMethods: "POST",
+									allowedHeaders: rn11AllowedHeaders,
+									acceptPost:     "application/json",
+									acceptPatch:    "",
+								})
+							}
+
+							return
+						}
+
+					}
+
 				}
 
 			case 'c': // Prefix: "currencies/"
@@ -187,7 +273,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 						default:
 							s.notAllowed(w, r, notAllowedParams{
 								allowedMethods: "POST",
-								allowedHeaders: rn9AllowedHeaders,
+								allowedHeaders: rn15AllowedHeaders,
 								acceptPost:     "application/json",
 								acceptPatch:    "",
 							})
@@ -198,29 +284,184 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 				}
 
-			case 'n': // Prefix: "numbers/round"
+			case 'd': // Prefix: "dates/chinese"
 
-				if l := len("numbers/round"); len(elem) >= l && elem[0:l] == "numbers/round" {
+				if l := len("dates/chinese"); len(elem) >= l && elem[0:l] == "dates/chinese" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
 					switch r.Method {
 					case "POST":
-						s.handleRoundNumbersRequest([0]string{}, elemIsEscaped, w, r)
+						s.handleWriteChineseDatesRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn10AllowedHeaders,
+							allowedHeaders: rn20AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
 					}
 
 					return
+				}
+				switch elem[0] {
+				case '/': // Prefix: "/read"
+
+					if l := len("/read"); len(elem) >= l && elem[0:l] == "/read" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleReadChineseDatesRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn12AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				}
+
+			case 'n': // Prefix: "numbers/"
+
+				if l := len("numbers/"); len(elem) >= l && elem[0:l] == "numbers/" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'r': // Prefix: "r"
+
+					if l := len("r"); len(elem) >= l && elem[0:l] == "r" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						break
+					}
+					switch elem[0] {
+					case 'e': // Prefix: "ead"
+
+						if l := len("ead"); len(elem) >= l && elem[0:l] == "ead" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "POST":
+								s.handleReadNumbersRequest([0]string{}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, notAllowedParams{
+									allowedMethods: "POST",
+									allowedHeaders: rn14AllowedHeaders,
+									acceptPost:     "application/json",
+									acceptPatch:    "",
+								})
+							}
+
+							return
+						}
+
+					case 'o': // Prefix: "ound"
+
+						if l := len("ound"); len(elem) >= l && elem[0:l] == "ound" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "POST":
+								s.handleRoundNumbersRequest([0]string{}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, notAllowedParams{
+									allowedMethods: "POST",
+									allowedHeaders: rn17AllowedHeaders,
+									acceptPost:     "application/json",
+									acceptPatch:    "",
+								})
+							}
+
+							return
+						}
+
+					}
+
+				case 's': // Prefix: "spell"
+
+					if l := len("spell"); len(elem) >= l && elem[0:l] == "spell" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						switch r.Method {
+						case "POST":
+							s.handleSpellNumbersRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn18AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+					switch elem[0] {
+					case 'o': // Prefix: "out-locales"
+
+						if l := len("out-locales"); len(elem) >= l && elem[0:l] == "out-locales" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch r.Method {
+							case "POST":
+								s.handleDescribeSpelloutRequest([0]string{}, elemIsEscaped, w, r)
+							default:
+								s.notAllowed(w, r, notAllowedParams{
+									allowedMethods: "POST",
+									allowedHeaders: rn9AllowedHeaders,
+									acceptPost:     "application/json",
+									acceptPatch:    "",
+								})
+							}
+
+							return
+						}
+
+					}
+
 				}
 
 			case 'u': // Prefix: "units/c"
@@ -387,29 +628,94 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 				break
 			}
 			switch elem[0] {
-			case 'a': // Prefix: "amounts/allocate"
+			case 'a': // Prefix: "amounts/"
 
-				if l := len("amounts/allocate"); len(elem) >= l && elem[0:l] == "amounts/allocate" {
+				if l := len("amounts/"); len(elem) >= l && elem[0:l] == "amounts/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch method {
-					case "POST":
-						r.name = AllocateAmountsOperation
-						r.summary = "Splits totals in proportion to weights, in whole units of the given decimal places"
-						r.operationID = "allocateAmounts"
-						r.operationGroup = ""
-						r.pathPattern = "/amounts/allocate"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
+					break
+				}
+				switch elem[0] {
+				case 'a': // Prefix: "allocate"
+
+					if l := len("allocate"); len(elem) >= l && elem[0:l] == "allocate" {
+						elem = elem[l:]
+					} else {
+						break
 					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = AllocateAmountsOperation
+							r.summary = "Splits totals in proportion to weights, in whole units of the given decimal places"
+							r.operationID = "allocateAmounts"
+							r.operationGroup = ""
+							r.pathPattern = "/amounts/allocate"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'c': // Prefix: "chinese"
+
+					if l := len("chinese"); len(elem) >= l && elem[0:l] == "chinese" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						switch method {
+						case "POST":
+							r.name = WriteChineseAmountsOperation
+							r.summary = "Writes amounts in Chinese financial capitals (大写)"
+							r.operationID = "writeChineseAmounts"
+							r.operationGroup = ""
+							r.pathPattern = "/amounts/chinese"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+					switch elem[0] {
+					case '/': // Prefix: "/read"
+
+						if l := len("/read"); len(elem) >= l && elem[0:l] == "/read" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "POST":
+								r.name = ReadChineseAmountsOperation
+								r.summary = "Reads amounts written in Chinese financial capitals"
+								r.operationID = "readChineseAmounts"
+								r.operationGroup = ""
+								r.pathPattern = "/amounts/chinese/read"
+								r.args = args
+								r.count = 0
+								return r, true
+							default:
+								return
+							}
+						}
+
+					}
+
 				}
 
 			case 'c': // Prefix: "currencies/"
@@ -501,29 +807,184 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 
 				}
 
-			case 'n': // Prefix: "numbers/round"
+			case 'd': // Prefix: "dates/chinese"
 
-				if l := len("numbers/round"); len(elem) >= l && elem[0:l] == "numbers/round" {
+				if l := len("dates/chinese"); len(elem) >= l && elem[0:l] == "dates/chinese" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
 					switch method {
 					case "POST":
-						r.name = RoundNumbersOperation
-						r.summary = "Rounds decimal numbers to decimal places, significant digits or a rounding interval"
-						r.operationID = "roundNumbers"
+						r.name = WriteChineseDatesOperation
+						r.summary = "Writes dates of issue in Chinese capitals, as on instruments"
+						r.operationID = "writeChineseDates"
 						r.operationGroup = ""
-						r.pathPattern = "/numbers/round"
+						r.pathPattern = "/dates/chinese"
 						r.args = args
 						r.count = 0
 						return r, true
 					default:
 						return
 					}
+				}
+				switch elem[0] {
+				case '/': // Prefix: "/read"
+
+					if l := len("/read"); len(elem) >= l && elem[0:l] == "/read" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = ReadChineseDatesOperation
+							r.summary = "Reads dates of issue written in Chinese capitals"
+							r.operationID = "readChineseDates"
+							r.operationGroup = ""
+							r.pathPattern = "/dates/chinese/read"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				}
+
+			case 'n': // Prefix: "numbers/"
+
+				if l := len("numbers/"); len(elem) >= l && elem[0:l] == "numbers/" {
+					elem = elem[l:]
+				} else {
+					break
+				}
+
+				if len(elem) == 0 {
+					break
+				}
+				switch elem[0] {
+				case 'r': // Prefix: "r"
+
+					if l := len("r"); len(elem) >= l && elem[0:l] == "r" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						break
+					}
+					switch elem[0] {
+					case 'e': // Prefix: "ead"
+
+						if l := len("ead"); len(elem) >= l && elem[0:l] == "ead" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "POST":
+								r.name = ReadNumbersOperation
+								r.summary = "Reads numbers written in words by the rules of a locale"
+								r.operationID = "readNumbers"
+								r.operationGroup = ""
+								r.pathPattern = "/numbers/read"
+								r.args = args
+								r.count = 0
+								return r, true
+							default:
+								return
+							}
+						}
+
+					case 'o': // Prefix: "ound"
+
+						if l := len("ound"); len(elem) >= l && elem[0:l] == "ound" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "POST":
+								r.name = RoundNumbersOperation
+								r.summary = "Rounds decimal numbers to decimal places, significant digits or a rounding interval"
+								r.operationID = "roundNumbers"
+								r.operationGroup = ""
+								r.pathPattern = "/numbers/round"
+								r.args = args
+								r.count = 0
+								return r, true
+							default:
+								return
+							}
+						}
+
+					}
+
+				case 's': // Prefix: "spell"
+
+					if l := len("spell"); len(elem) >= l && elem[0:l] == "spell" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						switch method {
+						case "POST":
+							r.name = SpellNumbersOperation
+							r.summary = "Writes numbers in words by the rules of a locale"
+							r.operationID = "spellNumbers"
+							r.operationGroup = ""
+							r.pathPattern = "/numbers/spell"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+					switch elem[0] {
+					case 'o': // Prefix: "out-locales"
+
+						if l := len("out-locales"); len(elem) >= l && elem[0:l] == "out-locales" {
+							elem = elem[l:]
+						} else {
+							break
+						}
+
+						if len(elem) == 0 {
+							// Leaf node.
+							switch method {
+							case "POST":
+								r.name = DescribeSpelloutOperation
+								r.summary = "Says which rules a locale uses and its rule sets"
+								r.operationID = "describeSpellout"
+								r.operationGroup = ""
+								r.pathPattern = "/numbers/spellout-locales"
+								r.args = args
+								r.count = 0
+								return r, true
+							default:
+								return
+							}
+						}
+
+					}
+
 				}
 
 			case 'u': // Prefix: "units/c"

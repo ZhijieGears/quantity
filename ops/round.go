@@ -17,12 +17,17 @@ const (
 	ProblemOffsetUnit        gen.ValueProblem = "offset_unit"
 	ProblemNotAnExpression   gen.ValueProblem = "not_an_expression"
 	ProblemDivisionByZero    gen.ValueProblem = "division_by_zero"
+	ProblemUnsupportedLocale gen.ValueProblem = "unsupported_locale"
+	ProblemUnknownRuleSet    gen.ValueProblem = "unknown_rule_set"
+	ProblemNotRecognized     gen.ValueProblem = "not_recognized"
+	ProblemTooManyPlaces     gen.ValueProblem = "too_many_places"
 )
 
 var Problems = []gen.ValueProblem{
 	ProblemNotANumber, ProblemOutOfRange, ProblemNegativeWeight, ProblemZeroWeights, ProblemTotalNotOnPlaces,
 	ProblemUnknownCurrency, ProblemCurrencyNotInUse, ProblemNoMinorUnit, ProblemUnknownUnit, ProblemIncompatibleUnits,
 	ProblemUnsupportedUnit, ProblemOffsetUnit, ProblemNotAnExpression, ProblemDivisionByZero,
+	ProblemUnsupportedLocale, ProblemUnknownRuleSet, ProblemNotRecognized, ProblemTooManyPlaces,
 }
 
 type Rounding struct {

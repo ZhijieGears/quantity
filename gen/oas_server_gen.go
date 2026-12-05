@@ -66,6 +66,35 @@ type Handler interface {
 	//
 	// POST /currencies/describe
 	DescribeCurrencies(ctx context.Context, req *CurrencyRequest) (*DescribeCurrenciesOK, error)
+	// DescribeSpellout implements describeSpellout operation.
+	//
+	// Says which rules a locale uses and its rule sets.
+	//
+	// POST /numbers/spellout-locales
+	DescribeSpellout(ctx context.Context, req *DescribeSpelloutReq) (*DescribeSpelloutOK, error)
+	// ReadChineseAmounts implements readChineseAmounts operation.
+	//
+	// Every form the PBOC rules allow: with or without the prefix, 零 where it may be left out, 整 or
+	// 正, 元 or 圆. The number is written with two decimal places.
+	//
+	// POST /amounts/chinese/read
+	ReadChineseAmounts(ctx context.Context, req *ChineseAmountsRequest) (*ReadChineseAmountsOK, error)
+	// ReadChineseDates implements readChineseDates operation.
+	//
+	// Only the form writeChineseDates writes; a month or day without its required 零 or 壹 is
+	// not_recognized.
+	//
+	// POST /dates/chinese/read
+	ReadChineseDates(ctx context.Context, req *ReadChineseDatesReq) (*ReadChineseDatesOK, error)
+	// ReadNumbers implements readNumbers operation.
+	//
+	// The inverse of spellNumbers, by the strict parse of ICU's rule-based number format: the whole text
+	// must be a number the rule set writes (the case of letters and spacing must match). Without rule_set
+	// every public spellout rule set of the locale is tried. The result is exact. Needs the data package
+	// spellout.
+	//
+	// POST /numbers/read
+	ReadNumbers(ctx context.Context, req *ReadRequest) (*ReadNumbersOK, error)
 	// RoundAmounts implements roundAmounts operation.
 	//
 	// Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
@@ -86,6 +115,42 @@ type Handler interface {
 	//
 	// POST /numbers/round
 	RoundNumbers(ctx context.Context, req *RoundRequest) (*RoundNumbersOK, error)
+	// SpellNumbers implements spellNumbers operation.
+	//
+	// The rule-based number formats of Unicode CLDR 48 (the rbnf rule files ICU uses): spellout rule sets
+	// (spellout-numbering, spellout-cardinal, spellout-ordinal, spellout-numbering-year and the
+	// grammatical forms of each language: spellout-cardinal-feminine...), the digit ordinals
+	// (digits-ordinal: 1st, 1.º) and the numbering systems of root (roman-upper, hebrew,
+	// armenian-lower...). rule_set names one without its %; without it the locale's default
+	// (spellout-numbering). The locale is a BCP 47 tag; its rules are found through the parent locales of
+	// CLDR (en-AU uses en, pt-AO uses pt-PT, zh-TW uses zh-Hant). Numbers with decimals are written by the
+	// locale's fraction rule (one point two five); trailing zeros of the decimals are not read. Whole
+	// numbers beyond ±(2^63 - 1) are out_of_range. Needs the data package spellout.
+	//
+	// POST /numbers/spell
+	SpellNumbers(ctx context.Context, req *SpellRequest) (*SpellNumbersOK, error)
+	// WriteChineseAmounts implements writeChineseAmounts operation.
+	//
+	// By the rules of the People's Bank of China for filling in instruments and settlement vouchers
+	// (《正确填写票据和结算 凭证的基本规定》): 壹贰叁肆伍陆柒捌玖,
+	// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分, and after 角 when there is
+	// no 分; one 零 for zeros between digits; 零 after 元 when the 元 digit is 0 and 角 is not, and
+	// when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分, 叁佰贰拾伍元零肆分); no
+	// 零 where the rules allow leaving it out (壹拾万柒仟元). Tens start with 壹 (壹拾元整).
+	// prefix (default 人民币) goes before the amount; "" for none. Amounts have at most two decimal
+	// places and are below 10^16; negative ones start with 负.
+	//
+	// POST /amounts/chinese
+	WriteChineseAmounts(ctx context.Context, req *ChineseAmountsRequest) (*WriteChineseAmountsOK, error)
+	// WriteChineseDates implements writeChineseDates operation.
+	//
+	// By the PBOC rules for the date of issue: the year digit by digit (贰零贰陆年); 零 before the
+	// months 壹, 贰 and 壹拾 (零壹月, 零壹拾月, 壹拾壹月); 零 before the days 壹 to 玖
+	// and 壹拾, 贰拾, 叁拾 (零玖日, 零贰拾日), 壹 before the days 拾壹 to 拾玖
+	// (壹拾伍日).
+	//
+	// POST /dates/chinese
+	WriteChineseDates(ctx context.Context, req *WriteChineseDatesReq) (*WriteChineseDatesOK, error)
 	// NewError creates *ProblemStatusCode from error returned by handler.
 	//
 	// Used for common default response.

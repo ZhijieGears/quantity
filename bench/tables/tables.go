@@ -54,17 +54,17 @@ var Currencies = sync.OnceValue(func() *ops.Currencies {
 
 var Today = time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
 
-var Units = sync.OnceValue(func() *ops.Units {
-	root, err := os.OpenRoot(filepath.Join(repo(), "data", "units", "sources"))
+func built(name string) *datapack.Pack {
+	root, err := os.OpenRoot(filepath.Join(repo(), "data", name, "sources"))
 	if err != nil {
 		panic(err)
 	}
 	defer func() { _ = root.Close() }()
-	meta, rows, err := data.Recipes["units"].Build(root, nil)
+	meta, rows, err := data.Recipes[name].Build(root, nil)
 	if err != nil {
 		panic(err)
 	}
-	meta.Name, meta.Snapshot = "units", true
+	meta.Name, meta.Snapshot = name, true
 	b, err := datapack.Build(meta, rows)
 	if err != nil {
 		panic(err)
@@ -73,9 +73,17 @@ var Units = sync.OnceValue(func() *ops.Units {
 	if err != nil {
 		panic(err)
 	}
-	u, err := data.UnitsOf(p)
+	return p
+}
+
+func must[T any](v T, err error) T {
 	if err != nil {
 		panic(err)
 	}
-	return u
-})
+	return v
+}
+
+var (
+	Units    = sync.OnceValue(func() *ops.Units { return must(data.UnitsOf(built("units"))) })
+	Spellout = sync.OnceValue(func() *ops.Spellout { return must(data.SpelloutOf(built("spellout"))) })
+)

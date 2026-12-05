@@ -76,6 +76,11 @@ var Parts = []Part{
 		{"martinlindhe/unit", martinlindheConvert, "martinlindhe-unit"},
 		{"bcicen/go-units", goUnitsConvert, "go-units"},
 	}},
+	{"数字的读法", "spell-numbers.json", all, answer("text"), []Candidate{
+		{Own, ownSpell, "own"},
+		{"moul.io/number-to-words", moulSpell, "number-to-words"},
+		{"divan/num2words", divanSpell, "num2words"},
+	}},
 	{"按比例分摊", "allocate-amounts.json", inOrder, answer("shares"), []Candidate{
 		{Own, ownAllocate, "own"},
 		{"bojanz/currency", bojanzAllocate, "bojanz-currency"},

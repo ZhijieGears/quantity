@@ -11,9 +11,14 @@ import (
 func main() {
 	currencies := tables.Currencies()
 	units := tables.Units()
+	spellout := tables.Spellout()
 	rounding := ops.Rounding{Mode: gen.RoundingModeHalfEven, Places: 2}
 	day := ops.Day(tables.Today)
 	measure.Run(func(c map[string]any) {
+		if locale := measure.Str(measure.Param(c, "locale")); locale != "" {
+			_, _ = spellout.Spell(&gen.SpellRequest{Locale: locale, Values: []gen.Decimal{gen.Decimal(measure.Str(c["value"]))}})
+			return
+		}
 		if v, ok := c["value"].(string); ok {
 			rounding.Round(v)
 			return
@@ -26,5 +31,5 @@ func main() {
 		currencies.Round(day, gen.RoundingModeHalfUp, gen.Amount{Amount: gen.Decimal(measure.Field(c, "amount")), Currency: "EUR"})
 		ops.Allocate(ops.AllocateOptions{Method: gen.AllocateRequestMethodInOrder, Places: 2},
 			gen.Allocation{Total: gen.Decimal(measure.Field(c, "total")), Weights: []gen.Decimal{"1", "2"}})
-	}, "round-numbers.json", "allocate-amounts.json", "round-amounts.json", "convert-units.json")
+	}, "round-numbers.json", "allocate-amounts.json", "round-amounts.json", "convert-units.json", "spell-numbers.json")
 }

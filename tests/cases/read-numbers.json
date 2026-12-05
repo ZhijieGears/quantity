@@ -1,0 +1,2548 @@
+{
+ "operation": "readNumbers",
+ "note": "From RuleBasedNumberFormat.parse of ICU4J 78.3 (strict) over the spellout rule sets of the locale; the texts are written by spellNumbers. The cases with a rule_set and the problems are by hand; ICU parses with every public rule set and cannot be limited to one.",
+ "cases": [
+  {
+   "params": {
+    "locale": "af"
+   },
+   "value": "vyf-en-sestig",
+   "number": "65"
+  },
+  {
+   "params": {
+    "locale": "af"
+   },
+   "value": "honderd agt",
+   "number": "108"
+  },
+  {
+   "params": {
+    "locale": "af"
+   },
+   "value": "nege-en-vyftig",
+   "number": "59"
+  },
+  {
+   "params": {
+    "locale": "af"
+   },
+   "value": "vyftigste",
+   "number": "50"
+  },
+  {
+   "params": {
+    "locale": "ak"
+   },
+   "value": "aha-abien",
+   "number": "200"
+  },
+  {
+   "params": {
+    "locale": "ak"
+   },
+   "value": "abiasa akron",
+   "number": "39"
+  },
+  {
+   "params": {
+    "locale": "ak"
+   },
+   "value": "­ɔha-na-­anan",
+   "number": "104"
+  },
+  {
+   "params": {
+    "locale": "ak"
+   },
+   "value": "a-ɛ-tɔ-so-mpem-ɔha-na-apem",
+   "number": "101000"
+  },
+  {
+   "params": {
+    "locale": "am"
+   },
+   "value": "ሦስት አስር ስምንት",
+   "number": "38"
+  },
+  {
+   "params": {
+    "locale": "am"
+   },
+   "value": "ዘጠኝ አስር ዘጠኝ",
+   "number": "99"
+  },
+  {
+   "params": {
+    "locale": "am"
+   },
+   "value": "ሁለት ሺኛ",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "locale": "am"
+   },
+   "value": "መቶኛ",
+   "number": "100"
+  },
+  {
+   "params": {
+    "locale": "ar"
+   },
+   "value": "إحدى عشر",
+   "number": "11"
+  },
+  {
+   "params": {
+    "locale": "ar"
+   },
+   "value": "الخامسة والسبعون",
+   "number": "75"
+  },
+  {
+   "params": {
+    "locale": "ar"
+   },
+   "value": "السابع والسبعون",
+   "number": "77"
+  },
+  {
+   "params": {
+    "locale": "ar"
+   },
+   "value": "واحدة",
+   "number": "1"
+  },
+  {
+   "params": {
+    "locale": "az"
+   },
+   "value": "dörd",
+   "number": "4"
+  },
+  {
+   "params": {
+    "locale": "az"
+   },
+   "value": "iyirmi bir",
+   "number": "21"
+  },
+  {
+   "params": {
+    "locale": "az"
+   },
+   "value": "səkkiz",
+   "number": "8"
+  },
+  {
+   "params": {
+    "locale": "az"
+   },
+   "value": "bir milyon",
+   "number": "1000000"
+  },
+  {
+   "params": {
+    "locale": "be"
+   },
+   "value": "трыццаць першая",
+   "number": "31"
+  },
+  {
+   "params": {
+    "locale": "be"
+   },
+   "value": "дзявятая",
+   "number": "9"
+  },
+  {
+   "params": {
+    "locale": "be"
+   },
+   "value": "-7,8",
+   "number": "-7.8"
+  },
+  {
+   "params": {
+    "locale": "be"
+   },
+   "value": "дзевяноста трэйці",
+   "number": "93"
+  },
+  {
+   "params": {
+    "locale": "bg"
+   },
+   "value": "седемдесет и две",
+   "number": "72"
+  },
+  {
+   "params": {
+    "locale": "bg"
+   },
+   "value": "нула цяло и нула пет",
+   "number": "0.05"
+  },
+  {
+   "params": {
+    "locale": "bg"
+   },
+   "value": "деветдесет и трима",
+   "number": "93"
+  },
+  {
+   "params": {
+    "locale": "bg"
+   },
+   "value": "четиридесет и шестима",
+   "number": "46"
+  },
+  {
+   "params": {
+    "locale": "bs"
+   },
+   "value": "jedno",
+   "number": "1"
+  },
+  {
+   "params": {
+    "locale": "bs"
+   },
+   "value": "devedeset osam",
+   "number": "98"
+  },
+  {
+   "params": {
+    "locale": "bs"
+   },
+   "value": "sto jedinica hiljada",
+   "number": "101000"
+  },
+  {
+   "params": {
+    "locale": "bs"
+   },
+   "value": "sto šestnaest",
+   "number": "116"
+  },
+  {
+   "params": {
+    "locale": "ca"
+   },
+   "value": "cent dosè",
+   "number": "102"
+  },
+  {
+   "params": {
+    "locale": "ca"
+   },
+   "value": "cent unena",
+   "number": "101"
+  },
+  {
+   "params": {
+    "locale": "ca"
+   },
+   "value": "setze",
+   "number": "16"
+  },
+  {
+   "params": {
+    "locale": "ca"
+   },
+   "value": "quaranta-cinc",
+   "number": "45"
+  },
+  {
+   "params": {
+    "locale": "ccp"
+   },
+   "value": "𑄆𑄇𑄴𑄥𑄧 𑄇𑄪𑄢𑄨 𑄆𑄇𑄴 𑄛𑄳𑄆𑄘𑄳𑄠𑄬",
+   "number": "121"
+  },
+  {
+   "params": {
+    "locale": "ccp"
+   },
+   "value": "𑄆𑄇𑄴𑄥𑄧 𑄇𑄪𑄢𑄨 𑄖𑄨𑄚𑄴",
+   "number": "123"
+  },
+  {
+   "params": {
+    "locale": "ccp"
+   },
+   "value": "𑄶.𑄶",
+   "number": "0"
+  },
+  {
+   "params": {
+    "locale": "ccp"
+   },
+   "value": "𑄶.𑄻",
+   "number": "0.5"
+  },
+  {
+   "params": {
+    "locale": "chr"
+   },
+   "value": "ꮝꭺꭿ",
+   "number": "10"
+  },
+  {
+   "params": {
+    "locale": "chr"
+   },
+   "value": "ꮝꭺꭿ ꭲꮿꭶᏼꮅ ꮠꮼ",
+   "number": "10001"
+  },
+  {
+   "params": {
+    "locale": "chr"
+   },
+   "value": "ꮕꭹꮝꭺ ꭶꮅꮙꭹ",
+   "number": "47"
+  },
+  {
+   "params": {
+    "locale": "chr"
+   },
+   "value": "ꮠꮼ ꭲꮿꭶᏼꮅ ꮠꮼ ꮝꭺꭿꮵꮖ",
+   "number": "1100"
+  },
+  {
+   "params": {
+    "locale": "cs"
+   },
+   "value": "jedenáct",
+   "number": "11"
+  },
+  {
+   "params": {
+    "locale": "cs"
+   },
+   "value": "dvacet",
+   "number": "20"
+  },
+  {
+   "params": {
+    "locale": "cs"
+   },
+   "value": "padesát pět",
+   "number": "55"
+  },
+  {
+   "params": {
+    "locale": "cs"
+   },
+   "value": "třicet sedm",
+   "number": "37"
+  },
+  {
+   "params": {
+    "locale": "cy"
+   },
+   "value": "un cant naw",
+   "number": "109"
+  },
+  {
+   "params": {
+    "locale": "cy"
+   },
+   "value": "un cant chwe",
+   "number": "106"
+  },
+  {
+   "params": {
+    "locale": "cy"
+   },
+   "value": "dau mil un",
+   "number": "2001"
+  },
+  {
+   "params": {
+    "locale": "cy"
+   },
+   "value": "dau ddeg un mil",
+   "number": "21000"
+  },
+  {
+   "params": {
+    "locale": "da"
+   },
+   "value": "tusind ni hundrede og ni­og­halvfemsindstyvende",
+   "number": "1999"
+  },
+  {
+   "params": {
+    "locale": "da"
+   },
+   "value": "halvfems",
+   "number": "90"
+  },
+  {
+   "params": {
+    "locale": "da"
+   },
+   "value": "ni­og­tres",
+   "number": "69"
+  },
+  {
+   "params": {
+    "locale": "da"
+   },
+   "value": "hundrede og to­og­tyve",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "de"
+   },
+   "value": "acht­und­achtzigstem",
+   "number": "88"
+  },
+  {
+   "params": {
+    "locale": "de"
+   },
+   "value": "ein­hundert­zwei­und­zwanzigste",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "de"
+   },
+   "value": "ein­und­achtzigsten",
+   "number": "81"
+  },
+  {
+   "params": {
+    "locale": "de"
+   },
+   "value": "einem",
+   "number": "1"
+  },
+  {
+   "params": {
+    "locale": "de-CH"
+   },
+   "value": "zwei­und­achtzigster",
+   "number": "82"
+  },
+  {
+   "params": {
+    "locale": "de-CH"
+   },
+   "value": "drei­und­zwanzigsten",
+   "number": "23"
+  },
+  {
+   "params": {
+    "locale": "de-CH"
+   },
+   "value": "ein­hundert­elftes",
+   "number": "111"
+  },
+  {
+   "params": {
+    "locale": "de-CH"
+   },
+   "value": "acht­und­vierzig",
+   "number": "48"
+  },
+  {
+   "params": {
+    "locale": "ee"
+   },
+   "value": "blaasieke vɔ asiekelia",
+   "number": "99"
+  },
+  {
+   "params": {
+    "locale": "ee"
+   },
+   "value": "blaadre vɔ ene",
+   "number": "74"
+  },
+  {
+   "params": {
+    "locale": "ee"
+   },
+   "value": "miliɔn akpe ɖekalia",
+   "number": "1000000000"
+  },
+  {
+   "params": {
+    "locale": "ee"
+   },
+   "value": "ewo",
+   "number": "10"
+  },
+  {
+   "params": {
+    "locale": "el"
+   },
+   "value": "0,0",
+   "number": "0"
+  },
+  {
+   "params": {
+    "locale": "el"
+   },
+   "value": "τεσσαρακοστή έβδομη",
+   "number": "47"
+  },
+  {
+   "params": {
+    "locale": "el"
+   },
+   "value": "τρίτο",
+   "number": "3"
+  },
+  {
+   "params": {
+    "locale": "el"
+   },
+   "value": "χιλιοστός εκατοστός",
+   "number": "1100"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "one hundred and twenty-second",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "eighty-sixth",
+   "number": "86"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "one hundred and sixth",
+   "number": "106"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "one hundred eighth",
+   "number": "108"
+  },
+  {
+   "params": {
+    "locale": "en-IN"
+   },
+   "value": "one hundred and sixth",
+   "number": "106"
+  },
+  {
+   "params": {
+    "locale": "en-IN"
+   },
+   "value": "one thousand first",
+   "number": "1001"
+  },
+  {
+   "params": {
+    "locale": "en-IN"
+   },
+   "value": "twenty-eight",
+   "number": "28"
+  },
+  {
+   "params": {
+    "locale": "en-IN"
+   },
+   "value": "one hundred and thirteenth",
+   "number": "113"
+  },
+  {
+   "params": {
+    "locale": "eo"
+   },
+   "value": "dek sep",
+   "number": "17"
+  },
+  {
+   "params": {
+    "locale": "eo"
+   },
+   "value": "okdek kvar",
+   "number": "84"
+  },
+  {
+   "params": {
+    "locale": "eo"
+   },
+   "value": "oka",
+   "number": "8"
+  },
+  {
+   "params": {
+    "locale": "eo"
+   },
+   "value": "dek naŭ",
+   "number": "19"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "centésima tercera",
+   "number": "103"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "decimoprimera",
+   "number": "11"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "centésima décima",
+   "number": "110"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "trigésimo séptimos",
+   "number": "37"
+  },
+  {
+   "params": {
+    "locale": "et"
+   },
+   "value": "neliteist",
+   "number": "14"
+  },
+  {
+   "params": {
+    "locale": "et"
+   },
+   "value": "seitsekümmend seitse",
+   "number": "77"
+  },
+  {
+   "params": {
+    "locale": "et"
+   },
+   "value": "1 000 000 000 000 000 000",
+   "number": "1000000000000000000"
+  },
+  {
+   "params": {
+    "locale": "et"
+   },
+   "value": "ükssada kaksteist",
+   "number": "112"
+  },
+  {
+   "params": {
+    "locale": "fa"
+   },
+   "value": "صد و هجده",
+   "number": "118"
+  },
+  {
+   "params": {
+    "locale": "fa"
+   },
+   "value": "صد و بیست و یک",
+   "number": "121"
+  },
+  {
+   "params": {
+    "locale": "fa"
+   },
+   "value": "صد و چهار",
+   "number": "104"
+  },
+  {
+   "params": {
+    "locale": "fa"
+   },
+   "value": "هفتاد و پنج",
+   "number": "75"
+  },
+  {
+   "params": {
+    "locale": "fa-AF"
+   },
+   "value": "۰٫۰",
+   "number": "0"
+  },
+  {
+   "params": {
+    "locale": "fa-AF"
+   },
+   "value": "صفر عشاریه پنج",
+   "number": "0.5"
+  },
+  {
+   "params": {
+    "locale": "fa-AF"
+   },
+   "value": "۹٬۲۲۳٬۳۷۲٬۰۳۶٬۸۵۴٬۷۷۵٬۸۰۷",
+   "number": "9223372036854775807"
+  },
+  {
+   "params": {
+    "locale": "fa-AF"
+   },
+   "value": "چهل و یک",
+   "number": "41"
+  },
+  {
+   "params": {
+    "locale": "ff"
+   },
+   "value": "sappo e ɗiɗo",
+   "number": "12"
+  },
+  {
+   "params": {
+    "locale": "ff"
+   },
+   "value": "cepanze jeenawi e jeegoʼo",
+   "number": "96"
+  },
+  {
+   "params": {
+    "locale": "ff"
+   },
+   "value": "cepanze jeeɗiɗo e jeegomo",
+   "number": "76"
+  },
+  {
+   "params": {
+    "locale": "ff"
+   },
+   "value": "temedere gooto e jeetato",
+   "number": "108"
+  },
+  {
+   "params": {
+    "locale": "fi"
+   },
+   "value": "kolmissa­kymmenissä­kuusissa",
+   "number": "36"
+  },
+  {
+   "params": {
+    "locale": "fi"
+   },
+   "value": "yhdensistätoista",
+   "number": "11"
+  },
+  {
+   "params": {
+    "locale": "fi"
+   },
+   "value": "sadannen­neljännentoista",
+   "number": "114"
+  },
+  {
+   "params": {
+    "locale": "fi"
+   },
+   "value": "miljardinsina",
+   "number": "1000000000"
+  },
+  {
+   "params": {
+    "locale": "fil"
+   },
+   "value": "limá",
+   "number": "5"
+  },
+  {
+   "params": {
+    "locale": "fil"
+   },
+   "value": "ika siyám na pû’t limá",
+   "number": "95"
+  },
+  {
+   "params": {
+    "locale": "fil"
+   },
+   "value": "limáng pû’t limá",
+   "number": "55"
+  },
+  {
+   "params": {
+    "locale": "fil"
+   },
+   "value": "ika isáng libó",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "locale": "fo"
+   },
+   "value": "tjúgo­fimm",
+   "number": "25"
+  },
+  {
+   "params": {
+    "locale": "fo"
+   },
+   "value": "fýrati­tvær",
+   "number": "42"
+  },
+  {
+   "params": {
+    "locale": "fo"
+   },
+   "value": "áttati­tvey",
+   "number": "82"
+  },
+  {
+   "params": {
+    "locale": "fo"
+   },
+   "value": "null",
+   "number": "0"
+  },
+  {
+   "params": {
+    "locale": "fr"
+   },
+   "value": "soixante-et-une",
+   "number": "61"
+  },
+  {
+   "params": {
+    "locale": "fr"
+   },
+   "value": "quatre-vingt-huitièmes",
+   "number": "88"
+  },
+  {
+   "params": {
+    "locale": "fr"
+   },
+   "value": "cent dixièmes",
+   "number": "110"
+  },
+  {
+   "params": {
+    "locale": "fr"
+   },
+   "value": "trentième",
+   "number": "30"
+  },
+  {
+   "params": {
+    "locale": "fr-BE"
+   },
+   "value": "cent vingt-deux",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "fr-BE"
+   },
+   "value": "millièmes",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "locale": "fr-BE"
+   },
+   "value": "septante-cinquième",
+   "number": "75"
+  },
+  {
+   "params": {
+    "locale": "fr-BE"
+   },
+   "value": "septante-sixièmes",
+   "number": "76"
+  },
+  {
+   "params": {
+    "locale": "fr-CH"
+   },
+   "value": "deux cent une",
+   "number": "201"
+  },
+  {
+   "params": {
+    "locale": "fr-CH"
+   },
+   "value": "septante-cinquième",
+   "number": "75"
+  },
+  {
+   "params": {
+    "locale": "fr-CH"
+   },
+   "value": "nonante-quatrièmes",
+   "number": "94"
+  },
+  {
+   "params": {
+    "locale": "fr-CH"
+   },
+   "value": "cent vingt-deuxième",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "ga"
+   },
+   "value": "daichead a ceathair",
+   "number": "44"
+  },
+  {
+   "params": {
+    "locale": "ga"
+   },
+   "value": "tríocha a seacht",
+   "number": "37"
+  },
+  {
+   "params": {
+    "locale": "ga"
+   },
+   "value": "daichead a dó",
+   "number": "42"
+  },
+  {
+   "params": {
+    "locale": "ga"
+   },
+   "value": "daichead",
+   "number": "40"
+  },
+  {
+   "params": {
+    "locale": "gu"
+   },
+   "value": "એક સો એકમી",
+   "number": "101"
+  },
+  {
+   "params": {
+    "locale": "gu"
+   },
+   "value": "બે સો",
+   "number": "200"
+  },
+  {
+   "params": {
+    "locale": "gu"
+   },
+   "value": "અઢાર",
+   "number": "18"
+  },
+  {
+   "params": {
+    "locale": "gu"
+   },
+   "value": "નકારાત્મક પેહલી",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "locale": "he"
+   },
+   "value": "חמישים וחמישה",
+   "number": "55"
+  },
+  {
+   "params": {
+    "locale": "he"
+   },
+   "value": "מינוס ראשונה",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "locale": "he"
+   },
+   "value": "שלושים וארבעה",
+   "number": "34"
+  },
+  {
+   "params": {
+    "locale": "he"
+   },
+   "value": "חמישים ושלושה",
+   "number": "53"
+  },
+  {
+   "params": {
+    "locale": "hi"
+   },
+   "value": "अड़तीसवें",
+   "number": "38"
+  },
+  {
+   "params": {
+    "locale": "hi"
+   },
+   "value": "इक्कीस हज़ार",
+   "number": "21000"
+  },
+  {
+   "params": {
+    "locale": "hi"
+   },
+   "value": "साठवी",
+   "number": "60"
+  },
+  {
+   "params": {
+    "locale": "hi"
+   },
+   "value": "बारह दशमलव पाँच",
+   "number": "12.5"
+  },
+  {
+   "params": {
+    "locale": "hr"
+   },
+   "value": "petnaesti",
+   "number": "15"
+  },
+  {
+   "params": {
+    "locale": "hr"
+   },
+   "value": "1,2o",
+   "number": "1.2"
+  },
+  {
+   "params": {
+    "locale": "hr"
+   },
+   "value": "dvije tisućei",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "locale": "hr"
+   },
+   "value": "sto zarez nula jedno",
+   "number": "100.01"
+  },
+  {
+   "params": {
+    "locale": "hu"
+   },
+   "value": "hetven­öt",
+   "number": "75"
+  },
+  {
+   "params": {
+    "locale": "hu"
+   },
+   "value": "harminc­nyolc",
+   "number": "38"
+  },
+  {
+   "params": {
+    "locale": "hu"
+   },
+   "value": "kilencvenegyedik",
+   "number": "91"
+  },
+  {
+   "params": {
+    "locale": "hu"
+   },
+   "value": "száz­egy­ezer",
+   "number": "101000"
+  },
+  {
+   "params": {
+    "locale": "hy"
+   },
+   "value": "յոթանասուն­երկու",
+   "number": "72"
+  },
+  {
+   "params": {
+    "locale": "hy"
+   },
+   "value": "ինը­հարյուր իննասուն­ինը",
+   "number": "999"
+  },
+  {
+   "params": {
+    "locale": "hy"
+   },
+   "value": "երեսուն­երկու",
+   "number": "32"
+  },
+  {
+   "params": {
+    "locale": "hy"
+   },
+   "value": "քսան­երեք",
+   "number": "23"
+  },
+  {
+   "params": {
+    "locale": "id"
+   },
+   "value": "delapan belas",
+   "number": "18"
+  },
+  {
+   "params": {
+    "locale": "id"
+   },
+   "value": "satu kuadriliun",
+   "number": "1000000000000000"
+  },
+  {
+   "params": {
+    "locale": "id"
+   },
+   "value": "keseratus dua belas",
+   "number": "112"
+  },
+  {
+   "params": {
+    "locale": "id"
+   },
+   "value": "kedua ribu satu",
+   "number": "2001"
+  },
+  {
+   "params": {
+    "locale": "is"
+   },
+   "value": "eitt­hundrað og sjó",
+   "number": "107"
+  },
+  {
+   "params": {
+    "locale": "is"
+   },
+   "value": "þrjátíu og þrjár",
+   "number": "33"
+  },
+  {
+   "params": {
+    "locale": "is"
+   },
+   "value": "eitt­hundrað og tíu",
+   "number": "110"
+  },
+  {
+   "params": {
+    "locale": "is"
+   },
+   "value": "sjötíu og sex",
+   "number": "76"
+  },
+  {
+   "params": {
+    "locale": "it"
+   },
+   "value": "cento­uno­mille­simo",
+   "number": "101000"
+  },
+  {
+   "params": {
+    "locale": "it"
+   },
+   "value": "cinquant­ottesima",
+   "number": "58"
+  },
+  {
+   "params": {
+    "locale": "it"
+   },
+   "value": "quaranta­quattresime",
+   "number": "44"
+  },
+  {
+   "params": {
+    "locale": "it"
+   },
+   "value": "ottanta­novesimo",
+   "number": "89"
+  },
+  {
+   "params": {
+    "locale": "ja"
+   },
+   "value": "86",
+   "number": "86"
+  },
+  {
+   "params": {
+    "locale": "ja"
+   },
+   "value": "13",
+   "number": "13"
+  },
+  {
+   "params": {
+    "locale": "ja"
+   },
+   "value": "弐千弐拾四",
+   "number": "2024"
+  },
+  {
+   "params": {
+    "locale": "ja"
+   },
+   "value": "八拾",
+   "number": "80"
+  },
+  {
+   "params": {
+    "locale": "ka"
+   },
+   "value": "ას­ოცდა­ოთხი",
+   "number": "124"
+  },
+  {
+   "params": {
+    "locale": "ka"
+   },
+   "value": "ორმოცდა­ჩვიდმეტი",
+   "number": "57"
+  },
+  {
+   "params": {
+    "locale": "ka"
+   },
+   "value": "სამოცდა­სამი",
+   "number": "63"
+  },
+  {
+   "params": {
+    "locale": "ka"
+   },
+   "value": "ას­ჩვიდმეტი",
+   "number": "117"
+  },
+  {
+   "params": {
+    "locale": "kk"
+   },
+   "value": "отыз үш",
+   "number": "33"
+  },
+  {
+   "params": {
+    "locale": "kk"
+   },
+   "value": "он екі мың үш жүз қырық бесінші",
+   "number": "12345"
+  },
+  {
+   "params": {
+    "locale": "kk"
+   },
+   "value": "оныншы",
+   "number": "10"
+  },
+  {
+   "params": {
+    "locale": "kk"
+   },
+   "value": "жүз тоғыз",
+   "number": "109"
+  },
+  {
+   "params": {
+    "locale": "kl"
+   },
+   "value": "sisamanik qulillit arfinillit",
+   "number": "46"
+  },
+  {
+   "params": {
+    "locale": "kl"
+   },
+   "value": "ataaseq komma marluk tallimat",
+   "number": "1.25"
+  },
+  {
+   "params": {
+    "locale": "kl"
+   },
+   "value": "marluk komma tallimat",
+   "number": "2.5"
+  },
+  {
+   "params": {
+    "locale": "kl"
+   },
+   "value": "sisamanik qulillit arfineq-pingasut",
+   "number": "48"
+  },
+  {
+   "params": {
+    "locale": "km"
+   },
+   "value": "ប៉ែតសិប​បួន",
+   "number": "84"
+  },
+  {
+   "params": {
+    "locale": "km"
+   },
+   "value": "ទីដប់​មួយ",
+   "number": "11"
+  },
+  {
+   "params": {
+    "locale": "km"
+   },
+   "value": "ទីចិតសិប​ប្រាំបួន",
+   "number": "79"
+  },
+  {
+   "params": {
+    "locale": "km"
+   },
+   "value": "ទីហុកសិប​បួន",
+   "number": "64"
+  },
+  {
+   "params": {
+    "locale": "ko"
+   },
+   "value": "칠십삼째",
+   "number": "73"
+  },
+  {
+   "params": {
+    "locale": "ko"
+   },
+   "value": "열 여덟",
+   "number": "18"
+  },
+  {
+   "params": {
+    "locale": "ko"
+   },
+   "value": "백십사 번째",
+   "number": "114"
+  },
+  {
+   "params": {
+    "locale": "ko"
+   },
+   "value": "육십사째",
+   "number": "64"
+  },
+  {
+   "params": {
+    "locale": "ky"
+   },
+   "value": "отуз",
+   "number": "30"
+  },
+  {
+   "params": {
+    "locale": "ky"
+   },
+   "value": "жыйырма бир миңиңчи",
+   "number": "21000"
+  },
+  {
+   "params": {
+    "locale": "ky"
+   },
+   "value": "бир жүз он бешинчи",
+   "number": "115"
+  },
+  {
+   "params": {
+    "locale": "ky"
+   },
+   "value": "бир жүз алтынчы",
+   "number": "106"
+  },
+  {
+   "params": {
+    "locale": "lb"
+   },
+   "value": "siwwenzegst",
+   "number": "70"
+  },
+  {
+   "params": {
+    "locale": "lb"
+   },
+   "value": "­honnert­éischter",
+   "number": "101"
+  },
+  {
+   "params": {
+    "locale": "lb"
+   },
+   "value": "véierannonzeg",
+   "number": "94"
+  },
+  {
+   "params": {
+    "locale": "lb"
+   },
+   "value": "zéng­dausend­eent",
+   "number": "10001"
+  },
+  {
+   "params": {
+    "locale": "lo"
+   },
+   "value": "ແປດ​ສິບ​ຫ້າ",
+   "number": "85"
+  },
+  {
+   "params": {
+    "locale": "lo"
+   },
+   "value": "ເກົ້າ​ສິບ​ເອັດ",
+   "number": "91"
+  },
+  {
+   "params": {
+    "locale": "lo"
+   },
+   "value": "ที่​ເຈັດ",
+   "number": "7"
+  },
+  {
+   "params": {
+    "locale": "lo"
+   },
+   "value": "ເກົ້າ​ສິບ​ຫ້າ",
+   "number": "95"
+  },
+  {
+   "params": {
+    "locale": "lrc"
+   },
+   "value": "هفتاد و دۏ",
+   "number": "72"
+  },
+  {
+   "params": {
+    "locale": "lrc"
+   },
+   "value": "یٱک هزار و صد",
+   "number": "1100"
+  },
+  {
+   "params": {
+    "locale": "lrc"
+   },
+   "value": "۲٫۵",
+   "number": "2.5"
+  },
+  {
+   "params": {
+    "locale": "lrc"
+   },
+   "value": "شٱصد و دۏ",
+   "number": "62"
+  },
+  {
+   "params": {
+    "locale": "lt"
+   },
+   "value": "keturiasdešimt devynių",
+   "number": "49"
+  },
+  {
+   "params": {
+    "locale": "lt"
+   },
+   "value": "septyniasdešimt devintiems",
+   "number": "79"
+  },
+  {
+   "params": {
+    "locale": "lt"
+   },
+   "value": "šimtas antras",
+   "number": "102"
+  },
+  {
+   "params": {
+    "locale": "lt"
+   },
+   "value": "šešiasdešimt septintuose",
+   "number": "67"
+  },
+  {
+   "params": {
+    "locale": "lv"
+   },
+   "value": "piecdesmit septiņas",
+   "number": "57"
+  },
+  {
+   "params": {
+    "locale": "lv"
+   },
+   "value": "trīsdesmit sešas",
+   "number": "36"
+  },
+  {
+   "params": {
+    "locale": "lv"
+   },
+   "value": "piecdesmit četras",
+   "number": "54"
+  },
+  {
+   "params": {
+    "locale": "lv"
+   },
+   "value": "pieci",
+   "number": "5"
+  },
+  {
+   "params": {
+    "locale": "mk"
+   },
+   "value": "еднасто дваесет и два",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "mk"
+   },
+   "value": "седумдесет",
+   "number": "70"
+  },
+  {
+   "params": {
+    "locale": "mk"
+   },
+   "value": "деведесет и две",
+   "number": "92"
+  },
+  {
+   "params": {
+    "locale": "mk"
+   },
+   "value": "осумдесет и шест",
+   "number": "86"
+  },
+  {
+   "params": {
+    "locale": "ms"
+   },
+   "value": "100",
+   "number": "100"
+  },
+  {
+   "params": {
+    "locale": "ms"
+   },
+   "value": "negatif pertama",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "locale": "ms"
+   },
+   "value": "seratus empat",
+   "number": "104"
+  },
+  {
+   "params": {
+    "locale": "ms"
+   },
+   "value": "kelima puluh satu",
+   "number": "51"
+  },
+  {
+   "params": {
+    "locale": "mt"
+   },
+   "value": "mitt punt żero waħda",
+   "number": "100.01"
+  },
+  {
+   "params": {
+    "locale": "mt"
+   },
+   "value": "mija u tnax",
+   "number": "112"
+  },
+  {
+   "params": {
+    "locale": "mt"
+   },
+   "value": "tmienja u disgħin",
+   "number": "98"
+  },
+  {
+   "params": {
+    "locale": "mt"
+   },
+   "value": "mija u wieħed elf",
+   "number": "101000"
+  },
+  {
+   "params": {
+    "locale": "my"
+   },
+   "value": "နှစ်ဆယ်တစ်",
+   "number": "21"
+  },
+  {
+   "params": {
+    "locale": "my"
+   },
+   "value": "သတ္တမ",
+   "number": "7"
+  },
+  {
+   "params": {
+    "locale": "my"
+   },
+   "value": "သုံးဆယ်တစ်",
+   "number": "31"
+  },
+  {
+   "params": {
+    "locale": "my"
+   },
+   "value": "တစ်ရာ့ဆယ့်ခုနှစ်",
+   "number": "117"
+  },
+  {
+   "params": {
+    "locale": "ne"
+   },
+   "value": "छत्तिस",
+   "number": "36"
+  },
+  {
+   "params": {
+    "locale": "ne"
+   },
+   "value": "एकहत्तरौँ",
+   "number": "71"
+  },
+  {
+   "params": {
+    "locale": "ne"
+   },
+   "value": "सन्ताउन्नौँ",
+   "number": "57"
+  },
+  {
+   "params": {
+    "locale": "ne"
+   },
+   "value": "चौहत्तरौँ",
+   "number": "74"
+  },
+  {
+   "params": {
+    "locale": "nl"
+   },
+   "value": "twaalf­duizend­drie­honderd­vijf­en­veertig",
+   "number": "12345"
+  },
+  {
+   "params": {
+    "locale": "nl"
+   },
+   "value": "negen­en­veertig",
+   "number": "49"
+  },
+  {
+   "params": {
+    "locale": "nl"
+   },
+   "value": "een­en­vijftigste",
+   "number": "51"
+  },
+  {
+   "params": {
+    "locale": "nl"
+   },
+   "value": "twee­ën­vijftig",
+   "number": "52"
+  },
+  {
+   "params": {
+    "locale": "nn"
+   },
+   "value": "førti­to",
+   "number": "42"
+  },
+  {
+   "params": {
+    "locale": "nn"
+   },
+   "value": "førti",
+   "number": "40"
+  },
+  {
+   "params": {
+    "locale": "nn"
+   },
+   "value": "sytten",
+   "number": "17"
+  },
+  {
+   "params": {
+    "locale": "nn"
+   },
+   "value": "eitt hundre og åtte",
+   "number": "108"
+  },
+  {
+   "params": {
+    "locale": "no"
+   },
+   "value": "sytti­sjuende",
+   "number": "77"
+  },
+  {
+   "params": {
+    "locale": "no"
+   },
+   "value": "én million to hundre og tretti­fire tusen fem hundre og seksti­sju",
+   "number": "1234567"
+  },
+  {
+   "params": {
+    "locale": "no"
+   },
+   "value": "femti­andre",
+   "number": "52"
+  },
+  {
+   "params": {
+    "locale": "no"
+   },
+   "value": "minus ett",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "locale": "pl"
+   },
+   "value": "szesdziesiątych szóstych",
+   "number": "66"
+  },
+  {
+   "params": {
+    "locale": "pl"
+   },
+   "value": "piętdziesiątą dziewiątą",
+   "number": "59"
+  },
+  {
+   "params": {
+    "locale": "pl"
+   },
+   "value": "dwoma tysiącami jeden",
+   "number": "2001"
+  },
+  {
+   "params": {
+    "locale": "pl"
+   },
+   "value": "sto szesnastych",
+   "number": "116"
+  },
+  {
+   "params": {
+    "locale": "pt"
+   },
+   "value": "duas mil e vinte e quatro",
+   "number": "2024"
+  },
+  {
+   "params": {
+    "locale": "pt"
+   },
+   "value": "trigésima quarta",
+   "number": "34"
+  },
+  {
+   "params": {
+    "locale": "pt"
+   },
+   "value": "quadragésimo terceiro",
+   "number": "43"
+  },
+  {
+   "params": {
+    "locale": "pt"
+   },
+   "value": "oitenta e duas",
+   "number": "82"
+  },
+  {
+   "params": {
+    "locale": "pt-PT"
+   },
+   "value": "centésima décima nona",
+   "number": "119"
+  },
+  {
+   "params": {
+    "locale": "pt-PT"
+   },
+   "value": "milésima centésima",
+   "number": "1100"
+  },
+  {
+   "params": {
+    "locale": "pt-PT"
+   },
+   "value": "doze",
+   "number": "12"
+  },
+  {
+   "params": {
+    "locale": "pt-PT"
+   },
+   "value": "trinta e oito",
+   "number": "38"
+  },
+  {
+   "params": {
+    "locale": "qu"
+   },
+   "value": "tawa chunka pusaq-ni-yuq-ñiqin",
+   "number": "48"
+  },
+  {
+   "params": {
+    "locale": "qu"
+   },
+   "value": "huk pachak iskay chunka kinsa-yuq",
+   "number": "123"
+  },
+  {
+   "params": {
+    "locale": "qu"
+   },
+   "value": "huk pachak tawa-ñiqin",
+   "number": "104"
+  },
+  {
+   "params": {
+    "locale": "qu"
+   },
+   "value": "tawa chunka suqta-yuq-ñiqin",
+   "number": "46"
+  },
+  {
+   "params": {
+    "locale": "ro"
+   },
+   "value": "una sută una mii",
+   "number": "101000"
+  },
+  {
+   "params": {
+    "locale": "ro"
+   },
+   "value": "-7,8",
+   "number": "-7.8"
+  },
+  {
+   "params": {
+    "locale": "ro"
+   },
+   "value": "șasezeci",
+   "number": "60"
+  },
+  {
+   "params": {
+    "locale": "ro"
+   },
+   "value": "minus patruzeci și două",
+   "number": "-42"
+  },
+  {
+   "params": {
+    "locale": "ru"
+   },
+   "value": "девяноста одних",
+   "number": "91"
+  },
+  {
+   "params": {
+    "locale": "ru"
+   },
+   "value": "восемьдесят седьмыми",
+   "number": "87"
+  },
+  {
+   "params": {
+    "locale": "ru"
+   },
+   "value": "двенадцать тысяч триста сорок пятый",
+   "number": "12345"
+  },
+  {
+   "params": {
+    "locale": "ru"
+   },
+   "value": "двадцать седьмую",
+   "number": "27"
+  },
+  {
+   "params": {
+    "locale": "se"
+   },
+   "value": "guokte­logi­okta­duhát",
+   "number": "21000"
+  },
+  {
+   "params": {
+    "locale": "se"
+   },
+   "value": "golbma­logi­njeallje",
+   "number": "34"
+  },
+  {
+   "params": {
+    "locale": "se"
+   },
+   "value": "okta­čuođi­guokte­logi­golbma",
+   "number": "123"
+  },
+  {
+   "params": {
+    "locale": "se"
+   },
+   "value": "golbma­logi­vihtta",
+   "number": "35"
+  },
+  {
+   "params": {
+    "locale": "sk"
+   },
+   "value": "osemdesiat­jeden",
+   "number": "81"
+  },
+  {
+   "params": {
+    "locale": "sk"
+   },
+   "value": "3,1",
+   "number": "3.1"
+  },
+  {
+   "params": {
+    "locale": "sk"
+   },
+   "value": "jedna­sto šesť",
+   "number": "106"
+  },
+  {
+   "params": {
+    "locale": "sk"
+   },
+   "value": "jedna tisíc jedno",
+   "number": "1001"
+  },
+  {
+   "params": {
+    "locale": "sl"
+   },
+   "value": "osemdeset sedem",
+   "number": "87"
+  },
+  {
+   "params": {
+    "locale": "sl"
+   },
+   "value": "petdeset dve",
+   "number": "52"
+  },
+  {
+   "params": {
+    "locale": "sl"
+   },
+   "value": "sto petnajst",
+   "number": "115"
+  },
+  {
+   "params": {
+    "locale": "sl"
+   },
+   "value": "sto dvaset dva",
+   "number": "122"
+  },
+  {
+   "params": {
+    "locale": "sq"
+   },
+   "value": "dymbëdhjetë presje pesë",
+   "number": "12.5"
+  },
+  {
+   "params": {
+    "locale": "sq"
+   },
+   "value": "shtatëmbëdhjetë",
+   "number": "17"
+  },
+  {
+   "params": {
+    "locale": "sq"
+   },
+   "value": "minus dyzet e dy",
+   "number": "-42"
+  },
+  {
+   "params": {
+    "locale": "sq"
+   },
+   "value": "nëntëdhjetë e nëntë",
+   "number": "99"
+  },
+  {
+   "params": {
+    "locale": "sr"
+   },
+   "value": "шеснаести",
+   "number": "16"
+  },
+  {
+   "params": {
+    "locale": "sr"
+   },
+   "value": "педесет и шест",
+   "number": "56"
+  },
+  {
+   "params": {
+    "locale": "sr"
+   },
+   "value": "0",
+   "number": "0"
+  },
+  {
+   "params": {
+    "locale": "sr"
+   },
+   "value": "педесет и једно",
+   "number": "51"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn"
+   },
+   "value": "pedeset i jedna",
+   "number": "51"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn"
+   },
+   "value": "jedna hiljadu",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn"
+   },
+   "value": "pedeset i osam",
+   "number": "58"
+  },
+  {
+   "params": {
+    "locale": "sr-Latn"
+   },
+   "value": "devedeset i dva",
+   "number": "92"
+  },
+  {
+   "params": {
+    "locale": "su"
+   },
+   "value": "saratus sabelas",
+   "number": "111"
+  },
+  {
+   "params": {
+    "locale": "su"
+   },
+   "value": "katilu puluh lima",
+   "number": "35"
+  },
+  {
+   "params": {
+    "locale": "su"
+   },
+   "value": "dalapan puluh dua",
+   "number": "82"
+  },
+  {
+   "params": {
+    "locale": "su"
+   },
+   "value": "saratus salapan",
+   "number": "109"
+  },
+  {
+   "params": {
+    "locale": "sv"
+   },
+   "value": "tjugo­en",
+   "number": "21"
+  },
+  {
+   "params": {
+    "locale": "sv"
+   },
+   "value": "femtio­ett",
+   "number": "51"
+  },
+  {
+   "params": {
+    "locale": "sv"
+   },
+   "value": "en",
+   "number": "1"
+  },
+  {
+   "params": {
+    "locale": "sv"
+   },
+   "value": "femtio­åtta",
+   "number": "58"
+  },
+  {
+   "params": {
+    "locale": "sw"
+   },
+   "value": "wa sabini na tatu",
+   "number": "73"
+  },
+  {
+   "params": {
+    "locale": "sw"
+   },
+   "value": "wa mia moja na tisa",
+   "number": "109"
+  },
+  {
+   "params": {
+    "locale": "sw"
+   },
+   "value": "tisini na tisa",
+   "number": "99"
+  },
+  {
+   "params": {
+    "locale": "sw"
+   },
+   "value": "wa thelathini na moja",
+   "number": "31"
+  },
+  {
+   "params": {
+    "locale": "ta"
+   },
+   "value": "அறுபது ஐந்து",
+   "number": "65"
+  },
+  {
+   "params": {
+    "locale": "ta"
+   },
+   "value": "எண்பது",
+   "number": "80"
+  },
+  {
+   "params": {
+    "locale": "ta"
+   },
+   "value": "26ாவது",
+   "number": "26"
+  },
+  {
+   "params": {
+    "locale": "ta"
+   },
+   "value": "ஐம்பது ஏழு",
+   "number": "57"
+  },
+  {
+   "params": {
+    "locale": "th"
+   },
+   "value": "ยี่​สิบ​เอ็ด",
+   "number": "21"
+  },
+  {
+   "params": {
+    "locale": "th"
+   },
+   "value": "หนึ่ง​ร้อย​ยี่​สิบ​สี่",
+   "number": "124"
+  },
+  {
+   "params": {
+    "locale": "th"
+   },
+   "value": "หนึ่ง​พัน​เก้า​ร้อย​เก้า​สิบ​เก้า",
+   "number": "1999"
+  },
+  {
+   "params": {
+    "locale": "th"
+   },
+   "value": "แปด",
+   "number": "8"
+  },
+  {
+   "params": {
+    "locale": "tr"
+   },
+   "value": "yetmiş birinci",
+   "number": "71"
+  },
+  {
+   "params": {
+    "locale": "tr"
+   },
+   "value": "doksan bir",
+   "number": "91"
+  },
+  {
+   "params": {
+    "locale": "tr"
+   },
+   "value": "doksanıncı",
+   "number": "90"
+  },
+  {
+   "params": {
+    "locale": "tr"
+   },
+   "value": "yüz on sekiz",
+   "number": "118"
+  },
+  {
+   "params": {
+    "locale": "uk"
+   },
+   "value": "один мільйон",
+   "number": "1000000"
+  },
+  {
+   "params": {
+    "locale": "uk"
+   },
+   "value": "сорок",
+   "number": "40"
+  },
+  {
+   "params": {
+    "locale": "uk"
+   },
+   "value": "пʼятдесят пʼять",
+   "number": "55"
+  },
+  {
+   "params": {
+    "locale": "uk"
+   },
+   "value": "двісті один",
+   "number": "201"
+  },
+  {
+   "params": {
+    "locale": "vec"
+   },
+   "value": "manca cuarant­adù",
+   "number": "-42"
+  },
+  {
+   "params": {
+    "locale": "vec"
+   },
+   "value": "­dódeze",
+   "number": "12"
+  },
+  {
+   "params": {
+    "locale": "vec"
+   },
+   "value": "sesanta­duèzemo",
+   "number": "62"
+  },
+  {
+   "params": {
+    "locale": "vec"
+   },
+   "value": "0",
+   "number": "0"
+  },
+  {
+   "params": {
+    "locale": "vi"
+   },
+   "value": "thứ bảy mươi hai",
+   "number": "72"
+  },
+  {
+   "params": {
+    "locale": "vi"
+   },
+   "value": "chín mươi bảy",
+   "number": "97"
+  },
+  {
+   "params": {
+    "locale": "vi"
+   },
+   "value": "tám mươi",
+   "number": "80"
+  },
+  {
+   "params": {
+    "locale": "vi"
+   },
+   "value": "thứ mười nghìn không trăm lẻ một",
+   "number": "10001"
+  },
+  {
+   "params": {
+    "locale": "yue"
+   },
+   "value": "負肆拾貳",
+   "number": "-42"
+  },
+  {
+   "params": {
+    "locale": "yue"
+   },
+   "value": "第一百一十三",
+   "number": "113"
+  },
+  {
+   "params": {
+    "locale": "yue"
+   },
+   "value": "捌拾陸",
+   "number": "86"
+  },
+  {
+   "params": {
+    "locale": "yue"
+   },
+   "value": "七十四",
+   "number": "74"
+  },
+  {
+   "params": {
+    "locale": "yue-Hans"
+   },
+   "value": "十七",
+   "number": "17"
+  },
+  {
+   "params": {
+    "locale": "yue-Hans"
+   },
+   "value": "第一百一十六",
+   "number": "116"
+  },
+  {
+   "params": {
+    "locale": "yue-Hans"
+   },
+   "value": "第四十六",
+   "number": "46"
+  },
+  {
+   "params": {
+    "locale": "yue-Hans"
+   },
+   "value": "肆拾叁",
+   "number": "43"
+  },
+  {
+   "params": {
+    "locale": "zh"
+   },
+   "value": "第一百一十九",
+   "number": "119"
+  },
+  {
+   "params": {
+    "locale": "zh"
+   },
+   "value": "第二十二",
+   "number": "22"
+  },
+  {
+   "params": {
+    "locale": "zh"
+   },
+   "value": "第二十六",
+   "number": "26"
+  },
+  {
+   "params": {
+    "locale": "zh"
+   },
+   "value": "卌八",
+   "number": "48"
+  },
+  {
+   "params": {
+    "locale": "zh-Hant"
+   },
+   "value": "拾伍",
+   "number": "15"
+  },
+  {
+   "params": {
+    "locale": "zh-Hant"
+   },
+   "value": "兩萬一千",
+   "number": "21000"
+  },
+  {
+   "params": {
+    "locale": "zh-Hant"
+   },
+   "value": "壹兆",
+   "number": "1000000000000"
+  },
+  {
+   "params": {
+    "locale": "zh-Hant"
+   },
+   "value": "陸拾貳",
+   "number": "62"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "one thousand two hundred thirty-four",
+   "number": "1234"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "minus three point two five",
+   "number": "-3.25"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-ordinal"
+   },
+   "value": "twenty-first",
+   "number": "21"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-numbering-year"
+   },
+   "value": "nineteen oh-five",
+   "number": "1905"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "digits-ordinal"
+   },
+   "value": "23rd",
+   "number": "23"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "roman-upper"
+   },
+   "value": "MCMXCIX",
+   "number": "1999"
+  },
+  {
+   "params": {
+    "locale": "ru",
+    "rule_set": "spellout-cardinal-feminine"
+   },
+   "value": "одна целая пять десятых",
+   "number": "1.5"
+  },
+  {
+   "params": {
+    "locale": "zh-TW"
+   },
+   "value": "一萬零八十六",
+   "number": "10086"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "one thousand one hundred and",
+   "problem": "not_recognized"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "One",
+   "problem": "not_recognized"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "",
+   "problem": "not_recognized"
+  },
+  {
+   "params": {
+    "locale": "en"
+   },
+   "value": "forty-two ",
+   "problem": "not_recognized"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal-feminine"
+   },
+   "value": "one",
+   "problem": "unknown_rule_set"
+  },
+  {
+   "params": {
+    "locale": "tg"
+   },
+   "value": "one",
+   "problem": "unsupported_locale"
+  }
+ ]
+}

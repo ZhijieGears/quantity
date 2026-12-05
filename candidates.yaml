@@ -1,8 +1,21 @@
 lang: go
 functions:
   "数字、金额与日期的文字形式：按语言读写（例如中文大写、英文的 words）与解析":
-    - {part: 数字的读法, status: 未开始, note: "按语言把数写成文字与读回：CLDR RBNF（cldr-json cldr-rbnf）做成数据包，对照 ICU 78"}
-    - {part: 中文大写金额与票据日期, status: 未开始, country: CN, note: 按中国人民银行《正确填写票据和结算凭证的基本规定》写与读}
+    - part: 数字的读法
+      status: 进行中
+      note: "spellNumbers、readNumbers、describeSpellout：CLDR 48 的 RBNF 规则文件（cldr-rbnf 48.0.0，88 种语言的 spellout、40 种的 digits-ordinal，root 的罗马、希伯来、亚美尼亚等记数法）做成数据包 spellout，连同 cldr-core 的复数规则、父区域与 likely subtags，cldr-numbers-full 的数字符号；自己写的规则解释器照 ICU4J 78.3 的 RuleBasedNumberFormat（NFRule、NFRuleSet、NFSubstitution）：替换、括号、>>> 回退、分数规则集、$(cardinal,...)$ 复数、DecimalFormat 模式；整数用 int64，小数用精确的有理数（ICU 用 double）。读回照 ICU 的严格解析（不做依赖排序规则的宽松解析），结果是精确值。对照 ICU4J 78.3：87 个区域的全部公开规则集 × 160 个数共 113635 次写法，除下面三处外与 ICU 逐字相同；把写出的文字用 ICU 的 parse 读回，49340 次结果全部相同（包括 ICU 读错的那些，规则本身有歧义）；用例 2104 个写法、362 个读法全部来自 ICU 或按规则手算。与 ICU 不同的三处：fr-CH 的千位分隔符，cldr-json 48.0.0 是 U+202F，ICU 78.3 的数据是 '（只在超出规则范围、改用数字的大数上看得到）；没有 -x 规则的规则集里的负小数（ko spellout-numbering 的 -7.75），ICU 取 floor 写成负八点七五，本 Gear 取向零的整数部分写成负七点七五，-1 与 0 之间的报 out_of_range；sr 的 spellout-ordinal 在 9×10^18 附近两者都写出不成词的结果（规则本身的问题）。只有 root 规则（写数字）的语言报 unsupported_locale，ICU 会退到 JVM 的默认语言；sr-ME 照 CLDR 的 likely subtags 用拉丁字母，ICU 78.3 用西里尔字母。其他日期的文字形式：日期的读写在 lexical（normalizeDate），各历法的日期文字在 calendar，这里不重复。moul.io/number-to-words 只有 16 种语言的整数基数词、与 CLDR 的写法多数不同，divan/num2words 只有英语与乌克兰语；donna-legal/word2number 只把英语的文字读成数、没有许可证，不测"
+      refs: [{title: "UTS #35 Part 3: Numbers, Rule-Based Number Formatting（CLDR 48）", url: https://www.unicode.org/reports/tr35/tr35-numbers.html}, {title: "cldr-json 48.0.0 cldr-rbnf", url: https://github.com/unicode-org/cldr-json/tree/48.0.0}, {title: ICU4J 78.3 RuleBasedNumberFormat（对照）, url: https://unicode-org.github.io/icu/userguide/format_parse/numbers/rbnf.html}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: moul.io/number-to-words, project: https://github.com/moul/number-to-words, version: v0.7.0, lang: go, license: MIT, note: 每种语言一个整数函数，只比默认与基数词规则集的整数用例}
+        - {name: divan/num2words, project: https://github.com/divan/num2words, version: v1.0.3, lang: go, license: MIT, note: 英语与乌克兰语的整数}
+    - part: 中文大写金额与票据日期
+      status: 进行中
+      country: CN
+      note: "writeChineseAmounts、readChineseAmounts、writeChineseDates、readChineseDates：按中国人民银行《正确填写票据和结算凭证的基本规定》第二条（五）至（七）。规定允许两种写法的，写第一种：元位是 0 而角位不是 0 时写“元零叁角”，万位是 0 而千位不是 0 时不写零（壹拾万柒仟元），角之后不写整；读的时候两种都认，也认“正”与“圆”，拒绝规定不许的写法（角位是 0 而分位不是 0 时元后没有零、“壹佰贰”、没有整的“壹元”）。金额最多两位小数、小于 10^16，负数前加“负”（规定没有负数，这是本 Gear 的写法）。日期按规定：月为壹、贰、壹拾的前加零，日为壹至玖与壹拾、贰拾、叁拾的前加零，拾壹至拾玖的前加壹；读只认这一种写法。用例是规定里的例子加手写。没有找到按这份规定读写的 Go 库，不比"
+      refs: [{title: 中国人民银行《正确填写票据和结算凭证的基本规定》（1997）}]
+      candidates:
+        - {own: true, lang: go}
   "单位换算（含各地的传统单位）与带单位的计算":
     - part: 单位换算
       status: 进行中

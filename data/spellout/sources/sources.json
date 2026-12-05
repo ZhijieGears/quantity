@@ -1,0 +1,20 @@
+[
+ {
+  "file": "cldr-core.tgz",
+  "url": "https://registry.npmjs.org/cldr-core/-/cldr-core-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "3b739a175e47e50905050a34612584fd5590c9352b11f36e3498eacff1c9aa94"
+ },
+ {
+  "file": "cldr-numbers-full.tgz",
+  "url": "https://registry.npmjs.org/cldr-numbers-full/-/cldr-numbers-full-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "d3d12515b0f6f7c4b5f82586b52b16164a0cffbf4d45a9f2bd894380a96b1cb3"
+ },
+ {
+  "file": "cldr-rbnf.tgz",
+  "url": "https://registry.npmjs.org/cldr-rbnf/-/cldr-rbnf-48.0.0.tgz",
+  "retrieved": "2026-12-05",
+  "sha256": "5df0463366e349b39ec7857fdd39cb4fa29c269374f8b762988c9c15f81bb6b4"
+ }
+]

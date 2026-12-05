@@ -85,6 +85,35 @@ type Invoker interface {
 	//
 	// POST /currencies/describe
 	DescribeCurrencies(ctx context.Context, request *CurrencyRequest) (*DescribeCurrenciesOK, error)
+	// DescribeSpellout invokes describeSpellout operation.
+	//
+	// Says which rules a locale uses and its rule sets.
+	//
+	// POST /numbers/spellout-locales
+	DescribeSpellout(ctx context.Context, request *DescribeSpelloutReq) (*DescribeSpelloutOK, error)
+	// ReadChineseAmounts invokes readChineseAmounts operation.
+	//
+	// Every form the PBOC rules allow: with or without the prefix, 零 where it may be left out, 整 or
+	// 正, 元 or 圆. The number is written with two decimal places.
+	//
+	// POST /amounts/chinese/read
+	ReadChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (*ReadChineseAmountsOK, error)
+	// ReadChineseDates invokes readChineseDates operation.
+	//
+	// Only the form writeChineseDates writes; a month or day without its required 零 or 壹 is
+	// not_recognized.
+	//
+	// POST /dates/chinese/read
+	ReadChineseDates(ctx context.Context, request *ReadChineseDatesReq) (*ReadChineseDatesOK, error)
+	// ReadNumbers invokes readNumbers operation.
+	//
+	// The inverse of spellNumbers, by the strict parse of ICU's rule-based number format: the whole text
+	// must be a number the rule set writes (the case of letters and spacing must match). Without rule_set
+	// every public spellout rule set of the locale is tried. The result is exact. Needs the data package
+	// spellout.
+	//
+	// POST /numbers/read
+	ReadNumbers(ctx context.Context, request *ReadRequest) (*ReadNumbersOK, error)
 	// RoundAmounts invokes roundAmounts operation.
 	//
 	// Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
@@ -105,6 +134,42 @@ type Invoker interface {
 	//
 	// POST /numbers/round
 	RoundNumbers(ctx context.Context, request *RoundRequest) (*RoundNumbersOK, error)
+	// SpellNumbers invokes spellNumbers operation.
+	//
+	// The rule-based number formats of Unicode CLDR 48 (the rbnf rule files ICU uses): spellout rule sets
+	// (spellout-numbering, spellout-cardinal, spellout-ordinal, spellout-numbering-year and the
+	// grammatical forms of each language: spellout-cardinal-feminine...), the digit ordinals
+	// (digits-ordinal: 1st, 1.º) and the numbering systems of root (roman-upper, hebrew,
+	// armenian-lower...). rule_set names one without its %; without it the locale's default
+	// (spellout-numbering). The locale is a BCP 47 tag; its rules are found through the parent locales of
+	// CLDR (en-AU uses en, pt-AO uses pt-PT, zh-TW uses zh-Hant). Numbers with decimals are written by the
+	// locale's fraction rule (one point two five); trailing zeros of the decimals are not read. Whole
+	// numbers beyond ±(2^63 - 1) are out_of_range. Needs the data package spellout.
+	//
+	// POST /numbers/spell
+	SpellNumbers(ctx context.Context, request *SpellRequest) (*SpellNumbersOK, error)
+	// WriteChineseAmounts invokes writeChineseAmounts operation.
+	//
+	// By the rules of the People's Bank of China for filling in instruments and settlement vouchers
+	// (《正确填写票据和结算 凭证的基本规定》): 壹贰叁肆伍陆柒捌玖,
+	// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分, and after 角 when there is
+	// no 分; one 零 for zeros between digits; 零 after 元 when the 元 digit is 0 and 角 is not, and
+	// when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分, 叁佰贰拾伍元零肆分); no
+	// 零 where the rules allow leaving it out (壹拾万柒仟元). Tens start with 壹 (壹拾元整).
+	// prefix (default 人民币) goes before the amount; "" for none. Amounts have at most two decimal
+	// places and are below 10^16; negative ones start with 负.
+	//
+	// POST /amounts/chinese
+	WriteChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (*WriteChineseAmountsOK, error)
+	// WriteChineseDates invokes writeChineseDates operation.
+	//
+	// By the PBOC rules for the date of issue: the year digit by digit (贰零贰陆年); 零 before the
+	// months 壹, 贰 and 壹拾 (零壹月, 零壹拾月, 壹拾壹月); 零 before the days 壹 to 玖
+	// and 壹拾, 贰拾, 叁拾 (零玖日, 零贰拾日), 壹 before the days 拾壹 to 拾玖
+	// (壹拾伍日).
+	//
+	// POST /dates/chinese
+	WriteChineseDates(ctx context.Context, request *WriteChineseDatesReq) (*WriteChineseDatesOK, error)
 }
 
 // Client implements OAS client.
@@ -589,6 +654,343 @@ func (c *Client) sendDescribeCurrencies(ctx context.Context, request *CurrencyRe
 	return result, nil
 }
 
+// DescribeSpellout invokes describeSpellout operation.
+//
+// Says which rules a locale uses and its rule sets.
+//
+// POST /numbers/spellout-locales
+func (c *Client) DescribeSpellout(ctx context.Context, request *DescribeSpelloutReq) (*DescribeSpelloutOK, error) {
+	res, err := c.sendDescribeSpellout(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendDescribeSpellout(ctx context.Context, request *DescribeSpelloutReq) (res *DescribeSpelloutOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("describeSpellout"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/numbers/spellout-locales"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DescribeSpelloutOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/numbers/spellout-locales"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDescribeSpelloutRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDescribeSpelloutResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadChineseAmounts invokes readChineseAmounts operation.
+//
+// Every form the PBOC rules allow: with or without the prefix, 零 where it may be left out, 整 or
+// 正, 元 or 圆. The number is written with two decimal places.
+//
+// POST /amounts/chinese/read
+func (c *Client) ReadChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (*ReadChineseAmountsOK, error) {
+	res, err := c.sendReadChineseAmounts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendReadChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (res *ReadChineseAmountsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("readChineseAmounts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/amounts/chinese/read"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadChineseAmountsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/amounts/chinese/read"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeReadChineseAmountsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadChineseAmountsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadChineseDates invokes readChineseDates operation.
+//
+// Only the form writeChineseDates writes; a month or day without its required 零 or 壹 is
+// not_recognized.
+//
+// POST /dates/chinese/read
+func (c *Client) ReadChineseDates(ctx context.Context, request *ReadChineseDatesReq) (*ReadChineseDatesOK, error) {
+	res, err := c.sendReadChineseDates(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendReadChineseDates(ctx context.Context, request *ReadChineseDatesReq) (res *ReadChineseDatesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("readChineseDates"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/dates/chinese/read"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadChineseDatesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/dates/chinese/read"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeReadChineseDatesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadChineseDatesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadNumbers invokes readNumbers operation.
+//
+// The inverse of spellNumbers, by the strict parse of ICU's rule-based number format: the whole text
+// must be a number the rule set writes (the case of letters and spacing must match). Without rule_set
+// every public spellout rule set of the locale is tried. The result is exact. Needs the data package
+// spellout.
+//
+// POST /numbers/read
+func (c *Client) ReadNumbers(ctx context.Context, request *ReadRequest) (*ReadNumbersOK, error) {
+	res, err := c.sendReadNumbers(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendReadNumbers(ctx context.Context, request *ReadRequest) (res *ReadNumbersOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("readNumbers"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/numbers/read"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadNumbersOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/numbers/read"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeReadNumbersRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadNumbersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // RoundAmounts invokes roundAmounts operation.
 //
 // Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
@@ -756,6 +1158,273 @@ func (c *Client) sendRoundNumbers(ctx context.Context, request *RoundRequest) (r
 
 	stage = "DecodeResponse"
 	result, err := decodeRoundNumbersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// SpellNumbers invokes spellNumbers operation.
+//
+// The rule-based number formats of Unicode CLDR 48 (the rbnf rule files ICU uses): spellout rule sets
+// (spellout-numbering, spellout-cardinal, spellout-ordinal, spellout-numbering-year and the
+// grammatical forms of each language: spellout-cardinal-feminine...), the digit ordinals
+// (digits-ordinal: 1st, 1.º) and the numbering systems of root (roman-upper, hebrew,
+// armenian-lower...). rule_set names one without its %; without it the locale's default
+// (spellout-numbering). The locale is a BCP 47 tag; its rules are found through the parent locales of
+// CLDR (en-AU uses en, pt-AO uses pt-PT, zh-TW uses zh-Hant). Numbers with decimals are written by the
+// locale's fraction rule (one point two five); trailing zeros of the decimals are not read. Whole
+// numbers beyond ±(2^63 - 1) are out_of_range. Needs the data package spellout.
+//
+// POST /numbers/spell
+func (c *Client) SpellNumbers(ctx context.Context, request *SpellRequest) (*SpellNumbersOK, error) {
+	res, err := c.sendSpellNumbers(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendSpellNumbers(ctx context.Context, request *SpellRequest) (res *SpellNumbersOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("spellNumbers"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/numbers/spell"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, SpellNumbersOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/numbers/spell"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeSpellNumbersRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeSpellNumbersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// WriteChineseAmounts invokes writeChineseAmounts operation.
+//
+// By the rules of the People's Bank of China for filling in instruments and settlement vouchers
+// (《正确填写票据和结算 凭证的基本规定》): 壹贰叁肆伍陆柒捌玖,
+// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分, and after 角 when there is
+// no 分; one 零 for zeros between digits; 零 after 元 when the 元 digit is 0 and 角 is not, and
+// when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分, 叁佰贰拾伍元零肆分); no
+// 零 where the rules allow leaving it out (壹拾万柒仟元). Tens start with 壹 (壹拾元整).
+// prefix (default 人民币) goes before the amount; "" for none. Amounts have at most two decimal
+// places and are below 10^16; negative ones start with 负.
+//
+// POST /amounts/chinese
+func (c *Client) WriteChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (*WriteChineseAmountsOK, error) {
+	res, err := c.sendWriteChineseAmounts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendWriteChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (res *WriteChineseAmountsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("writeChineseAmounts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/amounts/chinese"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, WriteChineseAmountsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/amounts/chinese"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeWriteChineseAmountsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeWriteChineseAmountsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// WriteChineseDates invokes writeChineseDates operation.
+//
+// By the PBOC rules for the date of issue: the year digit by digit (贰零贰陆年); 零 before the
+// months 壹, 贰 and 壹拾 (零壹月, 零壹拾月, 壹拾壹月); 零 before the days 壹 to 玖
+// and 壹拾, 贰拾, 叁拾 (零玖日, 零贰拾日), 壹 before the days 拾壹 to 拾玖
+// (壹拾伍日).
+//
+// POST /dates/chinese
+func (c *Client) WriteChineseDates(ctx context.Context, request *WriteChineseDatesReq) (*WriteChineseDatesOK, error) {
+	res, err := c.sendWriteChineseDates(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendWriteChineseDates(ctx context.Context, request *WriteChineseDatesReq) (res *WriteChineseDatesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("writeChineseDates"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/dates/chinese"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, WriteChineseDatesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/dates/chinese"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeWriteChineseDatesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeWriteChineseDatesResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

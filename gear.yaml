@@ -11,6 +11,13 @@ operations:
   convertCurrencies: {call: request}
   convertUnits: {call: request}
   calculateQuantities: {call: request}
+  spellNumbers: {call: request}
+  readNumbers: {call: request}
+  describeSpellout: {call: request}
+  writeChineseAmounts: {call: request}
+  readChineseAmounts: {call: request}
+  writeChineseDates: {call: request}
+  readChineseDates: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
@@ -21,6 +28,14 @@ data:
     release: https://github.com/ZhijieGears/quantity/releases/download/data/units/2026.12.05/units.gpk
     size: 17880
     sha256: 6ce716ec288668e7be3c92cee290b067cdc7425805ddad6a8b177bc2d12b2cf6
+    license: Unicode-3.0
+    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
+  - name: spellout
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout.gpk
+    size: 524821
+    sha256: 689e49ee876a0f74a2d40b6bd4c39a4382065a46de3ecdb82e3d5ad512a97c3b
     license: Unicode-3.0
     attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
 provided:

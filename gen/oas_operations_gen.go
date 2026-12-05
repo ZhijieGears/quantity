@@ -11,6 +11,13 @@ const (
 	ConvertCurrenciesOperation   OperationName = "ConvertCurrencies"
 	ConvertUnitsOperation        OperationName = "ConvertUnits"
 	DescribeCurrenciesOperation  OperationName = "DescribeCurrencies"
+	DescribeSpelloutOperation    OperationName = "DescribeSpellout"
+	ReadChineseAmountsOperation  OperationName = "ReadChineseAmounts"
+	ReadChineseDatesOperation    OperationName = "ReadChineseDates"
+	ReadNumbersOperation         OperationName = "ReadNumbers"
 	RoundAmountsOperation        OperationName = "RoundAmounts"
 	RoundNumbersOperation        OperationName = "RoundNumbers"
+	SpellNumbersOperation        OperationName = "SpellNumbers"
+	WriteChineseAmountsOperation OperationName = "WriteChineseAmounts"
+	WriteChineseDatesOperation   OperationName = "WriteChineseDates"
 )

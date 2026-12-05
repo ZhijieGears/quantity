@@ -344,6 +344,33 @@ func (s *CalculateRequest) SetValues(val []string) {
 	s.Values = val
 }
 
+// Ref: #/components/schemas/ChineseAmountsRequest
+type ChineseAmountsRequest struct {
+	// Text before the amount; 人民币 when not given.
+	Prefix OptString `json:"prefix"`
+	Values []string  `json:"values"`
+}
+
+// GetPrefix returns the value of Prefix.
+func (s *ChineseAmountsRequest) GetPrefix() OptString {
+	return s.Prefix
+}
+
+// GetValues returns the value of Values.
+func (s *ChineseAmountsRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetPrefix sets the value of Prefix.
+func (s *ChineseAmountsRequest) SetPrefix(val OptString) {
+	s.Prefix = val
+}
+
+// SetValues sets the value of Values.
+func (s *ChineseAmountsRequest) SetValues(val []string) {
+	s.Values = val
+}
+
 // Ref: #/components/schemas/Conversion
 type Conversion struct {
 	Amount Decimal `json:"amount"`
@@ -697,6 +724,32 @@ func (s *CurrencyResultStatus) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/DateResult
+type DateResult struct {
+	Date    OptDate         `json:"date"`
+	Problem OptValueProblem `json:"problem"`
+}
+
+// GetDate returns the value of Date.
+func (s *DateResult) GetDate() OptDate {
+	return s.Date
+}
+
+// GetProblem returns the value of Problem.
+func (s *DateResult) GetProblem() OptValueProblem {
+	return s.Problem
+}
+
+// SetDate sets the value of Date.
+func (s *DateResult) SetDate(val OptDate) {
+	s.Date = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *DateResult) SetProblem(val OptValueProblem) {
+	s.Problem = val
+}
+
 type Decimal string
 
 type DescribeCurrenciesOK struct {
@@ -713,9 +766,37 @@ func (s *DescribeCurrenciesOK) SetResults(val []CurrencyResult) {
 	s.Results = val
 }
 
+type DescribeSpelloutOK struct {
+	Results []SpelloutResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *DescribeSpelloutOK) GetResults() []SpelloutResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *DescribeSpelloutOK) SetResults(val []SpelloutResult) {
+	s.Results = val
+}
+
+type DescribeSpelloutReq struct {
+	Values []string `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *DescribeSpelloutReq) GetValues() []string {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *DescribeSpelloutReq) SetValues(val []string) {
+	s.Values = val
+}
+
 // Ref: #/components/schemas/NumberResult
 type NumberResult struct {
-	// The rounded number.
+	// The decimal number.
 	Number  OptString       `json:"number"`
 	Problem OptValueProblem `json:"problem"`
 }
@@ -1142,6 +1223,101 @@ func (s *QuantityResult) SetProblem(val OptValueProblem) {
 	s.Problem = val
 }
 
+type ReadChineseAmountsOK struct {
+	Results []NumberResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ReadChineseAmountsOK) GetResults() []NumberResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ReadChineseAmountsOK) SetResults(val []NumberResult) {
+	s.Results = val
+}
+
+type ReadChineseDatesOK struct {
+	Results []DateResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ReadChineseDatesOK) GetResults() []DateResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ReadChineseDatesOK) SetResults(val []DateResult) {
+	s.Results = val
+}
+
+type ReadChineseDatesReq struct {
+	Values []string `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *ReadChineseDatesReq) GetValues() []string {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *ReadChineseDatesReq) SetValues(val []string) {
+	s.Values = val
+}
+
+type ReadNumbersOK struct {
+	Results []NumberResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ReadNumbersOK) GetResults() []NumberResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ReadNumbersOK) SetResults(val []NumberResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ReadRequest
+type ReadRequest struct {
+	// BCP 47 language tag.
+	Locale string `json:"locale"`
+	// Public rule set without its %; every public spellout rule set when not given.
+	RuleSet OptString `json:"rule_set"`
+	Values  []string  `json:"values"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *ReadRequest) GetLocale() string {
+	return s.Locale
+}
+
+// GetRuleSet returns the value of RuleSet.
+func (s *ReadRequest) GetRuleSet() OptString {
+	return s.RuleSet
+}
+
+// GetValues returns the value of Values.
+func (s *ReadRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetLocale sets the value of Locale.
+func (s *ReadRequest) SetLocale(val string) {
+	s.Locale = val
+}
+
+// SetRuleSet sets the value of RuleSet.
+func (s *ReadRequest) SetRuleSet(val OptString) {
+	s.RuleSet = val
+}
+
+// SetValues sets the value of Values.
+func (s *ReadRequest) SetValues(val []string) {
+	s.Values = val
+}
+
 type RoundAmountsOK struct {
 	Results []AmountResult `json:"results"`
 }
@@ -1368,6 +1544,135 @@ func (s *RoundingMode) UnmarshalText(data []byte) error {
 	}
 }
 
+type SpellNumbersOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *SpellNumbersOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *SpellNumbersOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/SpellRequest
+type SpellRequest struct {
+	// BCP 47 language tag.
+	Locale string `json:"locale"`
+	// Public rule set without its %; the locale's default when not given.
+	RuleSet OptString `json:"rule_set"`
+	Values  []Decimal `json:"values"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *SpellRequest) GetLocale() string {
+	return s.Locale
+}
+
+// GetRuleSet returns the value of RuleSet.
+func (s *SpellRequest) GetRuleSet() OptString {
+	return s.RuleSet
+}
+
+// GetValues returns the value of Values.
+func (s *SpellRequest) GetValues() []Decimal {
+	return s.Values
+}
+
+// SetLocale sets the value of Locale.
+func (s *SpellRequest) SetLocale(val string) {
+	s.Locale = val
+}
+
+// SetRuleSet sets the value of RuleSet.
+func (s *SpellRequest) SetRuleSet(val OptString) {
+	s.RuleSet = val
+}
+
+// SetValues sets the value of Values.
+func (s *SpellRequest) SetValues(val []Decimal) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/SpelloutResult
+type SpelloutResult struct {
+	// The CLDR locale whose spellout rules the tag uses.
+	Locale         OptString `json:"locale"`
+	DefaultRuleSet OptString `json:"default_rule_set"`
+	// The public rule sets.
+	RuleSets []string        `json:"rule_sets"`
+	Problem  OptValueProblem `json:"problem"`
+}
+
+// GetLocale returns the value of Locale.
+func (s *SpelloutResult) GetLocale() OptString {
+	return s.Locale
+}
+
+// GetDefaultRuleSet returns the value of DefaultRuleSet.
+func (s *SpelloutResult) GetDefaultRuleSet() OptString {
+	return s.DefaultRuleSet
+}
+
+// GetRuleSets returns the value of RuleSets.
+func (s *SpelloutResult) GetRuleSets() []string {
+	return s.RuleSets
+}
+
+// GetProblem returns the value of Problem.
+func (s *SpelloutResult) GetProblem() OptValueProblem {
+	return s.Problem
+}
+
+// SetLocale sets the value of Locale.
+func (s *SpelloutResult) SetLocale(val OptString) {
+	s.Locale = val
+}
+
+// SetDefaultRuleSet sets the value of DefaultRuleSet.
+func (s *SpelloutResult) SetDefaultRuleSet(val OptString) {
+	s.DefaultRuleSet = val
+}
+
+// SetRuleSets sets the value of RuleSets.
+func (s *SpelloutResult) SetRuleSets(val []string) {
+	s.RuleSets = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *SpelloutResult) SetProblem(val OptValueProblem) {
+	s.Problem = val
+}
+
+// Ref: #/components/schemas/TextResult
+type TextResult struct {
+	Text    OptString       `json:"text"`
+	Problem OptValueProblem `json:"problem"`
+}
+
+// GetText returns the value of Text.
+func (s *TextResult) GetText() OptString {
+	return s.Text
+}
+
+// GetProblem returns the value of Problem.
+func (s *TextResult) GetProblem() OptValueProblem {
+	return s.Problem
+}
+
+// SetText sets the value of Text.
+func (s *TextResult) SetText(val OptString) {
+	s.Text = val
+}
+
+// SetProblem sets the value of Problem.
+func (s *TextResult) SetProblem(val OptValueProblem) {
+	s.Problem = val
+}
+
 // Ref: #/components/schemas/UnitValue
 type UnitValue struct {
 	Number Decimal `json:"number"`
@@ -1395,3 +1700,45 @@ func (s *UnitValue) SetUnit(val string) {
 }
 
 type ValueProblem string
+
+type WriteChineseAmountsOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *WriteChineseAmountsOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *WriteChineseAmountsOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+type WriteChineseDatesOK struct {
+	Results []TextResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *WriteChineseDatesOK) GetResults() []TextResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *WriteChineseDatesOK) SetResults(val []TextResult) {
+	s.Results = val
+}
+
+type WriteChineseDatesReq struct {
+	Values []time.Time `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *WriteChineseDatesReq) GetValues() []time.Time {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *WriteChineseDatesReq) SetValues(val []time.Time) {
+	s.Values = val
+}

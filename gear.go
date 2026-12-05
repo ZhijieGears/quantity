@@ -23,6 +23,8 @@ type Gear struct {
 	currenciesMissing error
 	units             *ops.Units
 	unitsMissing      error
+	spellout          *ops.Spellout
+	spelloutMissing   error
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -53,6 +55,12 @@ func New(dataDir string) (*Gear, error) {
 	}
 	if err := load(s, "units", &g.unitsMissing, func(p *datapack.Pack) (err error) {
 		g.units, err = data.UnitsOf(p)
+		return err
+	}); err != nil {
+		return nil, err
+	}
+	if err := load(s, "spellout", &g.spelloutMissing, func(p *datapack.Pack) (err error) {
+		g.spellout, err = data.SpelloutOf(p)
 		return err
 	}); err != nil {
 		return nil, err
@@ -137,6 +145,61 @@ func (g *Gear) CalculateQuantities(_ context.Context, req *gen.CalculateRequest)
 	p := precision(req.Places, req.Significant, req.Mode)
 	to := req.To.Or("")
 	return &gen.CalculateQuantitiesOK{Results: each(req.Values, func(v string) gen.QuantityResult { return g.units.Calculate(to, p, v) })}, nil
+}
+
+func (g *Gear) SpellNumbers(_ context.Context, req *gen.SpellRequest) (*gen.SpellNumbersOK, error) {
+	if g.spelloutMissing != nil {
+		return nil, g.spelloutMissing
+	}
+	r, err := g.spellout.Spell(req)
+	if err != nil {
+		return nil, err
+	}
+	return &gen.SpellNumbersOK{Results: r}, nil
+}
+
+func (g *Gear) ReadNumbers(_ context.Context, req *gen.ReadRequest) (*gen.ReadNumbersOK, error) {
+	if g.spelloutMissing != nil {
+		return nil, g.spelloutMissing
+	}
+	r, err := g.spellout.Read(req)
+	if err != nil {
+		return nil, err
+	}
+	return &gen.ReadNumbersOK{Results: r}, nil
+}
+
+func (g *Gear) DescribeSpellout(_ context.Context, req *gen.DescribeSpelloutReq) (*gen.DescribeSpelloutOK, error) {
+	if g.spelloutMissing != nil {
+		return nil, g.spelloutMissing
+	}
+	out := make([]gen.SpelloutResult, len(req.Values))
+	for i, v := range req.Values {
+		r, err := g.spellout.Describe(v)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = r
+	}
+	return &gen.DescribeSpelloutOK{Results: out}, nil
+}
+
+func (g *Gear) WriteChineseAmounts(_ context.Context, req *gen.ChineseAmountsRequest) (*gen.WriteChineseAmountsOK, error) {
+	prefix := req.Prefix.Or(ops.DefaultCapitalPrefix)
+	return &gen.WriteChineseAmountsOK{Results: each(req.Values, func(v string) gen.TextResult { return ops.WriteChineseAmount(prefix, v) })}, nil
+}
+
+func (g *Gear) ReadChineseAmounts(_ context.Context, req *gen.ChineseAmountsRequest) (*gen.ReadChineseAmountsOK, error) {
+	prefix := req.Prefix.Or(ops.DefaultCapitalPrefix)
+	return &gen.ReadChineseAmountsOK{Results: each(req.Values, func(v string) gen.NumberResult { return ops.ReadChineseAmount(prefix, v) })}, nil
+}
+
+func (g *Gear) WriteChineseDates(_ context.Context, req *gen.WriteChineseDatesReq) (*gen.WriteChineseDatesOK, error) {
+	return &gen.WriteChineseDatesOK{Results: each(req.Values, ops.WriteChineseDate)}, nil
+}
+
+func (g *Gear) ReadChineseDates(_ context.Context, req *gen.ReadChineseDatesReq) (*gen.ReadChineseDatesOK, error) {
+	return &gen.ReadChineseDatesOK{Results: each(req.Values, ops.ReadChineseDate)}, nil
 }
 
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {

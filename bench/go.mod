@@ -11,9 +11,11 @@ require (
 	github.com/bcicen/go-units v1.0.5
 	github.com/bojanz/currency v1.5.1
 	github.com/cockroachdb/apd/v3 v3.2.3
+	github.com/divan/num2words v1.0.3
 	github.com/govalues/decimal v0.1.36
 	github.com/martinlindhe/unit v0.0.0-20261202080512-eac5e02b8bb2
 	github.com/shopspring/decimal v1.6.0
+	moul.io/number-to-words v0.7.0
 )
 
 require (

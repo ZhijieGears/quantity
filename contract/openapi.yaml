@@ -215,6 +215,212 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/QuantityResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /numbers/spell:
+    post:
+      operationId: spellNumbers
+      summary: Writes numbers in words by the rules of a locale
+      description: |
+        The rule-based number formats of Unicode CLDR 48 (the rbnf rule files ICU uses): spellout rule sets
+        (spellout-numbering, spellout-cardinal, spellout-ordinal, spellout-numbering-year and the grammatical forms
+        of each language: spellout-cardinal-feminine...), the digit ordinals (digits-ordinal: 1st, 1.º) and the
+        numbering systems of root (roman-upper, hebrew, armenian-lower...). rule_set names one without its %; without
+        it the locale's default (spellout-numbering). The locale is a BCP 47 tag; its rules are found through the
+        parent locales of CLDR (en-AU uses en, pt-AO uses pt-PT, zh-TW uses zh-Hant). Numbers with decimals are
+        written by the locale's fraction rule (one point two five); trailing zeros of the decimals are not read.
+        Whole numbers beyond ±(2^63 - 1) are out_of_range. Needs the data package spellout.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SpellRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /numbers/read:
+    post:
+      operationId: readNumbers
+      summary: Reads numbers written in words by the rules of a locale
+      description: |
+        The inverse of spellNumbers, by the strict parse of ICU's rule-based number format: the whole text must be a
+        number the rule set writes (the case of letters and spacing must match). Without rule_set every public
+        spellout rule set of the locale is tried. The result is exact. Needs the data package spellout.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReadRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/NumberResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /numbers/spellout-locales:
+    post:
+      operationId: describeSpellout
+      summary: Says which rules a locale uses and its rule sets
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [values]
+              properties:
+                values:
+                  type: array
+                  minItems: 1
+                  maxItems: 1000
+                  items: {type: string, maxLength: 64, description: BCP 47 language tag}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/SpelloutResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /amounts/chinese:
+    post:
+      operationId: writeChineseAmounts
+      summary: Writes amounts in Chinese financial capitals (大写)
+      description: |
+        By the rules of the People's Bank of China for filling in instruments and settlement vouchers (《正确填写票据和结算
+        凭证的基本规定》): 壹贰叁肆伍陆柒捌玖, 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分, and after 角
+        when there is no 分; one 零 for zeros between digits; 零 after 元 when the 元 digit is 0 and 角 is not, and
+        when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分, 叁佰贰拾伍元零肆分); no 零 where the rules allow leaving
+        it out (壹拾万柒仟元). Tens start with 壹 (壹拾元整). prefix (default 人民币) goes before the amount; "" for none.
+        Amounts have at most two decimal places and are below 10^16; negative ones start with 负.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ChineseAmountsRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /amounts/chinese/read:
+    post:
+      operationId: readChineseAmounts
+      summary: Reads amounts written in Chinese financial capitals
+      description: |
+        Every form the PBOC rules allow: with or without the prefix, 零 where it may be left out, 整 or 正, 元 or 圆.
+        The number is written with two decimal places.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ChineseAmountsRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/NumberResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /dates/chinese:
+    post:
+      operationId: writeChineseDates
+      summary: Writes dates of issue in Chinese capitals, as on instruments
+      description: |
+        By the PBOC rules for the date of issue: the year digit by digit (贰零贰陆年); 零 before the months 壹, 贰 and
+        壹拾 (零壹月, 零壹拾月, 壹拾壹月); 零 before the days 壹 to 玖 and 壹拾, 贰拾, 叁拾 (零玖日, 零贰拾日), 壹 before
+        the days 拾壹 to 拾玖 (壹拾伍日).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [values]
+              properties:
+                values:
+                  type: array
+                  minItems: 1
+                  maxItems: 1000
+                  items: {type: string, format: date}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/TextResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /dates/chinese/read:
+    post:
+      operationId: readChineseDates
+      summary: Reads dates of issue written in Chinese capitals
+      description: Only the form writeChineseDates writes; a month or day without its required 零 or 壹 is not_recognized.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [values]
+              properties:
+                values:
+                  type: array
+                  minItems: 1
+                  maxItems: 1000
+                  items: {type: string, maxLength: 64}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DateResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -250,6 +456,55 @@ components:
         toward zero. half_ceiling: a tie toward positive infinity. half_floor: a tie toward negative infinity. up:
         away from zero. down: toward zero (truncation). ceiling: toward positive infinity. floor: toward negative
         infinity.
+    SpellRequest:
+      type: object
+      required: [locale, values]
+      properties:
+        locale: {type: string, maxLength: 64, description: BCP 47 language tag}
+        rule_set: {type: string, maxLength: 64, description: Public rule set without its %; the locale's default when not given}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Decimal'}
+    ReadRequest:
+      type: object
+      required: [locale, values]
+      properties:
+        locale: {type: string, maxLength: 64, description: BCP 47 language tag}
+        rule_set: {type: string, maxLength: 64, description: Public rule set without its %; every public spellout rule set when not given}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 4096}
+    TextResult:
+      type: object
+      properties:
+        text: {type: string}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+    SpelloutResult:
+      type: object
+      properties:
+        locale: {type: string, description: The CLDR locale whose spellout rules the tag uses}
+        default_rule_set: {type: string}
+        rule_sets: {type: array, items: {type: string}, description: The public rule sets, spellout then ordinal then numbering systems}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+    ChineseAmountsRequest:
+      type: object
+      required: [values]
+      properties:
+        prefix: {type: string, maxLength: 16, description: 'Text before the amount; 人民币 when not given'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 1024}
+    DateResult:
+      type: object
+      properties:
+        date: {type: string, format: date}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
     ValueProblem:
       type: string
       description: |
@@ -263,10 +518,13 @@ components:
         unknown_unit: a unit identifier names no unit. incompatible_units: the dimensions do not match.
         unsupported_unit: a unit CLDR converts by a scale, not a factor (beaufort). offset_unit: a unit with an
         offset (celsius) in an expression of more than one number. not_an_expression: the expression cannot be read.
-        division_by_zero: a division by zero, or the reciprocal of zero.
+        division_by_zero: a division by zero, or the reciprocal of zero. unsupported_locale: CLDR has no spellout
+        rules for the language. unknown_rule_set: the locale has no such public rule set. not_recognized: the text is
+        not a number written by the rules. too_many_places: an amount has more decimal places than 分.
       x-extensible-enum: [not_a_number, out_of_range, negative_weight, zero_weights, total_not_on_places,
         unknown_currency, currency_not_in_use, no_minor_unit, unknown_unit, incompatible_units, unsupported_unit,
-        offset_unit, not_an_expression, division_by_zero]
+        offset_unit, not_an_expression, division_by_zero, unsupported_locale, unknown_rule_set, not_recognized,
+        too_many_places]
     RoundRequest:
       type: object
       required: [mode, values]
@@ -297,7 +555,7 @@ components:
     NumberResult:
       type: object
       properties:
-        number: {type: string, description: The rounded number}
+        number: {type: string, description: The decimal number}
         problem: {$ref: '#/components/schemas/ValueProblem'}
     AllocateRequest:
       type: object

@@ -1,6 +1,6 @@
 # quantity
 
-数、金额与带单位的量：修约、按比例分摊、币种与小数位、按汇率换算。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果；处理不了的值在结果里带 `problem`，不是错误；错误只用于整个请求无法处理的情况。`problem` 的取值随操作增多，调用方遇到不认识的值，按“这个值处理不了”处理。
+数、金额与带单位的量：修约、按比例分摊、币种与小数位、按汇率换算、单位换算与计算、数的文字读写与中文大写。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果；处理不了的值在结果里带 `problem`，不是错误；错误只用于整个请求无法处理的情况。`problem` 的取值随操作增多，调用方遇到不认识的值，按“这个值处理不了”处理。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
@@ -16,6 +16,11 @@
 | `convertCurrencies` | 按调用方给的汇率换算，修约到目标币种的小数位；Gear 不取汇率 |
 | `convertUnits` | 单位换算：CLDR 的单位标识与各地的传统单位，精确计算 |
 | `calculateQuantities` | 带单位的计算：`3 foot + 2 inch`、`60 kilometer / 1.5 hour`，结果写成要的单位 |
+| `spellNumbers` | 按语言把数写成文字：CLDR 的 RBNF 规则（基数、序数、年份、语法性别与格，`21st`，罗马数字） |
+| `readNumbers` | 把这样写的文字读回精确的数 |
+| `describeSpellout` | 一个语言标签用哪个区域的规则、有哪些规则集 |
+| `writeChineseAmounts`、`readChineseAmounts` | 中文大写金额，按人民银行的票据填写规定 |
+| `writeChineseDates`、`readChineseDates` | 票据的中文大写出票日期 |
 
 数一律是十进制字符串，不用二进制浮点：可带符号、小数点与指数（`-12.50`、`1.25E-3`），指数超出 ±1000 报 `out_of_range`；结果不带指数，零不带负号。修约在精确值上做，九种方式（`half_even` 是 ISO 80000-1 附录 B 的规则 A、GB/T 8170 的四舍六入五成双；`half_up` 是规则 B、四舍五入，负数按绝对值）；0.5 与 0.2 单位修约照 GB/T 8170 3.3 节，即修约间隔 0.5、0.2（或 5、20……）。
 
@@ -31,13 +36,17 @@
 
 单位是 CLDR 48 的单位标识（UTS #35 第 6 部分）：`meter`、`fluid-ounce-imperial`、`kilometer-per-hour`、`square-foot`，带 SI 与二进制前缀、`square`/`cubic`/`powN` 与 `per`。CLDR 没有的传统单位用地区后缀：市制 `chi-cn`（1/3 米）、`cun-cn`、`zhang-cn`、`li-cn`、`mu-cn`（2000/3 平方米）、`qing-cn`、`jin-cn`（0.5 千克）、`liang-cn`、`qian-cn`、`dan-cn`、`sheng-cn`、`dou-cn`；香港 `jin-hk`、`liang-hk`、`dan-hk`、`chi-hk`、`cun-hk`；台湾 `jin-tw`、`liang-tw`、`ping-tw`、`jia-tw`；日本 `tsubo-jp`、`monme-jp`、`kan-jp`、`kin-jp`（尺、寸、間、里用 CLDR 的 `shaku-length`、`sun`、`ken`、`ri-jp`）；韩国 `pyeong-kr`；美制与英制 `hundredweight`、`hundredweight-imperial`、`ton-imperial`、`pennyweight`、`pound-troy`、`peck`、`gill-imperial`。每个的来源写在 [`ops/units_traditional.go`](ops/units_traditional.go)。CLDR 48 的两处错误在构建时改正：日本的尺（`shaku_to_m`，CLDR 是 4/121 米，按 1891 年《度量衡法》是 10/33 米）与金衡盎司（`ounce-troy`，CLDR 是舍入过的 31.10348 克，按 NIST Handbook 44 是 31.1034768 克）。
 
+数的文字读写照 ICU4J 78.3 的 RuleBasedNumberFormat 解释 CLDR 48 的规则文件，结果与 ICU 逐字对照过（差别写在 [`candidates.yaml`](candidates.yaml)）；`rule_set` 是不带 `%` 的规则集名，不给时用该语言的默认（`spellout-numbering`）；语言标签按 CLDR 的父区域找规则（`en-AU` 用 `en`，`pt-AO` 用 `pt-PT`，`zh-TW` 用 `zh-Hant`）。整数超出 ±(2^63-1) 报 `out_of_range`；小数末尾的 0 不读。读法是 ICU 的严格解析：整段文字都要是规则写得出的样子（大小写与空格都要对）。中文大写的写法在规定允许两种时取第一种，读的时候两种都认。日期的其他文字形式不在这里：日期的读写在 lexical，各历法的日期文字在 calendar。
+
 ### 数据包
 
 | 数据包 | 来源 | 更新 |
 | --- | --- | --- |
 | `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `ops/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`，把印出的版本、大小与 sha256 写进 `gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
 
-来源存档在 [`data/units/sources/`](data/units/sources/)，`sources.json` 记着网址、取回日期与 sha256。
+| `spellout` | cldr-json 48.0.0 的 `cldr-rbnf`（RBNF 规则文件）、`cldr-core`（复数规则、父区域、likely subtags、记数系统）与 `cldr-numbers-full`（各区域的数字符号），Unicode License v3 | 与 `units` 一样跟 CLDR 换版本：改 `data/units.go` 的版本号，`go run ./data/build fetch spellout data/spellout/sources`，再 build，把大小与 sha256 写进 `gear.yaml`，跑测试（用例来自 ICU，换版本时用同一版 CLDR 的 ICU 重新对照），打 `data/spellout/<版本>` |
+
+来源存档在 `data/<数据包>/sources/`，`sources.json` 记着网址、取回日期与 sha256。
 
 ### 由项目提供的表
 
@@ -47,7 +56,7 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 | --- | --- | --- |
 | `iso4217` | 项目的 CSV：`go run github.com/ZhijieGears/quantity/data/build@<版本> csv iso4217 <文件.csv> <目录>`，表头是 `valid_from,valid_to,code,numeric,minor_units,name`；`minor_units` 是小数位数，没有小数位的写 `N.A.`（与 ISO 的表一样） | 项目写进 CSV 的期间：ISO 的表一（现行）不写起止，表三（已停用）的停用年月写成 `valid_to`；小数位改过的币种，每段一行 |
 
-没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503）；没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例现场构建。
+没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例现场构建。
 
 ## 性能目标
 
