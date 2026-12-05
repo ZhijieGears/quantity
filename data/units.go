@@ -229,14 +229,4 @@ func buildUnits(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapac
 	return datapack.Meta{Columns: unitColumns, Keys: map[string][]string{"id": {"id"}}}, rows, nil
 }
 
-func UnitsOf(p *datapack.Pack) (*ops.Units, error) {
-	defs := make([]ops.UnitRow, p.Rows())
-	for r := range p.Rows() {
-		defs[r] = ops.UnitRow{
-			ID: p.Value(r, "id"), Prefix: p.Value(r, "kind") == "prefix", Base: p.Value(r, "base"),
-			Factor: p.Value(r, "factor"), Offset: p.Value(r, "offset"), Approximate: p.Value(r, "approximate") != "",
-			Special: p.Value(r, "special") != "",
-		}
-	}
-	return ops.NewUnits(defs)
-}
+func UnitsOf(p *datapack.Pack) (*ops.Units, error) { return ops.NewUnits(p) }

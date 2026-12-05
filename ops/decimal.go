@@ -74,7 +74,14 @@ func ParseDecimal(s string) (Decimal, gen.ValueProblem) {
 	if p != "" {
 		return d, p
 	}
-	if len(n.digits) > 0 {
+	switch {
+	case len(n.digits) <= 19:
+		var v uint64
+		for _, c := range n.digits {
+			v = v*10 + uint64(c-'0')
+		}
+		d.coef.SetUint64(v)
+	default:
 		d.coef.SetString(string(n.digits), 10)
 	}
 	d.exp = n.exp
@@ -170,10 +177,17 @@ func pow10(n int) *big.Int {
 	return new(big.Int).Exp(bigTen, big.NewInt(int64(n)), nil)
 }
 
-func absDigits(x *big.Int) []byte {
-	b := x.Append(make([]byte, 0, 24), 10)
-	if len(b) > 0 && b[0] == '-' {
-		return b[1:]
+func absDigits(x *big.Int, buf []byte) []byte {
+	if x.IsInt64() {
+		v := x.Int64()
+		if v < 0 {
+			return strconv.AppendUint(buf, uint64(-v), 10)
+		}
+		return strconv.AppendUint(buf, uint64(v), 10)
+	}
+	b := x.Append(buf, 10)
+	if len(b) > len(buf) && b[len(buf)] == '-' {
+		return append(b[:len(buf)], b[len(buf)+1:]...)
 	}
 	return b
 }
@@ -231,10 +245,16 @@ func roundAway(mode gen.RoundingMode, neg, zero, odd bool, half int) bool {
 }
 
 func divRound(x, m *big.Int, mode gen.RoundingMode) *big.Int {
+	q := new(big.Int)
+	divRoundInto(q, x, m, mode)
+	return q
+}
+
+func divRoundInto(q, x, m *big.Int, mode gen.RoundingMode) bool {
 	var r big.Int
-	q, _ := new(big.Int).QuoRem(x, m, &r)
+	q.QuoRem(x, m, &r)
 	if r.Sign() == 0 {
-		return q
+		return true
 	}
 	twice := r.Abs(&r)
 	twice.Lsh(twice, 1)
@@ -245,7 +265,7 @@ func divRound(x, m *big.Int, mode gen.RoundingMode) *big.Int {
 			q.Add(q, bigOne)
 		}
 	}
-	return q
+	return false
 }
 
 func (d *Decimal) RoundTo(unit *Decimal, mode gen.RoundingMode) Decimal {
@@ -272,7 +292,8 @@ func (d *Decimal) RoundExp(exp int, mode gen.RoundingMode) Decimal {
 }
 
 func (d *Decimal) String() string {
-	return number{neg: d.coef.Sign() < 0, digits: absDigits(&d.coef), exp: d.exp}.String()
+	var buf [24]byte
+	return number{neg: d.coef.Sign() < 0, digits: absDigits(&d.coef, buf[:0]), exp: d.exp}.String()
 }
 
 func (n number) String() string {
@@ -280,29 +301,30 @@ func (n number) String() string {
 	for len(digs) > 0 && digs[0] == '0' {
 		digs = digs[1:]
 	}
-	b := make([]byte, 0, len(digs)+3+max(n.exp, -n.exp-len(digs), 0))
+	if n.exp >= 0 && len(digs) == 0 {
+		return "0"
+	}
+	var b strings.Builder
+	b.Grow(len(digs) + 3 + max(n.exp, -n.exp-len(digs), 0))
 	if n.neg && len(digs) > 0 {
-		b = append(b, '-')
+		b.WriteByte('-')
 	}
 	switch {
 	case n.exp >= 0:
-		if len(digs) == 0 {
-			return "0"
-		}
-		b = append(b, digs...)
+		b.Write(digs)
 		for range n.exp {
-			b = append(b, '0')
+			b.WriteByte('0')
 		}
 	case len(digs) > -n.exp:
-		b = append(b, digs[:len(digs)+n.exp]...)
-		b = append(b, '.')
-		b = append(b, digs[len(digs)+n.exp:]...)
+		b.Write(digs[:len(digs)+n.exp])
+		b.WriteByte('.')
+		b.Write(digs[len(digs)+n.exp:])
 	default:
-		b = append(b, '0', '.')
+		b.WriteString("0.")
 		for range -n.exp - len(digs) {
-			b = append(b, '0')
+			b.WriteByte('0')
 		}
-		b = append(b, digs...)
+		b.Write(digs)
 	}
-	return string(b)
+	return b.String()
 }
