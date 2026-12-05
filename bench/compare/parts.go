@@ -6,17 +6,20 @@ import (
 	"strings"
 )
 
+// Candidate is one implementation of a part; Same also measures it and the own implementation on the cases it
+// passes, when it passes only some (devkit v0.10.3 README, bench.Candidate Same).
 type Candidate struct {
 	Name      string
 	Run       func(c map[string]any) string
 	Footprint string
+	Same      bool
 }
 
 const Own = "自己写"
 
 type Part struct {
 	Name       string
-	File       string
+	Files      []string
 	Cases      func(c map[string]any) bool
 	Want       func(c map[string]any) string
 	Candidates []Candidate
@@ -65,34 +68,41 @@ func all(map[string]any) bool { return true }
 func inOrder(c map[string]any) bool { return param(c, "method", "") == "in_order" }
 
 var Parts = []Part{
-	{"数值修约", "round-numbers.json", all, answer("number"), []Candidate{
-		{Own, ownRound, "own"},
-		{"shopspring/decimal", shopspringRound, "shopspring"},
-		{"cockroachdb/apd", apdRound, "apd"},
-		{"govalues/decimal", govaluesRound, "govalues"},
+	{"数值修约", []string{"round-numbers.json"}, all, answer("number"), []Candidate{
+		{Own, ownRound, "own", false},
+		{"shopspring/decimal", shopspringRound, "shopspring", false},
+		{"cockroachdb/apd", apdRound, "apd", false},
+		{"govalues/decimal", govaluesRound, "govalues", false},
 	}},
-	{"单位换算", "convert-units.json", all, answer("number"), []Candidate{
-		{Own, ownConvertUnits, "own"},
-		{"martinlindhe/unit", martinlindheConvert, "martinlindhe-unit"},
-		{"bcicen/go-units", goUnitsConvert, "go-units"},
+	{"单位换算", []string{"convert-units.json"}, all, answer("number"), []Candidate{
+		{Own, ownConvertUnits, "own", false},
+		{"martinlindhe/unit", martinlindheConvert, "martinlindhe-unit", false},
+		{"bcicen/go-units", goUnitsConvert, "go-units", false},
 	}},
-	{"数字的读法", "spell-numbers.json", all, answer("text"), []Candidate{
-		{Own, ownSpell, "own"},
-		{"moul.io/number-to-words", moulSpell, "number-to-words"},
-		{"divan/num2words", divanSpell, "num2words"},
+	{"数字的读法", []string{"spell-numbers.json"}, all, answer("text"), []Candidate{
+		{Own, ownSpell, "own", false},
+		{"moul.io/number-to-words", moulSpell, "number-to-words", false},
+		{"divan/num2words", divanSpell, "num2words", false},
 	}},
-	{"按比例分摊", "allocate-amounts.json", inOrder, answer("shares"), []Candidate{
-		{Own, ownAllocate, "own"},
-		{"bojanz/currency", bojanzAllocate, "bojanz-currency"},
-		{"Rhymond/go-money", goMoneyAllocate, "go-money"},
+	{"按比例分摊", []string{"allocate-amounts.json"}, inOrder, answer("shares"), []Candidate{
+		{Own, ownAllocate, "own", false},
+		{"bojanz/currency", bojanzAllocate, "bojanz-currency", false},
+		{"Rhymond/go-money", goMoneyAllocate, "go-money", false},
 	}},
-	{"按币种的小数位舍入", "round-amounts.json", all, answer("amount"), []Candidate{
-		{Own, ownRoundAmount, "own"},
-		{"bojanz/currency", bojanzRoundAmount, "bojanz-currency"},
+	{"按币种的小数位舍入", []string{"round-amounts.json"}, all, answer("amount"), []Candidate{
+		{Own, ownRoundAmount, "own", false},
+		{"bojanz/currency", bojanzRoundAmount, "bojanz-currency", false},
 	}},
-	{"按汇率换算", "convert-currencies.json", all, answer("amount"), []Candidate{
-		{Own, ownConvert, "own"},
-		{"bojanz/currency", bojanzConvert, "bojanz-currency"},
+	{"按汇率换算", []string{"convert-currencies.json"}, all, answer("amount"), []Candidate{
+		{Own, ownConvert, "own", false},
+		{"bojanz/currency", bojanzConvert, "bojanz-currency", false},
+	}},
+	{"中文大写金额与票据日期", []string{"write-chinese-amounts.json", "read-chinese-amounts.json", "write-chinese-dates.json", "read-chinese-dates.json"}, all, chineseAnswer, []Candidate{
+		{Own, ownChinese, "own", false},
+		{"MouXiaoJun/cny", mouxiaojunChinese, "mouxiaojun-cny", true},
+	}},
+	{"带单位的计算", []string{"calculate-quantities.json"}, all, answer("number"), []Candidate{
+		{Own, ownCalculate, "own", false},
 	}},
 }
 

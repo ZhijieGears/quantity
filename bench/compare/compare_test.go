@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"syscall"
 	"testing"
@@ -13,23 +14,27 @@ import (
 )
 
 type caseFile struct {
-	Cases []map[string]any `json:"cases"`
+	Operation string           `json:"operation"`
+	Cases     []map[string]any `json:"cases"`
 }
 
 func load(tb testing.TB, p Part) []map[string]any {
 	tb.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "tests", "cases", p.File))
-	if err != nil {
-		tb.Fatal(err)
-	}
-	var f caseFile
-	if err := json.Unmarshal(b, &f); err != nil {
-		tb.Fatal(err)
-	}
 	var out []map[string]any
-	for _, c := range f.Cases {
-		if p.Cases(c) {
-			out = append(out, c)
+	for _, file := range p.Files {
+		b, err := os.ReadFile(filepath.Join("..", "..", "tests", "cases", file))
+		if err != nil {
+			tb.Fatal(err)
+		}
+		var f caseFile
+		if err := json.Unmarshal(b, &f); err != nil {
+			tb.Fatal(err)
+		}
+		for _, c := range f.Cases {
+			if p.Cases(c) {
+				c["operation"] = f.Operation
+				out = append(out, c)
+			}
 		}
 	}
 	if len(out) == 0 {
@@ -86,29 +91,49 @@ func BenchmarkQuantity(b *testing.B) {
 }
 
 func benchPart(b *testing.B, p Part, cases []map[string]any) {
+	own := slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
 	for ci, c := range p.Candidates {
-		b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
-			for _, k := range cases {
-				safe(c.Run, k)
-			}
-			var m0, m1 runtime.MemStats
-			runtime.GC()
-			runtime.ReadMemStats(&m0)
-			cpu0, wall0 := cpuTime(), time.Now()
-			n := 0
-			for b.Loop() {
-				for _, k := range cases {
-					safe(c.Run, k)
-				}
-				n += len(cases)
-			}
-			wall, cpu := time.Since(wall0), cpuTime()-cpu0
-			runtime.ReadMemStats(&m1)
-			b.ReportMetric(0, "ns/op")
-			b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/value")
-			b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/value")
-			b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/value")
-			b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/value")
-		})
+		b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) { values(b, c.Run, cases) })
 	}
+	for k, c := range p.Candidates {
+		if !c.Same || own < 0 {
+			continue
+		}
+		var passed []map[string]any
+		for _, x := range cases {
+			if safe(c.Run, x) == p.Want(x) {
+				passed = append(passed, x)
+			}
+		}
+		if len(passed) == 0 || len(passed) == len(cases) {
+			continue
+		}
+		for _, i := range []int{own, k} {
+			b.Run(fmt.Sprintf("c%don%d", i, k), func(b *testing.B) { values(b, p.Candidates[i].Run, passed) })
+		}
+	}
+}
+
+func values(b *testing.B, run func(map[string]any) string, cases []map[string]any) {
+	for _, k := range cases {
+		safe(run, k)
+	}
+	var m0, m1 runtime.MemStats
+	runtime.GC()
+	runtime.ReadMemStats(&m0)
+	cpu0, wall0 := cpuTime(), time.Now()
+	n := 0
+	for b.Loop() {
+		for _, k := range cases {
+			safe(run, k)
+		}
+		n += len(cases)
+	}
+	wall, cpu := time.Since(wall0), cpuTime()-cpu0
+	runtime.ReadMemStats(&m1)
+	b.ReportMetric(0, "ns/op")
+	b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/value")
+	b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/value")
+	b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/value")
+	b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/value")
 }

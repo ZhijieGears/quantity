@@ -16,10 +16,14 @@ func cases(file string) []map[string]any {
 		panic(err)
 	}
 	var f struct {
-		Cases []map[string]any `json:"cases"`
+		Operation string           `json:"operation"`
+		Cases     []map[string]any `json:"cases"`
 	}
 	if err := json.Unmarshal(b, &f); err != nil {
 		panic(fmt.Errorf("%s: %w", file, err))
+	}
+	for _, c := range f.Cases {
+		c["operation"] = f.Operation
 	}
 	return f.Cases
 }

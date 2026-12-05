@@ -5,6 +5,7 @@ go 1.27.4
 replace github.com/ZhijieGears/quantity => ../
 
 require (
+	github.com/MouXiaoJun/cny v1.0.1
 	github.com/Rhymond/go-money v1.0.15
 	github.com/ZhijieGears/devkit/go v0.10.3
 	github.com/ZhijieGears/gearkit/go v0.4.2

@@ -1,6 +1,8 @@
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/Knetic/govaluate v3.0.0+incompatible h1:7o6+MAPhYTCF0+fdvoz1xDedhRb4f6s9Tn1Tt7/WTEg=
 github.com/Knetic/govaluate v3.0.0+incompatible/go.mod h1:r7JcOSlj0wfOMncg0iLm8Leh48TZaKVeNIfJntJ2wa0=
+github.com/MouXiaoJun/cny v1.0.1 h1:YypXoP3IBZnTNL7G6L4VBzFQoGRRhgXmYq3ALsVof+k=
+github.com/MouXiaoJun/cny v1.0.1/go.mod h1:Ef+6qm9EBl5CoiKWyenAzU1HOMCAdeArRQRMjRDOkj0=
 github.com/Rhymond/go-money v1.0.15 h1:rdcIcO8FxCqEwBSt5VZf4hLMfovtcDIiY5/cQWE+7Vo=
 github.com/Rhymond/go-money v1.0.15/go.mod h1:iHvCuIvitxu2JIlAlhF0g9jHqjRSr+rpdOs7Omqlupg=
 github.com/ZhijieGears/devkit/go v0.10.3 h1:1JiAm0rPNZXQnB55TLM0eeXdAz8jvjxRQoGQ93aPx4U=
