@@ -6,67 +6,120 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
+
 	"github.com/ZhijieGears/quantity/gen"
 )
-
-type SpelloutRow struct {
-	Kind, Locale, Name, Text string
-}
 
 var ruleFileNames = []string{"spellout", "ordinal", "numbering"}
 
 type Spellout struct {
-	rules   map[string]string
-	plurals map[string]*pluralRules
-	symbols map[string]*numberSymbols
+	p       *datapack.Pack
+	rules   map[string]int
+	plurals map[string][2]int
+	symbols map[string]int
 	parents map[string]string
 	scripts map[string]string
 
-	mu      sync.Mutex
-	files   map[string]*ruleFile
-	locales map[string]spellLocale
+	mu           sync.Mutex
+	files        map[string]*ruleFile
+	pluralRules  map[string]*pluralRules
+	numberSymbol map[string]*numberSymbols
+	locales      map[string]spellLocale
 }
 
 const localeCacheSize = 4096
 
-func NewSpellout(rows []SpelloutRow) (*Spellout, error) {
+func NewSpellout(p *datapack.Pack) *Spellout {
 	s := &Spellout{
-		rules: map[string]string{}, plurals: map[string]*pluralRules{}, symbols: map[string]*numberSymbols{},
+		p: p, rules: map[string]int{}, plurals: map[string][2]int{}, symbols: map[string]int{},
 		parents: map[string]string{}, scripts: map[string]string{}, files: map[string]*ruleFile{},
-		locales: map[string]spellLocale{},
+		pluralRules: map[string]*pluralRules{}, numberSymbol: map[string]*numberSymbols{}, locales: map[string]spellLocale{},
 	}
-	for _, r := range rows {
-		switch r.Kind {
+	for r := range p.Rows() {
+		locale, name := p.Value(r, "locale"), p.Value(r, "name")
+		switch p.Value(r, "kind") {
 		case "rules":
-			s.rules[r.Locale+"/"+r.Name] = r.Text
+			s.rules[locale+"/"+name] = r
 		case "plural":
-			rules, err := parsePluralRules(r.Text)
-			if err != nil {
-				return nil, fmt.Errorf("plural rules of %s: %w", r.Locale, err)
-			}
-			p := s.plurals[r.Locale]
-			if p == nil {
-				p = &pluralRules{}
-				s.plurals[r.Locale] = p
-			}
-			if r.Name == "ordinal" {
-				p.ordinal = rules
+			rows := s.plurals[locale]
+			if name == "ordinal" {
+				rows[1] = r + 1
 			} else {
-				p.cardinal = rules
+				rows[0] = r + 1
 			}
+			s.plurals[locale] = rows
 		case "symbols":
-			f := strings.SplitN(r.Text, "\n", 4)
-			if len(f) != 4 {
-				return nil, fmt.Errorf("number symbols of %s: %q", r.Locale, r.Text)
-			}
-			s.symbols[r.Locale] = newNumberSymbols(f[0], f[1], f[2], f[3])
+			s.symbols[locale] = r
 		case "parent":
-			s.parents[r.Locale] = r.Name
+			s.parents[locale] = name
 		case "likely":
-			s.scripts[r.Locale] = r.Name
+			s.scripts[locale] = name
 		}
 	}
-	return s, nil
+	return s
+}
+
+func ParsePlurals(text string) error {
+	_, err := parsePluralRules(text)
+	return err
+}
+
+func ParseRules(text string) error {
+	_, err := parseRuleFile(text)
+	return err
+}
+
+func parseSymbols(text string) (*numberSymbols, error) {
+	f := strings.SplitN(text, "\n", 4)
+	if len(f) != 4 {
+		return nil, fmt.Errorf("number symbols %q", text)
+	}
+	return newNumberSymbols(f[0], f[1], f[2], f[3]), nil
+}
+
+func ParseSymbols(text string) error {
+	_, err := parseSymbols(text)
+	return err
+}
+
+func (s *Spellout) symbolsOf(locale string) (*numberSymbols, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if sym, ok := s.numberSymbol[locale]; ok {
+		return sym, nil
+	}
+	sym, err := parseSymbols(s.p.Value(s.symbols[locale], "text"))
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", locale, err)
+	}
+	s.numberSymbol[locale] = sym
+	return sym, nil
+}
+
+func (s *Spellout) pluralsOf(locale string) (*pluralRules, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if p, ok := s.pluralRules[locale]; ok {
+		return p, nil
+	}
+	p := &pluralRules{}
+	for i, row := range s.plurals[locale] {
+		if row == 0 {
+			continue
+		}
+		rules, err := parsePluralRules(s.p.Value(row-1, "text"))
+		if err != nil {
+			return nil, fmt.Errorf("plural rules of %s: %w", locale, err)
+		}
+		if i == 1 {
+			p.ordinal = rules
+		} else {
+			p.cardinal = rules
+		}
+	}
+	s.pluralRules[locale] = p
+	return p, nil
 }
 
 func isAlpha(s string) bool {
@@ -135,40 +188,24 @@ func firstIn[T any](chain []string, m map[string]T) (string, T) {
 	return "", zero
 }
 
-func (s *Spellout) file(chain []string, name string) (*ruleFile, string, error) {
-	data := ""
-	for _, l := range chain {
-		if _, ok := s.rules[l+"/"+name]; ok {
-			data = l
-			break
-		}
-	}
-	if data == "" {
-		return nil, "", nil
-	}
-	symLocale, sym := firstIn(chain, s.symbols)
-	if sym == nil {
-		sym = latinSymbols
-	}
-	plurLocale, plur := firstIn(chain, s.plurals)
-	key := data + "/" + name + "|" + symLocale + "|" + plurLocale
+func (s *Spellout) compiled(key string) (*ruleFile, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if f, ok := s.files[key]; ok {
-		return f, data, nil
+		return f, nil
 	}
-	f, err := parseRuleFile(s.rules[data+"/"+name], plur, sym)
+	f, err := parseRuleFile(s.p.Value(s.rules[key], "text"))
 	if err != nil {
-		return nil, "", fmt.Errorf("rules %s of %s: %w", name, data, err)
+		return nil, fmt.Errorf("rules %s: %w", key, err)
 	}
 	s.files[key] = f
-	return f, data, nil
+	return f, nil
 }
 
 type spellLocale struct {
-	data  string
-	spell *ruleFile
-	files []*ruleFile
+	env  *env
+	data string
+	keys []string
 }
 
 func (s *Spellout) locale(tag string) (spellLocale, error) {
@@ -192,40 +229,69 @@ func (s *Spellout) locale(tag string) (spellLocale, error) {
 
 func (s *Spellout) resolve(tag string) (spellLocale, error) {
 	chain := s.chain(tag)
-	var l spellLocale
-	for _, name := range ruleFileNames {
-		f, data, err := s.file(chain, name)
+	e := &env{sym: latinSymbols}
+	if locale, _ := firstIn(chain, s.symbols); locale != "" {
+		sym, err := s.symbolsOf(locale)
 		if err != nil {
-			return l, err
+			return spellLocale{}, err
 		}
-		if f == nil || name == "spellout" && data == "root" {
-			continue
+		e.sym = sym
+	}
+	if locale, _ := firstIn(chain, s.plurals); locale != "" {
+		p, err := s.pluralsOf(locale)
+		if err != nil {
+			return spellLocale{}, err
 		}
-		if name == "spellout" {
-			l.data, l.spell = data, f
+		e.plurals = p
+	}
+	l := spellLocale{env: e}
+	for _, name := range ruleFileNames {
+		for _, locale := range chain {
+			if _, ok := s.rules[locale+"/"+name]; !ok {
+				continue
+			}
+			if name == "spellout" {
+				if locale == "root" {
+					break
+				}
+				l.data = locale
+			}
+			l.keys = append(l.keys, locale+"/"+name)
+			break
 		}
-		l.files = append(l.files, f)
 	}
 	return l, nil
 }
 
-func (l spellLocale) ruleSet(name string) (*ruleSet, gen.ValueProblem) {
+func (s *Spellout) spell(l spellLocale) (*ruleFile, error) {
+	if l.data == "" {
+		return nil, nil
+	}
+	return s.compiled(l.keys[0])
+}
+
+func (s *Spellout) ruleSet(l spellLocale, name string) (*ruleSet, gen.ValueProblem, error) {
 	if name == "" {
-		if l.spell == nil {
-			return nil, ProblemUnsupportedLocale
+		spell, err := s.spell(l)
+		if spell == nil {
+			return nil, ProblemUnsupportedLocale, err
 		}
-		return l.spell.defaultSet, ""
+		return spell.defaultSet, "", nil
 	}
 	name = "%" + strings.TrimPrefix(name, "%")
-	for _, f := range l.files {
+	for _, key := range l.keys {
+		f, err := s.compiled(key)
+		if err != nil {
+			return nil, "", err
+		}
 		if set := f.byName[name]; set != nil && set.public() {
-			return set, ""
+			return set, "", nil
 		}
 	}
-	if l.spell == nil {
-		return nil, ProblemUnsupportedLocale
+	if l.data == "" {
+		return nil, ProblemUnsupportedLocale, nil
 	}
-	return nil, ProblemUnknownRuleSet
+	return nil, ProblemUnknownRuleSet, nil
 }
 
 func textProblem(p gen.ValueProblem) gen.TextResult {
@@ -237,25 +303,28 @@ func (s *Spellout) Spell(req *gen.SpellRequest) ([]gen.TextResult, error) {
 	if err != nil {
 		return nil, err
 	}
-	set, problem := l.ruleSet(req.RuleSet.Or(""))
+	set, problem, err := s.ruleSet(l, req.RuleSet.Or(""))
+	if err != nil {
+		return nil, err
+	}
 	out := make([]gen.TextResult, len(req.Values))
 	for i, v := range req.Values {
 		if problem != "" {
 			out[i] = textProblem(problem)
 		} else {
-			out[i] = spellOne(set, string(v))
+			out[i] = spellOne(set, l.env, string(v))
 		}
 	}
 	return out, nil
 }
 
-func spellOne(set *ruleSet, value string) gen.TextResult {
+func spellOne(set *ruleSet, e *env, value string) gen.TextResult {
 	var buf [32]byte
 	num, p := parseNumber(value, buf[:0])
 	if p != "" {
 		return textProblem(p)
 	}
-	var t textBuf
+	t := textBuf{env: e}
 	if num.exp >= 0 && len(num.digits)+num.exp <= 18 {
 		var n int64
 		for _, c := range num.digits {
@@ -301,27 +370,32 @@ func (s *Spellout) Read(req *gen.ReadRequest) ([]gen.NumberResult, error) {
 	}
 	var sets []*ruleSet
 	var problem gen.ValueProblem
-	switch name, ok := req.RuleSet.Get(); {
-	case ok:
+	if name, ok := req.RuleSet.Get(); ok {
 		var set *ruleSet
-		if set, problem = l.ruleSet(name); set != nil {
+		if set, problem, err = s.ruleSet(l, name); set != nil {
 			sets = append(sets, set)
 		}
-	case l.spell == nil:
-		problem = ProblemUnsupportedLocale
-	default:
-		for i := len(l.spell.sets) - 1; i >= 0; i-- {
-			if set := l.spell.sets[i]; set.public() && set.parseable {
-				sets = append(sets, set)
+	} else {
+		var spell *ruleFile
+		if spell, err = s.spell(l); spell == nil {
+			problem = ProblemUnsupportedLocale
+		} else {
+			for i := len(spell.sets) - 1; i >= 0; i-- {
+				if set := spell.sets[i]; set.public() && set.parseable {
+					sets = append(sets, set)
+				}
 			}
 		}
+	}
+	if err != nil {
+		return nil, err
 	}
 	out := make([]gen.NumberResult, len(req.Values))
 	for i, v := range req.Values {
 		if problem != "" {
 			out[i] = numberProblem(problem)
 		} else {
-			out[i] = readOne(sets, v)
+			out[i] = readOne(sets, l.env, v)
 		}
 	}
 	return out, nil
@@ -331,10 +405,10 @@ func numberProblem(p gen.ValueProblem) gen.NumberResult {
 	return gen.NumberResult{Problem: gen.NewOptValueProblem(p)}
 }
 
-func readOne(sets []*ruleSet, text string) gen.NumberResult {
+func readOne(sets []*ruleSet, e *env, text string) gen.NumberResult {
 	best := parsed{v: ratZero}
 	for _, set := range sets {
-		if p := set.parse(text, math.MaxFloat64, 0, 0); p.n > best.n {
+		if p := set.parse(text, math.MaxFloat64, 0, 0, e); p.n > best.n {
 			best = p
 		}
 		if best.n == len(text) {
@@ -350,11 +424,19 @@ func readOne(sets []*ruleSet, text string) gen.NumberResult {
 
 func (s *Spellout) Describe(tag string) (gen.SpelloutResult, error) {
 	l, err := s.locale(tag)
-	if err != nil || l.spell == nil {
+	if err != nil {
+		return gen.SpelloutResult{}, err
+	}
+	spell, err := s.spell(l)
+	if err != nil || spell == nil {
 		return gen.SpelloutResult{Problem: gen.NewOptValueProblem(ProblemUnsupportedLocale)}, err
 	}
-	r := gen.SpelloutResult{Locale: gen.NewOptString(l.data), DefaultRuleSet: gen.NewOptString(strings.TrimPrefix(l.spell.defaultSet.name, "%"))}
-	for _, f := range l.files {
+	r := gen.SpelloutResult{Locale: gen.NewOptString(l.data), DefaultRuleSet: gen.NewOptString(strings.TrimPrefix(spell.defaultSet.name, "%"))}
+	for _, key := range l.keys {
+		f, err := s.compiled(key)
+		if err != nil {
+			return gen.SpelloutResult{}, err
+		}
 		for _, set := range f.sets {
 			if set.public() {
 				r.RuleSets = append(r.RuleSets, strings.TrimPrefix(set.name, "%"))

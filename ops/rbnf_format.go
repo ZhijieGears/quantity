@@ -5,7 +5,10 @@ import (
 	"strings"
 )
 
-type textBuf struct{ b []byte }
+type textBuf struct {
+	b   []byte
+	env *env
+}
 
 func (t *textBuf) insert(pos int, s string) {
 	if s == "" {
@@ -31,14 +34,14 @@ func (s *ruleSet) formatRat(x *big.Rat, t *textBuf, pos, depth int) error {
 	if depth >= recursionLimit {
 		return errRecursion
 	}
-	r := s.findRule(x)
+	r := s.findRule(x, t.env)
 	if r == nil {
 		return errNoRule
 	}
 	return r.formatRat(x, t, pos, depth+1)
 }
 
-func (s *ruleSet) findRule(x *big.Rat) *rbnfRule {
+func (s *ruleSet) findRule(x *big.Rat, e *env) *rbnfRule {
 	if s.fraction {
 		return s.findFractionRule(x)
 	}
@@ -49,14 +52,14 @@ func (s *ruleSet) findRule(x *big.Rat) *rbnfRule {
 		x = new(big.Rat).Neg(x)
 	}
 	if !x.IsInt() {
-		if x.Cmp(ratOne) < 0 && s.nonNumerical[properIndex] != nil {
-			return s.nonNumerical[properIndex]
+		if r := s.nonNumericalFor(properIndex, e); x.Cmp(ratOne) < 0 && r != nil {
+			return r
 		}
-		if r := s.nonNumerical[improperIndex]; r != nil {
+		if r := s.nonNumericalFor(improperIndex, e); r != nil {
 			return r
 		}
 	}
-	if r := s.nonNumerical[defaultIndex]; r != nil {
+	if r := s.nonNumericalFor(defaultIndex, e); r != nil {
 		return r
 	}
 	n, ok := roundHalfUp(x)
@@ -150,7 +153,7 @@ func (r *rbnfRule) insertText(t *textBuf, pos int, plural func() int64) (start, 
 	end := start + strings.Index(r.text[start:], ")$")
 	initial := len(t.b)
 	t.insert(pos, r.text[end+2:])
-	t.insert(pos, r.plural.form(r.file.plurals, plural()))
+	t.insert(pos, r.plural.form(t.env.plurals, plural()))
 	t.insert(pos, r.text[:start])
 	return start, len(r.text) - (len(t.b) - initial)
 }
@@ -213,7 +216,7 @@ func (sub *substitution) transformInt(n int64) int64 {
 		}
 		return n
 	case subNumerator:
-		v, _ := roundHalfUp(new(big.Rat).SetFrac64(n*sub.denominator, 1))
+		v, _ := roundHalfUp(new(big.Rat).SetFrac64(n*sub.denominator(), 1))
 		return v
 	case subSame, subIntegral:
 	}
@@ -240,7 +243,7 @@ func (sub *substitution) transformRat(x *big.Rat) *big.Rat {
 	case subAbsolute:
 		return new(big.Rat).Abs(x)
 	case subNumerator:
-		v, _ := roundHalfUp(d.Mul(x, new(big.Rat).SetInt64(sub.denominator)))
+		v, _ := roundHalfUp(d.Mul(x, new(big.Rat).SetInt64(sub.denominator())))
 		return d.SetInt64(v)
 	case subSame:
 	}
@@ -254,7 +257,7 @@ func (sub *substitution) formatInt(n int64, t *textBuf, pos, depth int) error {
 	case sub.set != nil:
 		return sub.set.formatInt(sub.transformInt(n), t, pos+sub.pos, depth)
 	}
-	t.insert(pos+sub.pos, sub.format.format(sub.transformRat(new(big.Rat).SetInt64(n))))
+	t.insert(pos+sub.pos, sub.format.format(sub.transformRat(new(big.Rat).SetInt64(n)), t.env.sym))
 	return nil
 }
 
@@ -278,7 +281,7 @@ func (sub *substitution) formatRat(x *big.Rat, t *textBuf, pos, depth int) error
 	if sub.kind == subNumerator && sub.withZeros && sub.set != nil {
 		nf, _ := truncate(v)
 		before := len(t.b)
-		for nf *= 10; nf < sub.denominator; nf *= 10 {
+		for nf *= 10; nf < sub.denominator(); nf *= 10 {
 			t.insert(pos+sub.pos, " ")
 			if err := sub.set.formatInt(0, t, pos+sub.pos, depth); err != nil {
 				return err
@@ -296,7 +299,7 @@ func (sub *substitution) formatRat(x *big.Rat, t *textBuf, pos, depth int) error
 	case sub.set != nil:
 		return sub.set.formatRat(v, t, pos+sub.pos, depth)
 	}
-	t.insert(pos+sub.pos, sub.format.format(v))
+	t.insert(pos+sub.pos, sub.format.format(v, t.env.sym))
 	return nil
 }
 

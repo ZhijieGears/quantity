@@ -196,6 +196,14 @@ func buildSpellout(sources *os.Root, _ []datapack.Source) (datapack.Meta, []data
 		}
 		add("likely", tag, mparts[1], "")
 	}
+	check := map[string]func(string) error{"rules": ops.ParseRules, "plural": ops.ParsePlurals, "symbols": ops.ParseSymbols}
+	for _, r := range rows {
+		if f := check[r.Values["kind"]]; f != nil {
+			if err := f(r.Values["text"]); err != nil {
+				return fail(fmt.Errorf("%s %s %s: %w", r.Values["kind"], r.Values["locale"], r.Values["name"], err))
+			}
+		}
+	}
 	sort.Slice(rows, func(i, j int) bool {
 		a, b := rows[i].Values, rows[j].Values
 		if a["kind"] != b["kind"] {
@@ -209,10 +217,4 @@ func buildSpellout(sources *os.Root, _ []datapack.Source) (datapack.Meta, []data
 	return datapack.Meta{Columns: spelloutColumns}, rows, nil
 }
 
-func SpelloutOf(p *datapack.Pack) (*ops.Spellout, error) {
-	rows := make([]ops.SpelloutRow, p.Rows())
-	for r := range p.Rows() {
-		rows[r] = ops.SpelloutRow{Kind: p.Value(r, "kind"), Locale: p.Value(r, "locale"), Name: p.Value(r, "name"), Text: p.Value(r, "text")}
-	}
-	return ops.NewSpellout(rows)
-}
+func SpelloutOf(p *datapack.Pack) *ops.Spellout { return ops.NewSpellout(p) }

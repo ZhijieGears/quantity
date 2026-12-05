@@ -31,11 +31,10 @@ func newNumberSymbols(decimal, group, minus, digits string) *numberSymbols {
 type numberFormat struct {
 	minInt, minFrac, maxFrac int
 	primary, secondary       int
-	sym                      *numberSymbols
 }
 
-func newNumberFormat(pattern string, sym *numberSymbols) *numberFormat {
-	f := &numberFormat{sym: sym}
+func newNumberFormat(pattern string) *numberFormat {
+	f := &numberFormat{}
 	intPart, frac, _ := strings.Cut(pattern, ".")
 	f.minInt = strings.Count(intPart, "0")
 	if groups := strings.Split(intPart, ","); len(groups) > 1 {
@@ -50,9 +49,9 @@ func newNumberFormat(pattern string, sym *numberSymbols) *numberFormat {
 	return f
 }
 
-func (f *numberFormat) format(x *big.Rat) string {
-	d := ratAt(x, -f.maxFrac, "half_even")
-	n := number{neg: d.coef.Sign() < 0, digits: absDigits(&d.coef), exp: d.exp}
+func (f *numberFormat) format(x *big.Rat, sym *numberSymbols) string {
+	d, _ := ratAt(x, -f.maxFrac, "half_even")
+	n := number{neg: d.coef.Sign() < 0, digits: absDigits(&d.coef, nil), exp: d.exp}
 	digits := string(n.digits)
 	if len(digits) < f.maxFrac+1 {
 		digits = strings.Repeat("0", f.maxFrac+1-len(digits)) + digits
@@ -67,26 +66,26 @@ func (f *numberFormat) format(x *big.Rat) string {
 	}
 	var b strings.Builder
 	if n.neg && strings.Trim(intDigits+frac, "0") != "" {
-		b.WriteString(f.sym.minus)
+		b.WriteString(sym.minus)
 	}
 	for i := 0; i < len(intDigits); i++ {
 		left := len(intDigits) - i
 		if i > 0 && f.primary > 0 && left >= f.primary && (left-f.primary)%f.secondary == 0 {
-			b.WriteString(f.sym.group)
+			b.WriteString(sym.group)
 		}
-		b.WriteString(f.sym.digits[intDigits[i]-'0'])
+		b.WriteString(sym.digits[intDigits[i]-'0'])
 	}
 	if frac != "" {
-		b.WriteString(f.sym.decimal)
+		b.WriteString(sym.decimal)
 		for i := 0; i < len(frac); i++ {
-			b.WriteString(f.sym.digits[frac[i]-'0'])
+			b.WriteString(sym.digits[frac[i]-'0'])
 		}
 	}
 	return b.String()
 }
 
-func (f *numberFormat) digit(s string) (int, int) {
-	for d, ds := range f.sym.digits {
+func digitAt(s string, sym *numberSymbols) (int, int) {
+	for d, ds := range sym.digits {
 		if strings.HasPrefix(s, ds) {
 			return d, len(ds)
 		}
@@ -97,18 +96,18 @@ func (f *numberFormat) digit(s string) (int, int) {
 	return -1, 0
 }
 
-func (f *numberFormat) parse(s string) parsed {
+func (f *numberFormat) parse(s string, sym *numberSymbols) parsed {
 	var digits []byte
 	n, used, places, point := 0, 0, 0, false
 	neg := false
-	for _, m := range []string{f.sym.minus, "-"} {
+	for _, m := range []string{sym.minus, "-"} {
 		if m != "" && strings.HasPrefix(s, m) {
 			neg, n = true, len(m)
 			break
 		}
 	}
 	for n < len(s) {
-		if d, size := f.digit(s[n:]); d >= 0 {
+		if d, size := digitAt(s[n:], sym); d >= 0 {
 			digits = append(digits, "0123456789"[d])
 			n += size
 			used = n
@@ -118,10 +117,10 @@ func (f *numberFormat) parse(s string) parsed {
 			continue
 		}
 		switch {
-		case !point && f.sym.group != "" && strings.HasPrefix(s[n:], f.sym.group) && len(digits) > 0:
-			n += len(f.sym.group)
-		case !point && strings.HasPrefix(s[n:], f.sym.decimal) && len(digits) > 0:
-			n += len(f.sym.decimal)
+		case !point && sym.group != "" && strings.HasPrefix(s[n:], sym.group) && len(digits) > 0:
+			n += len(sym.group)
+		case !point && strings.HasPrefix(s[n:], sym.decimal) && len(digits) > 0:
+			n += len(sym.decimal)
 			point = true
 		default:
 			n = len(s)

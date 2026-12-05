@@ -16,12 +16,13 @@ type parsed struct {
 
 var ratZero = new(big.Rat)
 
-func (s *ruleSet) parse(text string, upper float64, mask, depth int) parsed {
+func (s *ruleSet) parse(text string, upper float64, mask, depth int, e *env) parsed {
 	best := parsed{v: ratZero}
 	if depth >= recursionLimit || text == "" {
 		return best
 	}
-	for i, r := range s.nonNumerical {
+	for i := range s.nonNumerical {
+		r := s.nonNumericalFor(i, e)
 		if r == nil || mask>>i&1 != 0 {
 			continue
 		}
@@ -29,7 +30,7 @@ func (s *ruleSet) parse(text string, upper float64, mask, depth int) parsed {
 		if i == infinityIndex || i == nanIndex {
 			continue
 		}
-		if p := r.parse(text, false, upper, mask, depth+1); p.n > best.n {
+		if p := r.parse(text, false, upper, mask, depth+1, e); p.n > best.n {
 			best = p
 		}
 	}
@@ -37,7 +38,7 @@ func (s *ruleSet) parse(text string, upper float64, mask, depth int) parsed {
 		if !s.fraction && float64(s.rules[i].base) >= upper {
 			continue
 		}
-		if p := s.rules[i].parse(text, s.fraction, upper, mask, depth+1); p.n > best.n {
+		if p := s.rules[i].parse(text, s.fraction, upper, mask, depth+1, e); p.n > best.n {
 			best = p
 		}
 	}
@@ -51,7 +52,7 @@ func (r *rbnfRule) subPos(sub *substitution) int {
 	return sub.pos
 }
 
-func (r *rbnfRule) parse(text string, fractionRule bool, upper float64, mask, depth int) parsed {
+func (r *rbnfRule) parse(text string, fractionRule bool, upper float64, mask, depth int, e *env) parsed {
 	sub1Pos, sub2Pos := r.subPos(r.sub1), r.subPos(r.sub2)
 	work := text
 	if prefix := r.text[:sub1Pos]; prefix != "" && strings.HasPrefix(text, prefix) {
@@ -63,9 +64,9 @@ func (r *rbnfRule) parse(text string, fractionRule bool, upper float64, mask, de
 	}
 	best := parsed{v: ratZero}
 	base := new(big.Rat).SetInt64(max(0, r.base))
-	p1 := r.matchToDelimiter(work, 0, base, r.text[sub1Pos:sub2Pos], r.sub1, upper, mask, depth)
+	p1 := r.matchToDelimiter(work, 0, base, r.text[sub1Pos:sub2Pos], r.sub1, upper, mask, depth, e)
 	if p1.n != 0 || r.sub1 == nil {
-		p2 := r.matchToDelimiter(work[p1.n:], 0, p1.v, r.text[sub2Pos:], r.sub2, upper, mask, depth)
+		p2 := r.matchToDelimiter(work[p1.n:], 0, p1.v, r.text[sub2Pos:], r.sub2, upper, mask, depth, e)
 		if (p2.n != 0 || r.sub2 == nil) && prefixLength+p1.n+p2.n > best.n {
 			best = parsed{v: p2.v, n: prefixLength + p1.n + p2.n}
 		}
@@ -77,20 +78,20 @@ func (r *rbnfRule) parse(text string, fractionRule bool, upper float64, mask, de
 }
 
 func (r *rbnfRule) matchToDelimiter(text string, start int, base *big.Rat, delimiter string, sub *substitution,
-	upper float64, mask, depth int,
+	upper float64, mask, depth int, e *env,
 ) parsed {
 	if delimiter == "" {
 		if sub == nil {
 			return parsed{v: base}
 		}
-		if p := sub.parse(text, base, upper, mask, depth); p.n != 0 {
+		if p := sub.parse(text, base, upper, mask, depth, e); p.n != 0 {
 			return p
 		}
 		return parsed{v: ratZero}
 	}
 	for dPos, dLen := r.findText(text, delimiter, start); dPos >= 0; dPos, dLen = r.findText(text, delimiter, dPos+dLen) {
 		if dPos > 0 {
-			if p := sub.parse(text[:dPos], base, upper, mask, depth); p.n == dPos {
+			if p := sub.parse(text[:dPos], base, upper, mask, depth, e); p.n == dPos {
 				return parsed{v: p.v, n: dPos + dLen}
 			}
 		}
@@ -142,7 +143,7 @@ func (sub *substitution) upperBound(old float64) float64 {
 	case subFractional:
 		return 0
 	case subNumerator:
-		return float64(sub.denominator)
+		return float64(sub.denominator())
 	case subSame:
 	}
 	return old
@@ -171,10 +172,10 @@ func (sub *substitution) compose(v, old *big.Rat) *big.Rat {
 	return v
 }
 
-func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, depth int) parsed {
+func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, depth int, e *env) parsed {
 	switch {
 	case sub.ruleToUse != nil:
-		p := sub.ruleToUse.parse(text, false, upper, mask, depth)
+		p := sub.ruleToUse.parse(text, false, upper, mask, depth, e)
 		if p.n != 0 {
 			p.v = sub.compose(p.v, base)
 		}
@@ -184,7 +185,7 @@ func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, 
 		n := 0
 		work := text
 		for work != "" {
-			p := sub.set.parse(work, 10, mask, depth)
+			p := sub.set.parse(work, 10, mask, depth, e)
 			if p.n == 0 {
 				break
 			}
@@ -209,7 +210,7 @@ func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, 
 		zeros, n := 0, 0
 		work := text
 		for work != "" {
-			p := sub.set.parse(work, 1, mask, depth)
+			p := sub.set.parse(work, 1, mask, depth, e)
 			if p.n == 0 {
 				break
 			}
@@ -220,7 +221,7 @@ func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, 
 				work, n = work[1:], n+1
 			}
 		}
-		p := sub.parseIn(work, ratOne, sub.upperBound(upper), mask, depth)
+		p := sub.parseIn(work, ratOne, sub.upperBound(upper), mask, depth, e)
 		if p.n == 0 {
 			return p
 		}
@@ -233,15 +234,15 @@ func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, 
 		return parsed{v: new(big.Rat).SetFrac(big.NewInt(num), den), n: n + p.n}
 	}
 	upper = sub.upperBound(upper)
-	return sub.parseIn(text, base, upper, mask, depth)
+	return sub.parseIn(text, base, upper, mask, depth, e)
 }
 
-func (sub *substitution) parseIn(text string, base *big.Rat, upper float64, mask, depth int) parsed {
+func (sub *substitution) parseIn(text string, base *big.Rat, upper float64, mask, depth int, e *env) parsed {
 	var p parsed
 	if sub.set != nil {
-		p = sub.set.parse(text, upper, mask, depth)
+		p = sub.set.parse(text, upper, mask, depth, e)
 	} else {
-		p = sub.format.parse(text)
+		p = sub.format.parse(text, e.sym)
 	}
 	if p.n == 0 {
 		return parsed{v: ratZero}

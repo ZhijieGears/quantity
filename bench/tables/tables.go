@@ -85,5 +85,5 @@ func must[T any](v T, err error) T {
 
 var (
 	Units    = sync.OnceValue(func() *ops.Units { return must(data.UnitsOf(built("units"))) })
-	Spellout = sync.OnceValue(func() *ops.Spellout { return must(data.SpelloutOf(built("spellout"))) })
+	Spellout = sync.OnceValue(func() *ops.Spellout { return data.SpelloutOf(built("spellout")) })
 )

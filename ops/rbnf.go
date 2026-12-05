@@ -40,8 +40,11 @@ type ruleFile struct {
 	sets       []*ruleSet
 	byName     map[string]*ruleSet
 	defaultSet *ruleSet
-	plurals    *pluralRules
-	format     *numberSymbols
+}
+
+type env struct {
+	sym     *numberSymbols
+	plurals *pluralRules
 }
 
 type ruleSet struct {
@@ -57,12 +60,11 @@ type ruleSet struct {
 type rbnfRule struct {
 	base       int64
 	radix      int64
-	exponent   int
+	exponent   int32
 	point      byte
 	text       string
 	plural     *pluralPattern
 	sub1, sub2 *substitution
-	file       *ruleFile
 }
 
 type pluralPattern struct {
@@ -149,8 +151,8 @@ func extractSpecial(s, name string) string {
 	return s[:lp] + s[lp+end+1:]
 }
 
-func parseRuleFile(text string, plurals *pluralRules, symbols *numberSymbols) (*ruleFile, error) {
-	f := &ruleFile{byName: map[string]*ruleSet{}, plurals: plurals, format: symbols}
+func parseRuleFile(text string) (*ruleFile, error) {
+	f := &ruleFile{byName: map[string]*ruleSet{}}
 	s := stripWhitespace(text)
 	s = extractSpecial(s, "%%lenient-parse:")
 	s = extractSpecial(s, "%%post-process:")
@@ -171,7 +173,7 @@ func parseRuleFile(text string, plurals *pluralRules, symbols *numberSymbols) (*
 			if colon < 2 {
 				return nil, fmt.Errorf("bad rule set name in %.40q", d)
 			}
-			set.name = d[:colon]
+			set.name = strings.Clone(d[:colon])
 			if n, ok := strings.CutSuffix(set.name, "@noparse"); ok {
 				set.name, set.parseable = n, false
 			}
@@ -261,21 +263,21 @@ func (r *rbnfRule) setBase(v int64) {
 	}
 }
 
-func (r *rbnfRule) expectedExponent() int {
+func (r *rbnfRule) expectedExponent() int32 {
 	if r.radix == 0 || r.base < 1 {
 		return 0
 	}
-	e := int(math.Log(float64(r.base)) / math.Log(float64(r.radix)))
-	if power(r.radix, e+1) <= r.base {
+	e := int32(math.Log(float64(r.base)) / math.Log(float64(r.radix)))
+	if power(r.radix, int(e)+1) <= r.base {
 		return e + 1
 	}
 	return e
 }
 
-func (r *rbnfRule) divisor() int64 { return power(r.radix, r.exponent) }
+func (r *rbnfRule) divisor() int64 { return power(r.radix, int(r.exponent)) }
 
 func (s *ruleSet) newRule(description string) (*rbnfRule, error) {
-	r := &rbnfRule{radix: 10, file: s.file}
+	r := &rbnfRule{radix: 10}
 	if p := strings.IndexByte(description, ':'); p >= 0 {
 		descriptor := description[:p]
 		description = trimPatternWhite(description[p+1:])
@@ -373,12 +375,12 @@ func (s *ruleSet) makeRules(description string, predecessor *rbnfRule, list []*r
 	} else {
 		var r2 *rbnfRule
 		orElse := strings.IndexByte(description, '|')
-		mod := power(r1.radix, r1.exponent)
+		mod := power(r1.radix, int(r1.exponent))
 		if r1.base > 0 && mod == 0 {
 			return nil, errors.New("rule value out of range")
 		}
 		if r1.base > 0 && r1.base%mod == 0 || r1.base == improperFractionRule || r1.base == defaultRule {
-			r2 = &rbnfRule{radix: 10, file: s.file}
+			r2 = &rbnfRule{radix: 10}
 			switch {
 			case r1.base >= 0:
 				r2.base = r1.base
@@ -448,13 +450,28 @@ func (s *ruleSet) setNonNumerical(r *rbnfRule) {
 // locale's, or else the first.
 func (s *ruleSet) setBestFraction(i int, r *rbnfRule) {
 	s.fractionRules = append(s.fractionRules, r)
-	if s.nonNumerical[i] == nil || s.file.format.decimal == string(r.point) {
+	if s.nonNumerical[i] == nil {
 		s.nonNumerical[i] = r
 	}
 }
 
+// nonNumericalFor gives the non-numerical rule at i; of the fraction rules, the last whose decimal point is the
+// locale's, else the first, as setBestFractionRule of ICU4J 78.3 NFRuleSet keeps.
+func (s *ruleSet) nonNumericalFor(i int, e *env) *rbnfRule {
+	r := s.nonNumerical[i]
+	if r == nil || i != improperIndex && i != properIndex && i != defaultIndex {
+		return r
+	}
+	for _, f := range s.fractionRules {
+		if f.base == r.base && e.sym.decimal == string(f.point) {
+			r = f
+		}
+	}
+	return r
+}
+
 func (r *rbnfRule) extractSubstitutions(owner *ruleSet, text string, predecessor *rbnfRule) error {
-	r.text = text
+	r.text = strings.Clone(text)
 	var err error
 	if r.sub1, err = r.extractSubstitution(owner, predecessor); err != nil {
 		return err
@@ -478,7 +495,7 @@ func (r *rbnfRule) extractSubstitutions(owner *ruleSet, text string, predecessor
 		return fmt.Errorf("rule %q has no plural type", r.text)
 	}
 	comma += start
-	r.plural, err = parsePluralPattern(r.text[start+2:comma], r.text[comma+1:end])
+	r.plural, err = parsePluralPattern(r.text[start+2:comma], strings.Clone(r.text[comma+1:end]))
 	return err
 }
 
@@ -541,17 +558,19 @@ const (
 )
 
 type substitution struct {
-	kind        subKind
-	pos         int
-	set         *ruleSet
-	format      *numberFormat
-	owner       *rbnfRule
-	ruleToUse   *rbnfRule
-	byDigits    bool
-	useSpaces   bool
-	denominator int64
-	withZeros   bool
+	kind      subKind
+	byDigits  bool
+	useSpaces bool
+	withZeros bool
+	pos       int
+	set       *ruleSet
+	format    *numberFormat
+	owner     *rbnfRule
+	ruleToUse *rbnfRule
 }
+
+// denominator is the owning rule's base value, as NumeratorSubstitution of ICU4J 78.3 takes it.
+func (sub *substitution) denominator() int64 { return sub.owner.base }
 
 func makeSubstitution(pos int, r, predecessor *rbnfRule, owner *ruleSet, d string) (*substitution, error) {
 	sub := &substitution{pos: pos, owner: r}
@@ -564,7 +583,7 @@ func makeSubstitution(pos int, r, predecessor *rbnfRule, owner *ruleSet, d strin
 		case fractionRule:
 			sub.kind = subIntegral
 		case owner.fraction:
-			sub.kind, sub.denominator = subNumerator, r.base
+			sub.kind = subNumerator
 			sub.withZeros = strings.HasSuffix(d, "<<")
 			if sub.withZeros {
 				d = d[:len(d)-1]
@@ -610,7 +629,7 @@ func makeSubstitution(pos int, r, predecessor *rbnfRule, owner *ruleSet, d strin
 			return nil, fmt.Errorf("no rule set %s", inner)
 		}
 	case inner[0] == '#' || inner[0] == '0':
-		sub.format = newNumberFormat(inner, owner.file.format)
+		sub.format = newNumberFormat(inner)
 	case inner[0] == '>':
 		sub.set = owner
 	default:

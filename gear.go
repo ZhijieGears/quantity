@@ -59,9 +59,9 @@ func New(dataDir string) (*Gear, error) {
 	}); err != nil {
 		return nil, err
 	}
-	if err := load(s, "spellout", &g.spelloutMissing, func(p *datapack.Pack) (err error) {
-		g.spellout, err = data.SpelloutOf(p)
-		return err
+	if err := load(s, "spellout", &g.spelloutMissing, func(p *datapack.Pack) error {
+		g.spellout = data.SpelloutOf(p)
+		return nil
 	}); err != nil {
 		return nil, err
 	}
