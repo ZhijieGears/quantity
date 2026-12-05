@@ -1,0 +1,142 @@
+{
+ "operation": "convertCurrencies",
+ "note": "Exact product of amount and rate, rounded to the minor units of the target in the sample table tests/data/iso4217.csv; by hand.",
+ "cases": [
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "100",
+    "from": "USD",
+    "to": "JPY",
+    "rate": "156.255"
+   },
+   "amount": "15626",
+   "currency": "JPY"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "100",
+    "from": "EUR",
+    "to": "CNY",
+    "rate": "8.23455"
+   },
+   "amount": "823.46",
+   "currency": "CNY"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "1",
+    "from": "EUR",
+    "to": "CNY",
+    "rate": "8.23455"
+   },
+   "amount": "8.23",
+   "currency": "CNY"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "2.5",
+    "from": "EUR",
+    "to": "KWD",
+    "rate": "0.35719"
+   },
+   "amount": "0.892",
+   "currency": "KWD"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "XAU",
+    "to": "USD",
+    "rate": "2650.5"
+   },
+   "amount": "26505.00",
+   "currency": "USD"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "USD",
+    "to": "XAU",
+    "rate": "0.0004"
+   },
+   "problem": "no_minor_unit"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "DEM",
+    "to": "EUR",
+    "rate": "0.51129"
+   },
+   "problem": "currency_not_in_use"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2001-01-01"
+   },
+   "value": {
+    "amount": "10",
+    "from": "DEM",
+    "to": "EUR",
+    "rate": "0.51129"
+   },
+   "amount": "5.11",
+   "currency": "EUR"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "USD",
+    "to": "ABC",
+    "rate": "1"
+   },
+   "problem": "unknown_currency"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "USD",
+    "to": "EUR",
+    "rate": "1,1"
+   },
+   "problem": "not_a_number"
+  }
+ ]
+}

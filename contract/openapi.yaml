@@ -2,6 +2,362 @@ openapi: 3.0.3
 info:
   title: quantity
   version: 0.1.0
+  description: |
+    Numbers, amounts and quantities: rounding, allocation, currencies and their minor units. Every operation takes a
+    batch of values and returns one result per value, in the same order. A value that cannot be processed gets a
+    problem in its result instead of an error; errors are only for requests that cannot be processed at all.
+
+    Numbers are decimal strings, never binary floating point: an optional sign, digits with an optional decimal
+    point, and an optional exponent (-12.50, 0.5, 1.25E-3). Results are written without an exponent, and a zero
+    never carries a minus sign.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /numbers/round:
+    post:
+      operationId: roundNumbers
+      summary: Rounds decimal numbers to decimal places, significant digits or a rounding interval
+      description: |
+        The rounding works on the exact decimal value. The interval is, in this order of precedence, increment (a
+        multiple of it: 0.05, 0.5, 0.2, 1000), significant (that many significant digits) or places (that many
+        decimal places; negative places round to tens, hundreds...). With an increment the number is divided by it,
+        the quotient rounded to an integer by the mode and multiplied back, which is the rounding to 0.5 and 0.2
+        units of GB/T 8170-2008 section 3.3 and cash rounding.
+
+        The result has as many decimal places as the interval: places (at least 0), the places of the increment as
+        written, or those the significant digits reach.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoundRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/NumberResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /amounts/allocate:
+    post:
+      operationId: allocateAmounts
+      summary: Splits totals in proportion to weights, in whole units of the given decimal places
+      description: |
+        Each value is one total and its weights (shares, ratios or the amounts the total is allocated over). Every
+        share is a multiple of 10^-places and the shares add up to the total exactly; how the units that rounding
+        leaves over are placed is the method. A negative total is split as its absolute value and every share
+        negated.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AllocateRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/AllocateResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /currencies/describe:
+    post:
+      operationId: describeCurrencies
+      summary: Looks up ISO 4217 currencies and their minor units on a date
+      description: |
+        Each value is an ISO 4217 alphabetic (EUR) or numeric (978) code. Reads the provided table iso4217 (ISO
+        does not allow the whole list to be republished, so the project provides it); without it the operation
+        answers gear.data_missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CurrencyRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CurrencyResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /currencies/round:
+    post:
+      operationId: roundAmounts
+      summary: Rounds amounts to the minor unit of their currency
+      description: |
+        Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units the
+        currency has on the date. Needs the provided table iso4217.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoundAmountsRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/AmountResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /currencies/convert:
+    post:
+      operationId: convertCurrencies
+      summary: Converts amounts between currencies at the given rates
+      description: |
+        Each value is an amount, the currency it is in, the currency to convert to and the rate: how many units of
+        the target currency one unit of the source currency buys. The exact product is rounded by the mode to the
+        minor units of the target currency on the date. The gear never fetches rates. Needs the provided table
+        iso4217.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ConvertCurrenciesRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/AmountResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    Decimal:
+      type: string
+      maxLength: 1024
+      description: A decimal number, for example -12.50, 0.5 or 1.25E-3; exponents beyond ±1000 are out of range
+    RoundingMode:
+      type: string
+      enum: [half_even, half_up, half_down, half_ceiling, half_floor, up, down, ceiling, floor]
+      description: |
+        How the discarded part is resolved. half_even: to the nearest, a tie to the even neighbour (ISO 80000-1
+        annex B rule A; GB/T 8170 四舍六入五成双; banker's rounding). half_up: to the nearest, a tie away from zero
+        (ISO 80000-1 rule B; 四舍五入, negative numbers by their absolute value as GB/T 8170 says). half_down: a tie
+        toward zero. half_ceiling: a tie toward positive infinity. half_floor: a tie toward negative infinity. up:
+        away from zero. down: toward zero (truncation). ceiling: toward positive infinity. floor: toward negative
+        infinity.
+    ValueProblem:
+      type: string
+      description: |
+        Why a value has no result. More values are added as the operations grow; treat an unknown one as a value
+        that cannot be processed.
+        not_a_number: a number is not a decimal number. out_of_range: its exponent is beyond ±1000.
+        negative_weight: a weight is below zero. zero_weights: the weights add up to zero.
+        total_not_on_places: the total has more decimal places than the shares may have.
+        unknown_currency: the table has no such code. currency_not_in_use: the code is withdrawn or not yet valid
+        on the date. no_minor_unit: the currency has no minor unit (gold, special drawing rights, testing codes).
+      x-extensible-enum: [not_a_number, out_of_range, negative_weight, zero_weights, total_not_on_places,
+        unknown_currency, currency_not_in_use, no_minor_unit]
+    RoundRequest:
+      type: object
+      required: [mode, values]
+      properties:
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+        places:
+          type: integer
+          minimum: -1000
+          maximum: 1000
+          default: 0
+          description: Decimal places to keep; -1 rounds to tens. Used when neither increment nor significant is given.
+        significant:
+          type: integer
+          minimum: 1
+          maximum: 1000
+          description: Significant digits to keep; used when no increment is given.
+        increment:
+          type: string
+          maxLength: 64
+          description: |
+            The rounding interval, a positive decimal number: 0.05, 0.5, 0.2, 1000. When it is not a positive
+            decimal number every value gets not_a_number.
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Decimal'}
+    NumberResult:
+      type: object
+      properties:
+        number: {type: string, description: The rounded number}
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+    AllocateRequest:
+      type: object
+      required: [method, places, values]
+      properties:
+        method:
+          type: string
+          enum: [largest_remainder, in_order, to_last, to_largest]
+          description: |
+            largest_remainder: every share is first cut down to whole units, then the units left over go one each
+            to the shares with the largest remainders (the largest remainder or Hamilton method; on equal
+            remainders the earlier share first). in_order: every share is cut down to whole units, then the units
+            left over go one each to the shares in order, skipping shares of weight zero (Fowler's allocation in
+            Patterns of Enterprise Application Architecture, as Money libraries do it). to_last: every share is
+            rounded by the mode (half_up when not given; the other methods do not use it) and the last share of non-zero weight takes the difference to the total (尾差挤到
+            最后一项). to_largest: as to_last, but the share of the largest weight takes the difference (the first of
+            equal weights).
+        places:
+          type: integer
+          minimum: -1000
+          maximum: 1000
+          description: Decimal places of the shares, for money the minor units of the currency
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Allocation'}
+    Allocation:
+      type: object
+      required: [total, weights]
+      properties:
+        total: {$ref: '#/components/schemas/Decimal'}
+        weights:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items: {$ref: '#/components/schemas/Decimal'}
+    AllocateResult:
+      type: object
+      properties:
+        shares:
+          type: array
+          items: {type: string}
+          description: One share per weight, in order, with the decimal places asked for (none when places is negative)
+        problem: {$ref: '#/components/schemas/ValueProblem'}
+    CurrencyRequest:
+      type: object
+      required: [values]
+      properties:
+        date:
+          type: string
+          format: date
+          description: The day the codes are looked up on; today (UTC) by default
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 16}
+    CurrencyResult:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [valid, withdrawn, not_yet_valid, unknown]
+          description: |
+            valid: in use on the date; withdrawn: in use before the date and not on it (the fields are those of
+            its last period); not_yet_valid: in use only after the date (the fields of its first period); unknown:
+            the table never had this code.
+        code: {type: string, description: Alphabetic code}
+        numeric: {type: string, description: Numeric code, three digits}
+        name: {type: string}
+        minor_units:
+          type: integer
+          description: Decimal places of the minor unit; left out when the currency has none (N.A. in ISO 4217)
+        valid_from:
+          type: string
+          format: date
+          description: First day of the period; left out when the period starts before the table's history
+        valid_to:
+          type: string
+          format: date
+          description: First day the period no longer holds; left out when it still holds
+    RoundAmountsRequest:
+      type: object
+      required: [mode, values]
+      properties:
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+        date:
+          type: string
+          format: date
+          description: The day whose minor units count; today (UTC) by default
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Amount'}
+    Amount:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: {$ref: '#/components/schemas/Decimal'}
+        currency: {type: string, maxLength: 16, description: ISO 4217 alphabetic or numeric code}
+    ConvertCurrenciesRequest:
+      type: object
+      required: [mode, values]
+      properties:
+        mode: {$ref: '#/components/schemas/RoundingMode'}
+        date:
+          type: string
+          format: date
+          description: The day the currencies must be in use on and whose minor units count; today (UTC) by default
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/Conversion'}
+    Conversion:
+      type: object
+      required: [amount, from, to, rate]
+      properties:
+        amount: {$ref: '#/components/schemas/Decimal'}
+        from: {type: string, maxLength: 16, description: ISO 4217 code of the amount}
+        to: {type: string, maxLength: 16, description: ISO 4217 code to convert to}
+        rate:
+          allOf: [{$ref: '#/components/schemas/Decimal'}]
+          description: Units of the target currency for one unit of the source currency
+    AmountResult:
+      type: object
+      properties:
+        amount: {type: string, description: The amount with the minor units of its currency}
+        currency: {type: string, description: Alphabetic code of the currency of the amount}
+        problem: {$ref: '#/components/schemas/ValueProblem'}

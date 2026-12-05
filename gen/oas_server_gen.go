@@ -2,8 +2,62 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// AllocateAmounts implements allocateAmounts operation.
+	//
+	// Each value is one total and its weights (shares, ratios or the amounts the total is allocated over).
+	// Every share is a multiple of 10^-places and the shares add up to the total exactly; how the units
+	// that rounding leaves over are placed is the method. A negative total is split as its absolute value
+	// and every share negated.
+	//
+	// POST /amounts/allocate
+	AllocateAmounts(ctx context.Context, req *AllocateRequest) (*AllocateAmountsOK, error)
+	// ConvertCurrencies implements convertCurrencies operation.
+	//
+	// Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
+	// units of the target currency one unit of the source currency buys. The exact product is rounded by
+	// the mode to the minor units of the target currency on the date. The gear never fetches rates. Needs
+	// the provided table iso4217.
+	//
+	// POST /currencies/convert
+	ConvertCurrencies(ctx context.Context, req *ConvertCurrenciesRequest) (*ConvertCurrenciesOK, error)
+	// DescribeCurrencies implements describeCurrencies operation.
+	//
+	// Each value is an ISO 4217 alphabetic (EUR) or numeric (978) code. Reads the provided table iso4217
+	// (ISO does not allow the whole list to be republished, so the project provides it); without it the
+	// operation answers gear.data_missing.
+	//
+	// POST /currencies/describe
+	DescribeCurrencies(ctx context.Context, req *CurrencyRequest) (*DescribeCurrenciesOK, error)
+	// RoundAmounts implements roundAmounts operation.
+	//
+	// Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
+	// the currency has on the date. Needs the provided table iso4217.
+	//
+	// POST /currencies/round
+	RoundAmounts(ctx context.Context, req *RoundAmountsRequest) (*RoundAmountsOK, error)
+	// RoundNumbers implements roundNumbers operation.
+	//
+	// The rounding works on the exact decimal value. The interval is, in this order of precedence,
+	// increment (a multiple of it: 0.05, 0.5, 0.2, 1000), significant (that many significant digits) or
+	// places (that many decimal places; negative places round to tens, hundreds...). With an increment the
+	// number is divided by it, the quotient rounded to an integer by the mode and multiplied back, which
+	// is the rounding to 0.5 and 0.2 units of GB/T 8170-2008 section 3.3 and cash rounding.
+	//
+	// The result has as many decimal places as the interval: places (at least 0), the places of the
+	// increment as written, or those the significant digits reach.
+	//
+	// POST /numbers/round
+	RoundNumbers(ctx context.Context, req *RoundRequest) (*RoundNumbersOK, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

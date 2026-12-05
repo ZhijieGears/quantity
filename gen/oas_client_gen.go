@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,52 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// AllocateAmounts invokes allocateAmounts operation.
+	//
+	// Each value is one total and its weights (shares, ratios or the amounts the total is allocated over).
+	// Every share is a multiple of 10^-places and the shares add up to the total exactly; how the units
+	// that rounding leaves over are placed is the method. A negative total is split as its absolute value
+	// and every share negated.
+	//
+	// POST /amounts/allocate
+	AllocateAmounts(ctx context.Context, request *AllocateRequest) (*AllocateAmountsOK, error)
+	// ConvertCurrencies invokes convertCurrencies operation.
+	//
+	// Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
+	// units of the target currency one unit of the source currency buys. The exact product is rounded by
+	// the mode to the minor units of the target currency on the date. The gear never fetches rates. Needs
+	// the provided table iso4217.
+	//
+	// POST /currencies/convert
+	ConvertCurrencies(ctx context.Context, request *ConvertCurrenciesRequest) (*ConvertCurrenciesOK, error)
+	// DescribeCurrencies invokes describeCurrencies operation.
+	//
+	// Each value is an ISO 4217 alphabetic (EUR) or numeric (978) code. Reads the provided table iso4217
+	// (ISO does not allow the whole list to be republished, so the project provides it); without it the
+	// operation answers gear.data_missing.
+	//
+	// POST /currencies/describe
+	DescribeCurrencies(ctx context.Context, request *CurrencyRequest) (*DescribeCurrenciesOK, error)
+	// RoundAmounts invokes roundAmounts operation.
+	//
+	// Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
+	// the currency has on the date. Needs the provided table iso4217.
+	//
+	// POST /currencies/round
+	RoundAmounts(ctx context.Context, request *RoundAmountsRequest) (*RoundAmountsOK, error)
+	// RoundNumbers invokes roundNumbers operation.
+	//
+	// The rounding works on the exact decimal value. The interval is, in this order of precedence,
+	// increment (a multiple of it: 0.05, 0.5, 0.2, 1000), significant (that many significant digits) or
+	// places (that many decimal places; negative places round to tens, hundreds...). With an increment the
+	// number is divided by it, the quotient rounded to an integer by the mode and multiplied back, which
+	// is the rounding to 0.5 and 0.2 units of GB/T 8170-2008 section 3.3 and cash rounding.
+	//
+	// The result has as many decimal places as the interval: places (at least 0), the places of the
+	// increment as written, or those the significant digits reach.
+	//
+	// POST /numbers/round
+	RoundNumbers(ctx context.Context, request *RoundRequest) (*RoundNumbersOK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +112,435 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// AllocateAmounts invokes allocateAmounts operation.
+//
+// Each value is one total and its weights (shares, ratios or the amounts the total is allocated over).
+// Every share is a multiple of 10^-places and the shares add up to the total exactly; how the units
+// that rounding leaves over are placed is the method. A negative total is split as its absolute value
+// and every share negated.
+//
+// POST /amounts/allocate
+func (c *Client) AllocateAmounts(ctx context.Context, request *AllocateRequest) (*AllocateAmountsOK, error) {
+	res, err := c.sendAllocateAmounts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendAllocateAmounts(ctx context.Context, request *AllocateRequest) (res *AllocateAmountsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("allocateAmounts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/amounts/allocate"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, AllocateAmountsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/amounts/allocate"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeAllocateAmountsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeAllocateAmountsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ConvertCurrencies invokes convertCurrencies operation.
+//
+// Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
+// units of the target currency one unit of the source currency buys. The exact product is rounded by
+// the mode to the minor units of the target currency on the date. The gear never fetches rates. Needs
+// the provided table iso4217.
+//
+// POST /currencies/convert
+func (c *Client) ConvertCurrencies(ctx context.Context, request *ConvertCurrenciesRequest) (*ConvertCurrenciesOK, error) {
+	res, err := c.sendConvertCurrencies(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendConvertCurrencies(ctx context.Context, request *ConvertCurrenciesRequest) (res *ConvertCurrenciesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("convertCurrencies"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/currencies/convert"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ConvertCurrenciesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/currencies/convert"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeConvertCurrenciesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeConvertCurrenciesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DescribeCurrencies invokes describeCurrencies operation.
+//
+// Each value is an ISO 4217 alphabetic (EUR) or numeric (978) code. Reads the provided table iso4217
+// (ISO does not allow the whole list to be republished, so the project provides it); without it the
+// operation answers gear.data_missing.
+//
+// POST /currencies/describe
+func (c *Client) DescribeCurrencies(ctx context.Context, request *CurrencyRequest) (*DescribeCurrenciesOK, error) {
+	res, err := c.sendDescribeCurrencies(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendDescribeCurrencies(ctx context.Context, request *CurrencyRequest) (res *DescribeCurrenciesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("describeCurrencies"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/currencies/describe"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DescribeCurrenciesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/currencies/describe"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDescribeCurrenciesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDescribeCurrenciesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// RoundAmounts invokes roundAmounts operation.
+//
+// Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
+// the currency has on the date. Needs the provided table iso4217.
+//
+// POST /currencies/round
+func (c *Client) RoundAmounts(ctx context.Context, request *RoundAmountsRequest) (*RoundAmountsOK, error) {
+	res, err := c.sendRoundAmounts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendRoundAmounts(ctx context.Context, request *RoundAmountsRequest) (res *RoundAmountsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("roundAmounts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/currencies/round"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RoundAmountsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/currencies/round"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeRoundAmountsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRoundAmountsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// RoundNumbers invokes roundNumbers operation.
+//
+// The rounding works on the exact decimal value. The interval is, in this order of precedence,
+// increment (a multiple of it: 0.05, 0.5, 0.2, 1000), significant (that many significant digits) or
+// places (that many decimal places; negative places round to tens, hundreds...). With an increment the
+// number is divided by it, the quotient rounded to an integer by the mode and multiplied back, which
+// is the rounding to 0.5 and 0.2 units of GB/T 8170-2008 section 3.3 and cash rounding.
+//
+// The result has as many decimal places as the interval: places (at least 0), the places of the
+// increment as written, or those the significant digits reach.
+//
+// POST /numbers/round
+func (c *Client) RoundNumbers(ctx context.Context, request *RoundRequest) (*RoundNumbersOK, error) {
+	res, err := c.sendRoundNumbers(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendRoundNumbers(ctx context.Context, request *RoundRequest) (res *RoundNumbersOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("roundNumbers"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/numbers/round"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RoundNumbersOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/numbers/round"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeRoundNumbersRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRoundNumbersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

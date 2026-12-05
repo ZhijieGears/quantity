@@ -4,7 +4,15 @@ go 1.27.4
 
 replace github.com/ZhijieGears/quantity => ../
 
-require github.com/ZhijieGears/quantity v0.0.0
+require (
+	github.com/Rhymond/go-money v1.0.15
+	github.com/ZhijieGears/gearkit/go v0.2.1
+	github.com/ZhijieGears/quantity v0.0.0
+	github.com/bojanz/currency v1.5.1
+	github.com/cockroachdb/apd/v3 v3.2.3
+	github.com/govalues/decimal v0.1.36
+	github.com/shopspring/decimal v1.6.0
+)
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -20,7 +28,6 @@ require (
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
-	github.com/shopspring/decimal v1.6.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect

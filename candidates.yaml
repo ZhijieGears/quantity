@@ -1,7 +1,44 @@
 lang: go
 functions:
-  "数字、金额与日期的文字形式：按语言读写（例如中文大写、英文的 words）与解析": []
-  "单位换算（含各地的传统单位）与带单位的计算": []
-  "数值修约规则：四舍五入、四舍六入五成双等（ISO 80000-1 与各国标准）": []
-  "按比例分摊与尾差处理": []
-  "币种与精度（ISO 4217）；按给定汇率换算（汇率由 launchpad 传入）": []
+  "数字、金额与日期的文字形式：按语言读写（例如中文大写、英文的 words）与解析":
+    - {part: 数字的读法, status: 未开始, note: "按语言把数写成文字与读回：CLDR RBNF（cldr-json cldr-rbnf）做成数据包，对照 ICU 78"}
+    - {part: 中文大写金额与票据日期, status: 未开始, country: CN, note: 按中国人民银行《正确填写票据和结算凭证的基本规定》写与读}
+  "单位换算（含各地的传统单位）与带单位的计算":
+    - {part: 单位换算, status: 未开始, note: "CLDR 的单位与换算（UTS #35 第 6 部分）做成数据包，另加各地的传统单位；精确的有理数计算"}
+    - {part: 带单位的计算, status: 未开始}
+  "数值修约规则：四舍五入、四舍六入五成双等（ISO 80000-1 与各国标准）":
+    - part: 数值修约
+      status: 进行中
+      note: "roundNumbers：在精确的十进制值上修约到小数位、有效数字或修约间隔（0.05、0.5、0.2、1000），九种方式：half_even（ISO 80000-1 附录 B 规则 A，GB/T 8170 的四舍六入五成双）、half_up（规则 B，四舍五入，负数按绝对值）、half_down、half_ceiling、half_floor、up、down、ceiling、floor。0.5 与 0.2 单位修约照 GB/T 8170 3.3 节先除以间隔、修约商再乘回。有效数字进位多出一位时照 java.math.BigDecimal 去掉末尾的 0（999.96 留 4 位是 1000）。小数位与有效数字直接在数字串上修约，修约间隔用 math/big。用例 169 个：GB/T 8170 与 ISO 80000-1 的例子、Java 25 写出的 java.math.RoundingMode 表与 MathContext 有效数字，其余手写。shopspring/decimal 没有 half_down、half_ceiling、half_floor，govalues/decimal 只有四种方式、不能修约到十位以上、最多 19 位，apd 没有 half_ceiling、half_floor；不支持的方式直接返回，所以它们的耗时只算支持的那些用例"
+      refs: [{title: "GB/T 8170-2008 数值修约规则与极限数值的表示和判定"}, {title: "ISO 80000-1:2009 Quantities and units — Part 1: General（附录 B）"}, {title: "java.math.RoundingMode（Java 25）", url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: shopspring/decimal, project: https://github.com/shopspring/decimal, version: v1.6.0, lang: go, license: MIT}
+        - {name: cockroachdb/apd, project: https://github.com/cockroachdb/apd, version: v3.2.3, lang: go, license: Apache-2.0}
+        - {name: govalues/decimal, project: https://github.com/govalues/decimal, version: v0.1.36, lang: go, license: MIT}
+        - {name: ericlagergren/decimal, project: https://github.com/ericlagergren/decimal, version: v0.0.0-20240411145413-00de7ca16731, lang: go, license: BSD-3-Clause, why: "不测：能做的修约方式与 apd 相同，没有发布版本，2024 年以后没有更新"}
+        - {name: alpacahq/alpacadecimal, project: https://github.com/alpacahq/alpacadecimal, version: v0.0.9, lang: go, license: Apache-2.0, why: "不测：shopspring/decimal 的接口加上小数值的快速路径，修约方式与 shopspring 相同"}
+  "按比例分摊与尾差处理":
+    - part: 按比例分摊
+      status: 进行中
+      note: "allocateAmounts：按权重把总数分成以 10^-places 为单位的份额，份额之和恰好等于总数；四种处理尾差的方法：largest_remainder（最大余数法，余数相同时前面的先）、in_order（Fowler 的 allocate：先向下取整，剩下的单位从前往后每份一个，跳过权重为 0 的份额）、to_last（每份按 mode 修约，最后一个非零权重的份额承担差额，即尾差挤到最后一项）、to_largest（权重最大的那份承担差额）。负的总数按绝对值分再取负。Go 库只有 in_order 一种（bojanz/currency 的 Allocate、Rhymond/go-money 的 Allocate），所以这一部分只比 in_order 的用例；另三种方法没有库，自己写，用例在 tests/cases/allocate-amounts.json"
+      refs: [{title: "Martin Fowler, Patterns of Enterprise Application Architecture（2002）, Money"}, {title: "Largest remainder method（Hamilton）", url: https://en.wikipedia.org/wiki/Largest_remainders_method}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: bojanz/currency, project: https://github.com/bojanz/currency, version: v1.5.1, lang: go, license: MIT, note: 份额的小数位跟币种走（CLDR），用例按小数位选 USD、JPY 等币种}
+        - {name: Rhymond/go-money, project: https://github.com/Rhymond/go-money, version: v1.0.15, lang: go, license: MIT, note: 金额是 int64 的最小单位}
+  "币种与精度（ISO 4217）；按给定汇率换算（汇率由 launchpad 传入）":
+    - part: 按币种的小数位舍入
+      status: 进行中
+      note: "describeCurrencies 与 roundAmounts：ISO 4217 的代码表由项目提供（gear.yaml 的 provided iso4217，ISO 不许转载整张表），按日期查有效、已停用、尚未生效与查不到，小数位按那一期；N.A. 的币种（黄金、SDR）没有小数位。用例用 tests/data/iso4217.csv 的几行示例。bojanz/currency 带的是 CLDR 的小数位（与 ISO 有出入，例如 CLDR 把 IQD、IRR 写成 0 位），不认数字代码，不知道已停用的币种，只有五种方式"
+      refs: [{title: ISO 4217:2015 Codes for the representation of currencies, url: https://www.iso.org/iso-4217-currency-codes.html}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: bojanz/currency, project: https://github.com/bojanz/currency, version: v1.5.1, lang: go, license: MIT}
+        - {name: golang.org/x/text currency, project: https://pkg.go.dev/golang.org/x/text/currency, version: v0.44.0, lang: go, license: BSD-3-Clause, why: "不测：只给 CLDR 的小数位与现金舍入间隔，不做十进制的修约，也不知道币种的有效期"}
+    - part: 按汇率换算
+      status: 进行中
+      note: "convertCurrencies：金额乘以调用方给的汇率（一单位原币换多少目标币），精确的积按 mode 修约到目标币种那一天的小数位；Gear 不取汇率。原币可以是没有小数位的（黄金）"
+      candidates:
+        - {own: true, lang: go}
+        - {name: bojanz/currency, project: https://github.com/bojanz/currency, version: v1.5.1, lang: go, license: MIT}

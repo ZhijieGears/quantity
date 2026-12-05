@@ -2,5 +2,82 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// AllocateAmounts implements allocateAmounts operation.
+//
+// Each value is one total and its weights (shares, ratios or the amounts the total is allocated over).
+// Every share is a multiple of 10^-places and the shares add up to the total exactly; how the units
+// that rounding leaves over are placed is the method. A negative total is split as its absolute value
+// and every share negated.
+//
+// POST /amounts/allocate
+func (UnimplementedHandler) AllocateAmounts(ctx context.Context, req *AllocateRequest) (r *AllocateAmountsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ConvertCurrencies implements convertCurrencies operation.
+//
+// Each value is an amount, the currency it is in, the currency to convert to and the rate: how many
+// units of the target currency one unit of the source currency buys. The exact product is rounded by
+// the mode to the minor units of the target currency on the date. The gear never fetches rates. Needs
+// the provided table iso4217.
+//
+// POST /currencies/convert
+func (UnimplementedHandler) ConvertCurrencies(ctx context.Context, req *ConvertCurrenciesRequest) (r *ConvertCurrenciesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DescribeCurrencies implements describeCurrencies operation.
+//
+// Each value is an ISO 4217 alphabetic (EUR) or numeric (978) code. Reads the provided table iso4217
+// (ISO does not allow the whole list to be republished, so the project provides it); without it the
+// operation answers gear.data_missing.
+//
+// POST /currencies/describe
+func (UnimplementedHandler) DescribeCurrencies(ctx context.Context, req *CurrencyRequest) (r *DescribeCurrenciesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RoundAmounts implements roundAmounts operation.
+//
+// Each value is an amount and an ISO 4217 code; the amount is rounded by the mode to the minor units
+// the currency has on the date. Needs the provided table iso4217.
+//
+// POST /currencies/round
+func (UnimplementedHandler) RoundAmounts(ctx context.Context, req *RoundAmountsRequest) (r *RoundAmountsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RoundNumbers implements roundNumbers operation.
+//
+// The rounding works on the exact decimal value. The interval is, in this order of precedence,
+// increment (a multiple of it: 0.05, 0.5, 0.2, 1000), significant (that many significant digits) or
+// places (that many decimal places; negative places round to tens, hundreds...). With an increment the
+// number is divided by it, the quotient rounded to an integer by the mode and multiplied back, which
+// is the rounding to 0.5 and 0.2 units of GB/T 8170-2008 section 3.3 and cash rounding.
+//
+// The result has as many decimal places as the interval: places (at least 0), the places of the
+// increment as written, or those the significant digits reach.
+//
+// POST /numbers/round
+func (UnimplementedHandler) RoundNumbers(ctx context.Context, req *RoundRequest) (r *RoundNumbersOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

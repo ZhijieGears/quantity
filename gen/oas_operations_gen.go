@@ -5,4 +5,10 @@ package gen
 // OperationName is the ogen operation name
 type OperationName = string
 
-const ()
+const (
+	AllocateAmountsOperation    OperationName = "AllocateAmounts"
+	ConvertCurrenciesOperation  OperationName = "ConvertCurrencies"
+	DescribeCurrenciesOperation OperationName = "DescribeCurrencies"
+	RoundAmountsOperation       OperationName = "RoundAmounts"
+	RoundNumbersOperation       OperationName = "RoundNumbers"
+)

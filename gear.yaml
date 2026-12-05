@@ -3,11 +3,20 @@ category: D1
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  roundNumbers: {call: request}
+  allocateAmounts: {call: request}
+  describeCurrencies: {call: request}
+  roundAmounts: {call: request}
+  convertCurrencies: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
 data: []
-provided: []
+provided:
+  - name: iso4217
+    format: 1
+    columns: [code, numeric, minor_units, name]
+    keys: {code: [code], numeric: [numeric]}
 services: []
 needs: []

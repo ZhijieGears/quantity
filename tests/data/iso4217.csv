@@ -1,0 +1,10 @@
+valid_from,valid_to,code,numeric,minor_units,name
+,,EUR,978,2,Euro
+,,USD,840,2,US Dollar
+,,JPY,392,0,Yen
+,,CNY,156,2,Yuan Renminbi
+,,KWD,414,3,Kuwaiti Dinar
+,,CLF,990,4,Unidad de Fomento
+,,XAU,959,N.A.,Gold
+,2002-03-01,DEM,276,2,Deutsche Mark
+2018-08-20,,VES,928,2,Bolívar Soberano

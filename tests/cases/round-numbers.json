@@ -1,0 +1,1343 @@
+{
+ "operation": "roundNumbers",
+ "note": "GB/T 8170-2008 sections 3.2 and 3.3 examples (修约间隔, 0.5 and 0.2 units, negative numbers); ISO 80000-1:2009 annex B rules A and B; the table of java.math.RoundingMode (Java 25) for 5.5 to -5.5 and java.math.BigDecimal.round with MathContext for significant digits, written by Java 25 (plain notation); half_ceiling, half_floor, cash rounding and the forms of numbers by hand.",
+ "cases": [
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "12.1498",
+   "number": "12.1"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "12.1498",
+   "number": "12"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "10.5002",
+   "number": "11"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "1.050",
+   "number": "1.0"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "0.35",
+   "number": "0.4"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "1000"
+   },
+   "value": "2500",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "1000"
+   },
+   "value": "3500",
+   "number": "4000"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": -1
+   },
+   "value": "-355",
+   "number": "-360"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": -1
+   },
+   "value": "-325",
+   "number": "-320"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 3
+   },
+   "value": "-0.0365",
+   "number": "-0.036"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "60.25",
+   "number": "60.0"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "60.38",
+   "number": "60.5"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "60.28",
+   "number": "60.5"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "-60.75",
+   "number": "-61.0"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "20"
+   },
+   "value": "830",
+   "number": "840"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "20"
+   },
+   "value": "842",
+   "number": "840"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "20"
+   },
+   "value": "-930",
+   "number": "-920"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "12.25",
+   "number": "12.2"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "12.35",
+   "number": "12.4"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 1
+   },
+   "value": "12.25",
+   "number": "12.3"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 1
+   },
+   "value": "12.35",
+   "number": "12.4"
+  },
+  {
+   "params": {
+    "mode": "half_ceiling"
+   },
+   "value": "2.5",
+   "number": "3"
+  },
+  {
+   "params": {
+    "mode": "half_ceiling"
+   },
+   "value": "-2.5",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "half_ceiling"
+   },
+   "value": "-2.6",
+   "number": "-3"
+  },
+  {
+   "params": {
+    "mode": "half_floor"
+   },
+   "value": "2.5",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "half_floor"
+   },
+   "value": "-2.5",
+   "number": "-3"
+  },
+  {
+   "params": {
+    "mode": "half_floor"
+   },
+   "value": "2.6",
+   "number": "3"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "increment": "0.05"
+   },
+   "value": "1.025",
+   "number": "1.05"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "increment": "0.05"
+   },
+   "value": "1.024",
+   "number": "1.00"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "0.05"
+   },
+   "value": "0.075",
+   "number": "0.10"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1.5E2",
+   "number": "150"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "+0.5",
+   "number": "0"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "-0.4",
+   "number": "0"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": ".5",
+   "number": "0"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "5.",
+   "number": "5"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 2
+   },
+   "value": "2.345e-1",
+   "number": "0.23"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 3
+   },
+   "value": "1.2",
+   "number": "1.200"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": -2
+   },
+   "value": "1234.5",
+   "number": "1200"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "abc",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1,5",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1e",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "--1",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1e+-2",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1E1001",
+   "problem": "out_of_range"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "0"
+   },
+   "value": "1.5",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "-0.5"
+   },
+   "value": "1.5",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "increment": "x"
+   },
+   "value": "1.5",
+   "problem": "not_a_number"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 2,
+    "significant": 5,
+    "increment": "0.01"
+   },
+   "value": "0.005",
+   "number": "0.01"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 2,
+    "significant": 1
+   },
+   "value": "0.004",
+   "number": "0.004"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "6"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "3"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-3"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-6"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "5"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-5"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "6"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "3"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-5"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "5"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-3"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-6"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "6"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "3"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-3"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-6"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "5"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-5"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "5.5",
+   "number": "6"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "2.5",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "1.6",
+   "number": "2"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "1.1",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "1.0",
+   "number": "1"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-1.0",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-1.1",
+   "number": "-1"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-1.6",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-2.5",
+   "number": "-2"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-5.5",
+   "number": "-6"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12400"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00124"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-99"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "mode": "up",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567891"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12300"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00123"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-98"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "999.9"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "down",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567890"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12400"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00124"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-98"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "mode": "ceiling",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567891"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12300"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00123"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-99"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "999.9"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "floor",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567890"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12300"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00124"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-99"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "mode": "half_up",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567891"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12300"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00124"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-99"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "half_down",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567890"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 3
+   },
+   "value": "12345",
+   "number": "12300"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 3
+   },
+   "value": "0.0012355",
+   "number": "0.00124"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 2
+   },
+   "value": "-98.76",
+   "number": "-99"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 4
+   },
+   "value": "999.96",
+   "number": "1000"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 2
+   },
+   "value": "0.000",
+   "number": "0.000"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 1
+   },
+   "value": "1.5E3",
+   "number": "2000"
+  },
+  {
+   "params": {
+    "mode": "half_even",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5",
+   "number": "123456789012345678901234567890"
+  }
+ ]
+}
