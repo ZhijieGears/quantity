@@ -30,14 +30,2654 @@ data:
     sha256: 6ce716ec288668e7be3c92cee290b067cdc7425805ddad6a8b177bc2d12b2cf6
     license: Unicode-3.0
     attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
-  - name: spellout
+  - name: spellout-common
     format: 1
     version: "2026.12.05"
-    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout.gpk
-    size: 524821
-    sha256: 689e49ee876a0f74a2d40b6bd4c39a4382065a46de3ecdb82e3d5ad512a97c3b
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-common.gpk
+    size: 11187
+    sha256: cd833be14dd2e004334390225895752c9cdd7903b5530eaa2deead7f16be449b
     license: Unicode-3.0
-    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-aa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-aa.gpk
+    size: 1083
+    sha256: d7e54705f3a6236ee5b5380f9fea561c0c60737c9b5b453c1f4198fad0670ec6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ab
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ab.gpk
+    size: 1017
+    sha256: b76d5d4eeb6b0deac73cb393930f2fd949caee72a407343bebc6f1aa3b6c5aaa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-af
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-af.gpk
+    size: 2924
+    sha256: e952b9ba32227939752f1d7edd94878f0e0f54d16e7feb968000610ec58d0eb8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-agq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-agq.gpk
+    size: 1023
+    sha256: 20e8e5ab52f4b068ce0bf5b8a5dc0020940f748bff0eca431d7e7e5fd5489a18
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ak
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ak.gpk
+    size: 2295
+    sha256: d2d48d6979868c2f05e26413fc162429f25c1bcf9d74eb48d591dd5cf33b868c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-am
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-am.gpk
+    size: 2076
+    sha256: 6374066b77ad110df8c2fca7ff4409ea0be5255fdd04cd61b737e2eaf8633168
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-an
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-an.gpk
+    size: 1131
+    sha256: f6bacb64d46fb14926e62139bddced45b4952e2f0e7eda86f69fa929868a3217
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ann
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ann.gpk
+    size: 1022
+    sha256: d0e3ecc87ace4e09bf2f8423fef883b46790c47dc822b5928678f6b37d0c4257
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-apc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-apc.gpk
+    size: 1022
+    sha256: e5a694120a63e795dfcb1ae25974439b47e4cb206561a3518c68c2956ad44a2f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ar
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ar.gpk
+    size: 12757
+    sha256: c3ca12e4ae288c871247a1a97951b72a2ffc9be833684c4e58748cad970ba1fa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-arn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-arn.gpk
+    size: 1022
+    sha256: 2f0f1e485835ff5829817c0e7da7b601a86e5fffb4f8eb904880c39000bd01ff
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ars
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ars.gpk
+    size: 1094
+    sha256: f12529767799913801ab4cece9df2f783a44be2079c38e33605490ab2dd50fed
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-as
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-as.gpk
+    size: 1218
+    sha256: 3a4894bf29e1e428076effdbacaaf733e483c8e5079c7eb92984166f0d566a4e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-asa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-asa.gpk
+    size: 1090
+    sha256: dcf47a5558d2a16021eeff633fc86972459a1ea3c72a674bb21cc0ea319b3873
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ast
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ast.gpk
+    size: 1146
+    sha256: 657c014112f401e2a2ec8c009d72063a78518c928be1a5e30a1c41ae193bbb8d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-az
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-az.gpk
+    size: 3452
+    sha256: 542424dc29c6ca1ac02be67b52e22e734279099dee72ef011b952051d5b86f19
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ba
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ba.gpk
+    size: 1018
+    sha256: ea924c504cf8789fd825b14c63fd0ed176de089800c8f184854ec8f09d7c9862
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bal
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bal.gpk
+    size: 1281
+    sha256: 669b555114bd8b7ca17d6adc8dad8dd07237ee2904f1bc59111a09482d6847d4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bas
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bas.gpk
+    size: 1023
+    sha256: 6d80fb4df0d7e1870924611c6b62e386bb8b69c7cb3b6dc77698e504b6cbd955
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-be
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-be.gpk
+    size: 16019
+    sha256: 9a78023c307338ad923472a7bac6db467d8da3dda6a105c5ba2bfeadf1cde5c1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bem
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bem.gpk
+    size: 1090
+    sha256: 061c799a19c8f99669bd76ea0fad6fda409b941c1bb716fdc52dfa196a608084
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bew
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bew.gpk
+    size: 1022
+    sha256: e9ee0fc53e82069cfa8b4c718c148bd7cc5f891aecaf2f0bc8a3092b3a2c801c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bez
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bez.gpk
+    size: 1090
+    sha256: 98eee23d5e81f1ace4ced1120951a2bcdb0a8274b4485b0dce73743604c8897d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bg.gpk
+    size: 26018
+    sha256: 4a52ba9d6cc040e2356509fda7c343ae7a1abce31a1cf4e751b72e1a561dede2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bgc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bgc.gpk
+    size: 1042
+    sha256: dfe39a2603723cec83fbcfeb21c609e97c99bddf3a714a238ef700f85c65b0b2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bgn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bgn.gpk
+    size: 1179
+    sha256: de02e618cefff75cfcbe1c210f0de561ab556077d5d9839757304ccbc7dd57f9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bho
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bho.gpk
+    size: 1113
+    sha256: e34acbcfe76cd5e2591549ee6c5b396b0b75c6d6b5fcaac636501841a6e86c34
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-blo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-blo.gpk
+    size: 1191
+    sha256: e088a9e9c3aec0bdf4e0511ffa6306324d1010a244cd1d179637b847ed28a3fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-blt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-blt.gpk
+    size: 1076
+    sha256: 1c68da98e74f3f958d405777bc957b8d394302c7809c6c70e93e0b92348a3aea
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bm.gpk
+    size: 1193
+    sha256: 50cd0c6aafd65c853a7aa914250957e9e007f8c52f24a0f6f4a2271ce436bd05
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bn.gpk
+    size: 1251
+    sha256: 8aba4c3be974447d60780cf15660ff46a804029e011ece97b6223225bd3cf85e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bo.gpk
+    size: 1107
+    sha256: d21f1d508bed819baae96688b81ff2bb6772709bcc7d8334a64e1cd42efd85ea
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bqi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bqi.gpk
+    size: 1022
+    sha256: 1ba91590f20ced0245cf06bd4570909f2295af7caefda007518cf6fc31ef66d5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-br
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-br.gpk
+    size: 1245
+    sha256: 6aec617f9b2dc0f67f1bc49ee30e2d7a5aed4a0d63ebb7993a5f75ff5f14c416
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-brx
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-brx.gpk
+    size: 1090
+    sha256: 14e7094f772cd816a64c9e647c870eeccdbba0a74ba93452079754df9059740f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bs.gpk
+    size: 4070
+    sha256: 7607297dff6dd9d24fe48ec17dd93c05f6bc4f14d92947bcb47d12ba66964543
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bss
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bss.gpk
+    size: 1022
+    sha256: a15d7692569c5a0276f89e049e1ec59d0aa183240c6918108e2648835fbcada4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-bua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-bua.gpk
+    size: 1023
+    sha256: 0b0b1a6f71f02c4a98f3f526ed046dcce1b1f90fc11c9d2096bff0cfc18e8762
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-byn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-byn.gpk
+    size: 1076
+    sha256: 47990d1361ce1c3db54fbb78864e726c2bd11e4cf999e5fa48b7f9d9e24261ce
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ca
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ca.gpk
+    size: 8425
+    sha256: 1e0c199dea6014dfa93f14784015de6fad7d7bb18d6420fcc6c2386f73a5822a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cad
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cad.gpk
+    size: 1022
+    sha256: f2e0277e41ccbe102ec2247c4b3ff90d0409c015e5d6048880f31064ca4d5ea8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cch
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cch.gpk
+    size: 1022
+    sha256: c894a9f7bc2c7f277c08dd0b3d5a667db3b23d726b1290589e667e25941adf30
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ccp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ccp.gpk
+    size: 2418
+    sha256: 45fbd4cb0a7e98c28b7c89f7ccb8f8679940568497d141a36a429ed8b62c3ce2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ce
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ce.gpk
+    size: 1131
+    sha256: 59fbfacf372d833f95b7b184d3f03406fb236671efd0d325e2b0198985a3f493
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ceb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ceb.gpk
+    size: 1163
+    sha256: e7f0d71e4283308133e0b2f245831e6d8263c9d0521a5e9a9f3b408b5f9a5c4f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cgg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cgg.gpk
+    size: 1090
+    sha256: e0df2c593f3e118fd2d6918e3e238865a9edf1ce771199a7d475bc0edbc92197
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cho
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cho.gpk
+    size: 1022
+    sha256: 80be991fc9f56a746c25fce21451964e702b939870b9c042c671a31db55a2994
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-chr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-chr.gpk
+    size: 2282
+    sha256: 99768506ab00a01eb25d5036be959f6dacb37208a7d44f95b1915a8dde53ef17
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cic
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cic.gpk
+    size: 1022
+    sha256: febff6337c6031af14f0ca9187ece271a0e4f3fdac5330d94944de0fa02f548c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ckb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ckb.gpk
+    size: 1139
+    sha256: 7a7ca1b3b847e553075387ac0ba99e7161432d17240a767f248bbe96e9aaa517
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-co
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-co.gpk
+    size: 1017
+    sha256: 574f72bd6c1fb799555cd57b67dc8b3d405b0b0a4ec8e66798c6360ae0e8ddf0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cop
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cop.gpk
+    size: 1022
+    sha256: 37b9c6b3230bc007010d88c3793e5fd4f6cb25f405a354004f37566aa824d744
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cs.gpk
+    size: 5473
+    sha256: fe69f044f937e5223101097913abdcb331ac4134f0cca407643ca331953022c9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-csw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-csw.gpk
+    size: 1093
+    sha256: 9f2e3157b76dbcffd5a3150ab4356c8d9fc081b372c01284dc35c137e97e1d35
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cu.gpk
+    size: 1070
+    sha256: 2322500ffe84fb3345abf8c29cdba900222349223d114910d03848e94976abbf
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cv.gpk
+    size: 1144
+    sha256: cf12d9c135501084effad4d62aa88062bab1eb91e54cfb95a5d35cf0cac20f21
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-cy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-cy.gpk
+    size: 4281
+    sha256: de432819b4aaa5a71c4a8b358d7d48b47416aa3c2ca479b22e21b37540f1b8a0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-da
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-da.gpk
+    size: 5482
+    sha256: b394fae9fc8f0e1c7f0553412c9d04c3e61a7eb0951304f8489d45af74c58f31
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dav
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dav.gpk
+    size: 1022
+    sha256: c06cb1905df2bbfdb80f1d43acf391e9abe1a8c54aec26e606d927610e4e9cd4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-de
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-de.gpk
+    size: 13743
+    sha256: bd6e7bdc2ce371e9864982ae8911af1a4f9c62fb3c2004f6c328fe4ec0692a3b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dje
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dje.gpk
+    size: 1077
+    sha256: a5dc5f404bd47f53c9e0bf5f3f55f9dbd7c74ac8505b9795ed367129d4cec1d6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-doi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-doi.gpk
+    size: 1099
+    sha256: 44d9fd7165cbccba23fec71832865cf8db45a53137dcb257c25584f61ad10c3f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dsb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dsb.gpk
+    size: 1257
+    sha256: 4b1683633d3d864ae8c96fc08121e0f8d85d4c4ce5130231bed6e11c755c590d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dua.gpk
+    size: 1023
+    sha256: c4381b4fce161d820d1b2780899d00164bc6e5904c146c3e22f95982520a1644
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dv.gpk
+    size: 1085
+    sha256: bfabc3dec8bb1084c4c22d529c28c17c7984a43898e38b169ad1944f29ed624c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dyo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dyo.gpk
+    size: 1077
+    sha256: c5324dda94c474040964d1f3fa6dedef397f18d76971f99f05549519fc9d8a09
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-dz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-dz.gpk
+    size: 1094
+    sha256: 1263a4ab3fc05ca03c411c351aa93778c6f27a64a5055ace102ddbd37debc119
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ebu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ebu.gpk
+    size: 1022
+    sha256: 49c45f61b83f85da5da9c9b6ce39eae23d501f44a8c0a1b8033374d7f76bb796
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ee
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ee.gpk
+    size: 3111
+    sha256: faa09f0c260ec8968f3a0443243fcb5616f254d4247531b9aa8c2f7f3338a920
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-el
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-el.gpk
+    size: 11185
+    sha256: 03a8b3bd270c66ed7f405aeaebac665a6540da02bfacccf2344391dd98293897
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-en
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-en.gpk
+    size: 16604
+    sha256: 3368aa1c86b8fdc3a854e525493cc5e29db39e649782516083e1fd7df503d429
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-eo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-eo.gpk
+    size: 1793
+    sha256: 7d35d084261a6903f356b562eece12c1b477eae9e9494d99fd7bb3d680bdf306
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-es
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-es.gpk
+    size: 9582
+    sha256: c675ef2a2d07068c4992b8cfb48f75a6450c36a420699c06b95198ec092046de
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-et
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-et.gpk
+    size: 1885
+    sha256: c13f5f60557957511f3335f100e24e9ff7aab5b41422affe2c7eee88ee0fda9e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-eu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-eu.gpk
+    size: 1133
+    sha256: 96e6ae8114347de9fc505d7441ba6239d51892225c0f50d15a29aed0c3e23b04
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ewo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ewo.gpk
+    size: 1023
+    sha256: 04f2db90df9036c3ef7653beea76bf4381df4e5993ce9c554904bc39d0204753
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fa.gpk
+    size: 3168
+    sha256: 4e19cdaf6fe2c4116dc9bddca9f69064e5a9ae371e5fa9c5d22135fab50a7e8e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ff
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ff.gpk
+    size: 3761
+    sha256: 7254920872474408c7004619be6688649a6177a74ab541f5ae1f4b7b7bf140d7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fi.gpk
+    size: 35668
+    sha256: 152b9cbc6a7adf8f250a7078272d9da773e4fc441bd01b2c69cb8779a8670371
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fil
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fil.gpk
+    size: 2302
+    sha256: 6a76d545127f05af9e707142275bf06ae6f0bd6e06abee234723d6ffcb9b2d6e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fo.gpk
+    size: 3967
+    sha256: d983b92b37a2635086a565fdaee40b73167672053a091c52b2d4eab71fc7fb17
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fr.gpk
+    size: 15748
+    sha256: 8f0fa8a282a09cfa102fc6c93556726668d57414195b2e3f9d8587c6a441ff54
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-frr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-frr.gpk
+    size: 1022
+    sha256: 5bd2deb32dd6135d0c1c0530d7bd85eb9a5b49b416d1d58ac013852dc55c236f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fur
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fur.gpk
+    size: 1090
+    sha256: 3df4486f6a7ae414e50137115d174b2bff10920b17344a20929647704f31419b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-fy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-fy.gpk
+    size: 1141
+    sha256: 75506d6a3f31b2fd2866a6d09bd5f30454f4dbc207ef69cf020b768986bfab92
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ga
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ga.gpk
+    size: 5436
+    sha256: 67390677d87655b639d8907269759c5ea7b070c7018e728758f955a2b5eec3e0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gaa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gaa.gpk
+    size: 1022
+    sha256: 394ed7f5845852a600ba048f2723f39c13a909534737591d857f6b50ef56b710
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gd.gpk
+    size: 1212
+    sha256: 5571782e0fd6580845a736758f1ae4f5666db71f72f63f69cfcd58795c9f96c9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gez
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gez.gpk
+    size: 1056
+    sha256: 58faf29e96a023799d048e4d3715d7d56664220b9ba68a587b8a0aee48792a1f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gl.gpk
+    size: 1141
+    sha256: dbeda788608b73ffaa574bc342de7ffd4ebe8849f612a30e74e7406f4e9f6e36
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gn.gpk
+    size: 1017
+    sha256: 7d1f8b6a7822dafc7feafe9b97bfd790f429432098a1681a8a87189d873e87b3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gsw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gsw.gpk
+    size: 1206
+    sha256: d62c80c7ec1395364ad6b67e49d5b2ce0f3b5f209e20a6a422d403ae8e07df59
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gu.gpk
+    size: 5005
+    sha256: 23d227b349e08c60ca859f133c575e757f634d21e9799e6d0cbff6e4c137add9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-guw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-guw.gpk
+    size: 1030
+    sha256: ba1c9c2b559d0ebbccb70b4fb68065e9ad124910e96d6243a8135337c197276b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-guz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-guz.gpk
+    size: 1022
+    sha256: aace7c967e66f45f4aa7a5992cfe117923048574d5b8384aa7c148f1ab58c760
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-gv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-gv.gpk
+    size: 1178
+    sha256: d0baf263273933da8d368359555b0c6e10a46a53ba47e2cb93cfd5b9a8186561
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ha
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ha.gpk
+    size: 1382
+    sha256: 6123e47f1d8fb1fde97ccff9cf3f85879e5d9eba5e6f9d31197098ee3c3ed178
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-haw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-haw.gpk
+    size: 1090
+    sha256: 2e32bc24cb0453feb1bc1c521f1ee8ed7a94c462c2becf3b6862da40df47ac23
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-he
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-he.gpk
+    size: 10193
+    sha256: 80003a4f9f5be4e3ddb239b1bd0d7744c0a1627d09947fb8cb9d70d225199a9f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-hi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-hi.gpk
+    size: 13903
+    sha256: 313cf37a4e4104c9b0b84781fdbf6eb6af5da3f158c62b430fcd68af42354b7f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-hnj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-hnj.gpk
+    size: 1187
+    sha256: 109e52ce8c0302eca52b68e471ffa04b7bc2bded3f2f9d4651dc007a5ae1e753
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-hr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-hr.gpk
+    size: 7259
+    sha256: 1b10868ae835aa68ceae575f2e088416f180d1e032c86534a93af80b3d2c6eb7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-hsb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-hsb.gpk
+    size: 1257
+    sha256: 61b5d3ad5babb768462745424c23ea63a31735db8c441c9a6532495bed69460d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ht
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ht.gpk
+    size: 6000
+    sha256: dceca63f91008413eb54516515a0c73992914f43ca051c7a38593e1085ba38af
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-hu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-hu.gpk
+    size: 4012
+    sha256: 993fb08073788c4df0bbc437a19023ddcfbad7f5708ae845022f8755757daf1c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-hy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-hy.gpk
+    size: 1950
+    sha256: b3150bec6d8a2d3c95b86684603389b29cf250a07f8bfd02f5a24ae5192977d5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ia
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ia.gpk
+    size: 1141
+    sha256: 7bd17ebf4ebc7dcfe42b0e9eacf29af52dcab0f50b72e24e1705751271ad1f9a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-id
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-id.gpk
+    size: 1922
+    sha256: 1725287f512d01bdce4f73263b43971593a31648ad2f091b4ba7eebd6fd18767
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ie
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ie.gpk
+    size: 1142
+    sha256: d413c225a2db3079bf3590936ce218e98e973fc9def25da360bd70a46b86e394
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ig
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ig.gpk
+    size: 1074
+    sha256: 3c3187c427d8461b6230c0d14c33a721da99c159e95b4981dd4142507bd93355
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ii
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ii.gpk
+    size: 1074
+    sha256: 6145ddd5a069aa6805b00656644c38ac49c13139206a5331c11578ee35ff3a1b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-io
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-io.gpk
+    size: 1095
+    sha256: 0854141e711fc594574a625e6295fd00cba874d3174f41d1e81ea4f2ded84060
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-is
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-is.gpk
+    size: 4168
+    sha256: cfc029667fd5e7eaa873d04b9aa76783a660d3b59dda2a158b7fd4100b22d892
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-it
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-it.gpk
+    size: 14854
+    sha256: e78da17dd7de883b7c50fd958008e67924a88848499c1aaa656154c9fd9dbc89
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-iu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-iu.gpk
+    size: 1215
+    sha256: 234041dd59102b20cafc9b7d2b424429d6ce07dd78658f63f923a8dc30db943d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ja
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ja.gpk
+    size: 2363
+    sha256: 66bcc9e27b0739b4e77664b37672349031edc09a4234c5255a789aa1aaa9bb69
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-jbo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-jbo.gpk
+    size: 1079
+    sha256: 1acff232af021adac88fa17a252571a3cda9067c3e27ccbdb951870e9c748f0b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-jgo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-jgo.gpk
+    size: 1090
+    sha256: 807265d9f0d4208b970b0a08b47a12758765619e9d7aebbf2237827d85b8feb2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-jmc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-jmc.gpk
+    size: 1090
+    sha256: 2e2fc63f1ad49887ae0fb78b8a3475efac8c1a7d0b1248f7ffb3138f857dc156
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-jv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-jv.gpk
+    size: 1074
+    sha256: 5ec36067932c2fecfb36ca487c96baa2663edc9629be9bd269a5985f642912b0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-jw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-jw.gpk
+    size: 1011
+    sha256: 97c8e315384e59ea57778908050dcc92d2684023246bd474f03e41eb1d7c1678
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ka
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ka.gpk
+    size: 2737
+    sha256: 0023981ba15e3b6d2bb08cbf977502b733637b319a626029a6548ddcbcd1c5f7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kaa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kaa.gpk
+    size: 1178
+    sha256: 168788711c4027ae7b4fa38e60fae979bb756b92e48f3b3b5d2896a3277a0603
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kab
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kab.gpk
+    size: 1093
+    sha256: 0e56065b858123eaddc8fc1a65f0503616ee37132c9e342a1e132c0845863af2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kaj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kaj.gpk
+    size: 1090
+    sha256: 3a27613f643d05f66bbcf793eb381fabe50ade16d463865086c4fb42a6f52789
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kam
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kam.gpk
+    size: 1022
+    sha256: ee015ae520402d8499c9d5f21e05801853f06a0c667bb18489de4467c618e6d9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kcg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kcg.gpk
+    size: 1090
+    sha256: 44c9d2e1eddb37aee4d5a7e5724f43f30185a3170be52ce31cdcef7d50570f83
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kde
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kde.gpk
+    size: 1079
+    sha256: c5122137fd2e96237934d6cba50b3cff3a5335e180380fb3433730896164fb6e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kea
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kea.gpk
+    size: 1080
+    sha256: 153c493ce5bca3b079e8d7f4d94e5d4fb6a39fae5f9af84404b15db081c6d048
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kek
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kek.gpk
+    size: 1022
+    sha256: 71208ee99050a3abba1cb4d8367cd8be9c174280ca0029728fa2032ae3e9cf95
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ken
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ken.gpk
+    size: 1022
+    sha256: d46c56a1034defbd20328cdddcb132311e690fc06b5c7175be1983c5d0b0db00
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kgp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kgp.gpk
+    size: 1022
+    sha256: 176129145fc87225a1b180ff865510d3cc853cdbe2ba7087864203f8a62faead
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-khq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-khq.gpk
+    size: 1023
+    sha256: 434225041e465efd02fce54b40b04fd6e013be014ad9a811c50180f8cdde493c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ki
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ki.gpk
+    size: 1017
+    sha256: 4bdfafd766a9b20b05d9fbf7225e334ae7a9b5e9dd56f3a4c2893cc510357fee
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kk.gpk
+    size: 4673
+    sha256: 619ba41ee1cb2b08493985049f0e47805e68ba5efe46bbe555edb01bc91105f9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kkj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kkj.gpk
+    size: 1090
+    sha256: f2629f1cce48cf2199e013ca445b32a4524ce18761394fc30899f84edf23a958
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kl.gpk
+    size: 2635
+    sha256: 52ec26614b35382f6aa8f642d0aca9d4ab7b8cbef11080e3b15b57e7fd50e04a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kln
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kln.gpk
+    size: 1022
+    sha256: b890838b98f2fa525a9f82ea9a28f08fd40b4485d1ea94cebc1d2e39aa92125b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-km
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-km.gpk
+    size: 2209
+    sha256: ef9f418a7f1689dd340180ce15e76dddc76fb97ca4cff9ce7f4411f9feb29bec
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kn.gpk
+    size: 1140
+    sha256: 675fbac26540b97fba622f3cb1547aec698e16593acce8eabb7bc4fcea80ce2d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ko
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ko.gpk
+    size: 6670
+    sha256: 815624cf4d39a0a154a03b6f8e1b19506afeb17ec06963a51e99ac17f6eff7ef
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kok
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kok.gpk
+    size: 1384
+    sha256: 5ffb4db5ad0c99773dcd436726fb578b075a482f23ffabdf0cf72ea0129d65c6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kpe
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kpe.gpk
+    size: 1056
+    sha256: cad4201a1d64a7e4d5dbbe7c4a9cd9ab5ab6bc59db59ab78d181396e6fb133b2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ks
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ks.gpk
+    size: 1288
+    sha256: 4edfcd4ff8db3b58fb6d4a59f308a9d16f62229fca208ead8e4136320f9d40af
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ksb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ksb.gpk
+    size: 1090
+    sha256: e06c965e6a1bba9ef7825cb428ccd406785a95261a2419ce46bd71967dde2393
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ksf
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ksf.gpk
+    size: 1023
+    sha256: 2d2fee5ed39dcf589f89709c6eccdfe2458b208a46b1a0e1dfba03616ce431c1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ksh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ksh.gpk
+    size: 1105
+    sha256: 7b5d226f108ed79bd1bcc62d7a664ac1cadd63bcf45cb75210d151d569463512
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ku
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ku.gpk
+    size: 1653
+    sha256: 34c9b12ff7e8f56a3414f52fa89ea355c5feff19b2bedf05fd647a1eedda0b82
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kw.gpk
+    size: 1427
+    sha256: d2ab21aad3b0762a99168e8f46f5d39e49754bae85c94195b28c77b8d9c7aef8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-kxv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-kxv.gpk
+    size: 1298
+    sha256: 820bdcccc3268b99d0647417c25396f64495581881313c36debd8b1d6495fe17
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ky
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ky.gpk
+    size: 5951
+    sha256: 40461fcd25e4882dc41619a2ff0f89c46ff8880167295ae0a9dee7e0bab6fc37
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-la
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-la.gpk
+    size: 1017
+    sha256: c037121f70d69216623ceaa45af552a5dbfa59da2bac222b324b88d04113fe04
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lag
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lag.gpk
+    size: 1115
+    sha256: 4b9d3e77d63387583e0c6f16ee4f6891dd359b8ae40e3426e2c84d5a0669ef6a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lb.gpk
+    size: 8103
+    sha256: e0d49147c8dad2d987bebbe5526d86c06d19c6a2bda65d7f3f5f67289df1aef4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lg.gpk
+    size: 1085
+    sha256: d967b7665a98800c1779411d6f59c66b9c101f8ab33afd9a14838ee81f83b067
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lij
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lij.gpk
+    size: 1177
+    sha256: 0bbe68eff73e530343f4b8ff2acf946dec540ac943c5bd3ce136ecde8c6fbf97
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lkt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lkt.gpk
+    size: 1079
+    sha256: 0167877519c4b5b9d6801df1e8d2198092b382b44dba74bae591e48973cd22c6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lld
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lld.gpk
+    size: 1234
+    sha256: 8785c6c0240975e02d6352d90d1e08e4fbed2c7d936ffb49c68b5559818ef4c5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lmo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lmo.gpk
+    size: 1022
+    sha256: 2000914d7323a502b3429f6eee3ce61b1a9c150165b7ca6386af6e98f14f0f6f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ln
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ln.gpk
+    size: 1187
+    sha256: 20d0026167c0fb0a62043dc081a059cb265b7a33641629cb530efc3e7c71535a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lo.gpk
+    size: 2025
+    sha256: fd38ceb4088dcfee08d845890015d06e95bfa2fcc3e1eb42555f5fb68a43f656
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lrc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lrc.gpk
+    size: 2138
+    sha256: de68ec41169c7a52c13404cbbf93063db3b5fb20b12b29d588ed7230ea5cc541
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lt.gpk
+    size: 21896
+    sha256: ec6f1c7b5e4f38fb5250f0cc051422bdae22d7f15e9659191b696f5b97aad07b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ltg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ltg.gpk
+    size: 1022
+    sha256: 516831a496b9481c710b334278afa0724a06ae2ec4c3ab85c87aa50800e19e7f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lu.gpk
+    size: 1017
+    sha256: 464baa6cb03811c04a717bc9a7aedfa5131ef25a13e5fe4dc9207a5b14aff1c6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-luo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-luo.gpk
+    size: 1022
+    sha256: c0fd6f9632beabafa46819e96bbc8f6cfdf548c5657d52b90c7c1d2524156e80
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-luy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-luy.gpk
+    size: 1022
+    sha256: 7cbdb5f623eff2a8081bb230b8b5e8e6e79b0b72824964f42dc71618c1716af1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lv.gpk
+    size: 3255
+    sha256: fb94df8e72f596b1904ae2f58538e0360c35c1d04b85ebcb2b9c6ea4c3dcf946
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-lzz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-lzz.gpk
+    size: 1022
+    sha256: 770aa27d09c456aa5348c026f32136af70cb234fd71dc9b70521c2af6be3207c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mai
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mai.gpk
+    size: 1022
+    sha256: 5c919af89bdd8aa173408978cc172120bfae97734209492f93e6cfd979ef4a79
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mas
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mas.gpk
+    size: 1124
+    sha256: 6241da4961506bd45adb50ebf50e10c48fb0a68be3d07f2a90f5c5b51e1389fa
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mdf
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mdf.gpk
+    size: 1022
+    sha256: 35908f411a51cf37d3ec24b5125ee0c41a5b7267a65d048fb28edb96d4d1cb64
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mer
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mer.gpk
+    size: 1022
+    sha256: 325378fd3bf382f3bbcbf8f07f019bf98c9b924c311088c91ba1bd2bc262b416
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mfe
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mfe.gpk
+    size: 1023
+    sha256: 9eb2786382375f7e2d60b4ace5dd4389ec06274175a6efc06e96a954f3b26170
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mg.gpk
+    size: 1088
+    sha256: 1f77aaaec3dc06c205a2456348c60fa66cd00ebcec341ae0308753f548488410
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mgh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mgh.gpk
+    size: 1022
+    sha256: 7ce59084f56d1282409f2ba10e2a8a299750655b19899c9569af034a8670bd71
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mgo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mgo.gpk
+    size: 1090
+    sha256: 98628c9b3c6aaa1875772cdae9c287656b21a660acdf49d892e8d0cb7710c1b7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mhn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mhn.gpk
+    size: 1022
+    sha256: 3969beecd5ba59f70b1da4cf7558b9622675ad9e58ec0fb4dda4c4b85cfb3afb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mi.gpk
+    size: 1017
+    sha256: a294e969e6557615886665a4b8c76dee4c45da64a56a912ee6fc03f436460423
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mic
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mic.gpk
+    size: 1022
+    sha256: 1b622e580631c3bc65ff5e3454c6d7c339ad70e0fddbd3318c70c523d97bd609
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mk.gpk
+    size: 4123
+    sha256: 54c2f5d59803b94e2b9df15d67df05d17ecdf4f845bb83463839d79e296f773c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ml
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ml.gpk
+    size: 1184
+    sha256: c6f777a90ebb18ff5fe50cd093a4ba2a5693cef81324f0562c74673d7013ea7d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mn.gpk
+    size: 1329
+    sha256: 03b24c01d78ec6ea4efede9c52d9d9a6fcf76b23d02592257161990c0b5f2b6a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mni
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mni.gpk
+    size: 1246
+    sha256: d8f87fd7498312f1de56308861b090e100d31996264b9a248baf4d33a8b40d45
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mo.gpk
+    size: 1140
+    sha256: 15b8c838fd0beaa0863a80d92e735dae97fcbdbf2f36cf153e929a0cd37fd9e1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-moh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-moh.gpk
+    size: 1022
+    sha256: 38ae302be6a4e00afebeed7ea15665e793e4205b1388b13619f201ece6e2c69e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mr.gpk
+    size: 1186
+    sha256: 8fad37d233eda4e6d62a21bc7320fc4a6145f848d793570d71b44307288f5e60
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ms.gpk
+    size: 2281
+    sha256: 3b5cb0100e645ec96c77ad1722dc47cbebfbeaa51d920d0a9bc4d177b0c075ce
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mt.gpk
+    size: 8991
+    sha256: 94e7d974b0eda3d714abf609cfea53056f42df0e5c73e2366383c0b28fe8d3be
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mua
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mua.gpk
+    size: 1022
+    sha256: 5cdc9393589221851661398da6cdc73cc2d44ca49bf620967de9d42ef261b61e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mus
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mus.gpk
+    size: 1022
+    sha256: ce20dea00e54be5cd5b68137953f17082b070ea4f21bbfe19a1c7f4c6e47eb1a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mww
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mww.gpk
+    size: 1130
+    sha256: 914b9abb9eea8f7bcbb114ef6b5d17ef98f44e8285949713ef0f3e3dfed527d4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-my
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-my.gpk
+    size: 2157
+    sha256: a42944427bc73e04409e95f5d3f80acd0252efc379e57deb24ebc83a72a72fe6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-myv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-myv.gpk
+    size: 1022
+    sha256: eb4c419db27271adcb694e74321d09d80627b79e52fc3c9bcad13eb2b8cf336a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-mzn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-mzn.gpk
+    size: 1043
+    sha256: dacb686c16c213a004dda0f254928c4e6382cebd066f0426f8c7a1dc4cbb1456
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nah
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nah.gpk
+    size: 1027
+    sha256: a8e6f19e2cfc88d63d3f6f6d4182b72078993e24b63c268171f9b2c0715166b5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-naq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-naq.gpk
+    size: 1101
+    sha256: d81ee1c46d0a43013e8cad43a63726681eb817d0708498a9eb0962b7d53457c2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nb
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nb.gpk
+    size: 9207
+    sha256: 406722e270decc7dc1f2a2e8890a916a7cd97c6e80c9f201d5165ab9e0e5bf4a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nd.gpk
+    size: 1085
+    sha256: 6ccb3b6b862609b4b47ed9ec853fadc45bfcc3bbd847633c6d0c214d924c0c49
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nds
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nds.gpk
+    size: 1056
+    sha256: b7ac7feb9f1de318c4a60b507acefe2773f65f0807c2358f41ba5af27c42b784
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ne
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ne.gpk
+    size: 5593
+    sha256: ef9ec82d351da4038bbb2decbcf52fd8df9783820998574182028fd2d6ddfc94
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nl.gpk
+    size: 3742
+    sha256: 9b03f2cf7201697127e6cf3d6e78920cff5c31a515a784002dbeefd29b07ccf7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nmg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nmg.gpk
+    size: 1023
+    sha256: 620c870b9de0f9c6fc6a282e61659d99ce34bd73d1e29c47c0c2794e0b246b98
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nn.gpk
+    size: 10383
+    sha256: 928aad244568f1c54b698cfb7b6fa6331743e85bf41ee2ac68e9bca74f128043
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nnh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nnh.gpk
+    size: 1090
+    sha256: f39f64d08ef51e880b10d828648cfe7219957f4f343f9636fec3f89f8335ebf4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-no
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-no.gpk
+    size: 9105
+    sha256: 7ded163d1a08552c7c9d6a7f8f7cc6a0b7cbb0a5debab2d38ef6d4b16325d9a1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nqo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nqo.gpk
+    size: 1090
+    sha256: 96473929f2680ec268f65242659269454a5553840f05179d1605b421829d0237
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nr.gpk
+    size: 1086
+    sha256: b7926d2f6a8fa07cdaf0945200fd77b0e2f5243f18d228c097e7a4d704c505ef
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nso
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nso.gpk
+    size: 1093
+    sha256: 15f9d129e7f185c01b14882d33062edcecf1191cd464e70cd89172d649c75244
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nus
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nus.gpk
+    size: 1022
+    sha256: 32a293b049832fe95d0fd8cf5ba3c07252e26fde5b324efec1b21728b22de727
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nv.gpk
+    size: 1017
+    sha256: 3f71e59e824f1c7db8192cd79e553c76ff7dbd7b4196131c166dc261b72d6699
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ny
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ny.gpk
+    size: 1085
+    sha256: 1863ffe8c9b83920e142adf00413fd4fd3be4c644e220d6709ec711bca0f65b7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-nyn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-nyn.gpk
+    size: 1090
+    sha256: 0a6d5f4204e14230cd80c59b1400bd80c3de2586be6968766340bb73599d4c00
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-oc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-oc.gpk
+    size: 1051
+    sha256: 4e39feddab63ee738390a7a98a896e842a025ea277adfe38d8c5b1fc7f367502
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-oka
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-oka.gpk
+    size: 1056
+    sha256: 8fc78dbfd9b688e7dc7690eabc5da06d8461be7fda73866280ebf24abdd95d60
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-om
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-om.gpk
+    size: 1118
+    sha256: 2a58c41e9658c56b6031355d5e8863ad09c2e85a46e5a6be30efcf58d5ca06bd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-or
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-or.gpk
+    size: 1185
+    sha256: da9c0308a546e4c721eeb1bc753a94115ffcad05746a534458ecd773ce074653
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-os
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-os.gpk
+    size: 1119
+    sha256: 753b53d7eac9dcbfcf1dd555f4854c1d596c858826d1c5bfd7a32aea501663c2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-osa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-osa.gpk
+    size: 1079
+    sha256: 88b6f01c926f87e6de1e38b51df59152c67760d4ba1c64d86c428539dc644b22
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pa.gpk
+    size: 1378
+    sha256: 3a593aeeba75f421e1124dc2dc9a4a29bcf142f5aa92888817748488139482a5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pap
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pap.gpk
+    size: 1124
+    sha256: 8155623d7b65a6787b48879d2122cea18fa8603337b0850eadc82d5ceeccbea0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pcm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pcm.gpk
+    size: 1099
+    sha256: 87a2151390e856ccc184b4948ec64de75959d29d691cf05cf3f27acded6913c7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pi.gpk
+    size: 1258
+    sha256: d589053df8db1a92aa20538a3ffd2410596eb4a80ce7e219826eae1e195f1a6b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pis
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pis.gpk
+    size: 1022
+    sha256: 80f01b9a66f144f047237c7c8f24c589ed0cca5264f5b6006d5d4891c350cf5b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pl.gpk
+    size: 33027
+    sha256: 899a3fa2d790200f899e4ebeab258503e2a082f4e718a09fd7312a12d1c31414
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pms.gpk
+    size: 1022
+    sha256: 8b452b41aff118e6c8ee3d8d9d676e3bc54c462fd407ce7638a8166b39d69b4d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-prg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-prg.gpk
+    size: 1294
+    sha256: d9cbf493b4e928beeae6740396984b0d33caf788c50cc7812873be8f2120bfc4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ps
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ps.gpk
+    size: 1185
+    sha256: 1649275e040f86a95a5431cffc29074d6628aca58621b8635fffa4209b759a58
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-pt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-pt.gpk
+    size: 11622
+    sha256: 665d48e90b3cf4ebeb6b8042e7c6b01bb8e3c8f57d5d611f6e834813ecdb6a31
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-qu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-qu.gpk
+    size: 1929
+    sha256: 9689e41bc03b36cd2a5bd4aabb7604f79f9775f2b15a0d2f74140cfc9046d852
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-quc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-quc.gpk
+    size: 1022
+    sha256: 8ab07d23ed46170dfee52f1471e75f9c2b6c29e32423c65d3a02f449c06552a2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-raj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-raj.gpk
+    size: 1042
+    sha256: 21902da1d0da6b9d25eb740a70df80da588e521e3fde18227ef78af7a8a507e3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rhg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rhg.gpk
+    size: 1139
+    sha256: ade20c8026b147a3835dfee8cead34a715744af6585ed8ed7e4fbdc0a55cc1d0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rif
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rif.gpk
+    size: 1022
+    sha256: 5ff01673fc11867a331e5251cb058c44cbd77d920e55a9570018c24ce8833672
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rm.gpk
+    size: 1087
+    sha256: 85576a96325fc2b85a7163ec7fe241727fe9c6aa52cccc05f04138a0ef1b70f1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rn.gpk
+    size: 1017
+    sha256: 9580c339fdb5bbe72e090ad8b53b44fb9b67ccfd2b60a4122950957850c37512
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ro
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ro.gpk
+    size: 3900
+    sha256: cc04a5bf9bad6cfb97e615767e3dca016a367ac05ade4816d772b4d9ef2b9ca7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rof
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rof.gpk
+    size: 1090
+    sha256: ef3f240fa9d711608a5ffcc6e1c2b04406b142d7c1c656fd50969374ed0283bb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ru
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ru.gpk
+    size: 61699
+    sha256: 2a2dbceff3f9422d9285e2a8f26dca9f6805aaeb73ed3e0888255d5f1a0d1534
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rw.gpk
+    size: 1017
+    sha256: b726d4d7b47b6349d9af218a311bbc4bdd8d4e3ad102aacf71765c423715f948
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-rwk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-rwk.gpk
+    size: 1090
+    sha256: 8e5e281e2904822013e9cbe2d30acffb34b8979a67fd8f566e1e59ffd0499741
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sa.gpk
+    size: 1037
+    sha256: e2d00d85eafbdb950ef2d9a1c7981d2dd1139b26dc590c1ef5ef5014ef6a82f6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sah
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sah.gpk
+    size: 1080
+    sha256: a6d3d3f4d44916487fa571c3098060b5f8a469f5c80b002dd3b4fc2a442020db
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-saq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-saq.gpk
+    size: 1090
+    sha256: 6a944724096df783ee6b5795cd0968f7282e28e8f7c738f1b64398de96e4c8cd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sat
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sat.gpk
+    size: 1325
+    sha256: e3ef27f9ebd6237e6d45364f4ba1621ad6391886256cd3c37b4dc4e6fb2b6c72
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sbp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sbp.gpk
+    size: 1022
+    sha256: 0c3ffd0dd471cc6cb87e239686d3fcdbee7b0d4b2d2de027fa3796a0dddf7b9c
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sc
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sc.gpk
+    size: 1163
+    sha256: 792c820dd36311e5aacaf8634dd06d04807f3f752a2da4b201eb5bae00c2f59d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-scn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-scn.gpk
+    size: 1243
+    sha256: 1d316a5ba2403cc9479b610f33ebee0c4a266d8a61cc5aa19391b6d89412c887
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sd
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sd.gpk
+    size: 1437
+    sha256: 68a5989d7a00541b55b51ff0727ca6f295378a7402ee4865d7006e2eec874516
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sdh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sdh.gpk
+    size: 1138
+    sha256: 0221ded8ac45352c8aa843566b9db8b33d94f0863fbde5111cbaf2c399b1d756
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-se
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-se.gpk
+    size: 1809
+    sha256: 21be591a4e5010786cfef62b56ae0a26f73794c63b02a253a749e5e2ec5d75d2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-seh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-seh.gpk
+    size: 1090
+    sha256: a22bb386909cd347f9081610a7d77f1740ccd9c24f8d4e4ee3c367b0d0ee1716
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ses
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ses.gpk
+    size: 1080
+    sha256: 00ce9a88ff438336feffd881450c18bafb20708950827aebd49ae0744e59ae5f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sg.gpk
+    size: 1074
+    sha256: 4f263a0f81cfb039a9b2428cff6342d61ff7cbad27d932ec941b25e817680c54
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sgs
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sgs.gpk
+    size: 1189
+    sha256: 08eb9b256da8c32588a9e2dc148aabbe5a2b14a63e1290754133ca06e6fcdf86
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sh.gpk
+    size: 1223
+    sha256: 6d06fc08db34f6bd3537ccee54189741e5ebccdbba68eef12255aaa9c8d48e1f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-shi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-shi.gpk
+    size: 1271
+    sha256: 2180a9d8aef9ccb78ad63a4fddb3aac6b3826a552d1e2f877d0ae33d127ff51f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-shn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-shn.gpk
+    size: 1056
+    sha256: 832dde5e75d25ebeb2d354be9ccd0f5c3462f719612169bd1a4abc7305ef8cfc
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-si
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-si.gpk
+    size: 1152
+    sha256: 80bda038acbbd8f24c922221ed73b2d271e658a46724a528e6f94a01d77007c2
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sid
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sid.gpk
+    size: 1022
+    sha256: 3dab4750d50e79fb0dac4e6268ab68ce8632528ad3de0917d81df5beb593b41b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sk.gpk
+    size: 3815
+    sha256: 686d359602391bfc7902cb90d6f3744cffe85dc05de1253f84dbb9daa8cedaf4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-skr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-skr.gpk
+    size: 1022
+    sha256: 5f76c1c97f3a415aec6e0123c38a03aba7be9c1eff2bff420d67bcddc72a2b9e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sl.gpk
+    size: 5116
+    sha256: c50175f80e35c4136d4ed0355a0e6fb3138755fa4501bf18ab88240d10110ad0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sma
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sma.gpk
+    size: 1135
+    sha256: fe503b9dff173e458c23683d8c5ccc5c519bd630d17aed35da73e198ef8bcfd4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-smi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-smi.gpk
+    size: 1038
+    sha256: 9b185ca6202053207a409d41b21f9b308fba6bf17744a68a94906187736b7c7e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-smj
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-smj.gpk
+    size: 1135
+    sha256: edc5dba5ada25c20750716551e50d4b76052f861efcace82ac25e1c5d41a76fd
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-smn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-smn.gpk
+    size: 1102
+    sha256: 1c8f2b156c16ba9236f1f6bc8623eeecae770d8bcd12a580e878fcff4fa7d01b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sms
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sms.gpk
+    size: 1101
+    sha256: f9e4b7606ca8fd71763846f01b088bfdd28ded89fae4e402b3e788b1e477f76a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sn.gpk
+    size: 1085
+    sha256: c54324af9d79f4e5aae673a84c6a19e75f54e9b582e42e23a49431c4c31ee858
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-so
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-so.gpk
+    size: 1237
+    sha256: b0e33fe07b7bf5fece858ffe0b2569769bc4164547e150e445dd9c5c50e65b8b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sq.gpk
+    size: 2997
+    sha256: 9df04d48dac2dc4b49522e135d364171778039f176759315f28498a83522b8ed
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sr.gpk
+    size: 9159
+    sha256: 6b0d5c2a857926369855c8d17ad9c4a4a183c80c5f4c18621ea44718aef42678
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ss
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ss.gpk
+    size: 1119
+    sha256: e411eb67d93e8350a0208f560a65d82df79f55587bd64da3e776b297e101593f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ssy
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ssy.gpk
+    size: 1090
+    sha256: 021e29691f2a9441b7fc3b43f1e5e6987477f626e6846f4da6f100334124034e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-st
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-st.gpk
+    size: 1118
+    sha256: 94a7a618fb9d497d56150cff541a615c0fa5dbc780d616a5055126f704de0401
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-su
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-su.gpk
+    size: 1866
+    sha256: 7c26f7e787856fc848e50e1f1054a888f13018fdb88ad504e53bd2f153e47034
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-suz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-suz.gpk
+    size: 1178
+    sha256: bb6869a27abdeab1b3a5cdaf49296b60867e94b9db0e5bf20980515596086c1b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sv.gpk
+    size: 6503
+    sha256: 166b805bd69e75bb6bc8407a97921cf20274f30d200a330af8493074e97c04e4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-sw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-sw.gpk
+    size: 2169
+    sha256: f729197ba18d17857c007a38e5f004643c8f6cd3c4fbfce76fcccab9a2bb3e55
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-syr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-syr.gpk
+    size: 1124
+    sha256: c8b29996c72288c767eda9b4d3297efb9a4894a97b01b9ddbfe0bed2cc977db8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-szl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-szl.gpk
+    size: 1023
+    sha256: 0e01d465948db1bf418a84b7a2aed237549642045ab0bfd4d1557f43e75c34fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ta
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ta.gpk
+    size: 3551
+    sha256: 0b56289be455895e218dcf9dbf999329790c590e2f68e463f4a048eff8ccb939
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-te
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-te.gpk
+    size: 1131
+    sha256: 4a0c3bcd4fa2f526da1dfb187e0ecc1123adf7cf91abb9ad69b00bb4fe0471f7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-teo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-teo.gpk
+    size: 1124
+    sha256: 1aa38d95498690147aedb3a3fcf4c1daeb29aa669edb65d7eb3281a2de6ed8fe
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tg
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tg.gpk
+    size: 1071
+    sha256: 294ef6dde289d09ee4c99898c15f3a10f074f33f0f7760803b6da47622971c4b
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-th
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-th.gpk
+    size: 2013
+    sha256: 0bbe8bc0560abd60d9e9a9bcba95ea321dd6c931d6e1cbc5d2acb7d404700d47
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ti
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ti.gpk
+    size: 1121
+    sha256: be9f258ed1ad7e606624a3a4201f2710e0bb8b9092c1dcbd6071571df7b63ca9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tig
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tig.gpk
+    size: 1090
+    sha256: 18adf0038e66dcf566f14da0e7a6bd704745ab8b9f2ab881bd4adba79968e472
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tk.gpk
+    size: 1160
+    sha256: 23b41d0f965d69c4d002738841945d5c1b24ad2952fbce6ebfb301975da4c440
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tl.gpk
+    size: 1152
+    sha256: c26221a34839d75a742fbd22ab71216c702d667f09c8dbebd16d7404b7e8d3b0
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tn
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tn.gpk
+    size: 1118
+    sha256: f2d2064cc542da894a0c2853cb951fd317c6536d561a4ef1ab17c7d1b8ea06e7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-to
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-to.gpk
+    size: 1074
+    sha256: 0cb23f29af15291c2683fe9aa6e0e9fe931b3f6b929d85f47ef0cbe8c99a2f37
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tok
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tok.gpk
+    size: 1023
+    sha256: 7c01cfdc6f87bf526ad9588b6a40c50687c324bebecfdf52378bf58f18744b61
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tpi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tpi.gpk
+    size: 1114
+    sha256: 42423ecf7656433f83cabe9dd6c0c11aad3111b2c10c6b648ae283b22ef966d8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tr.gpk
+    size: 2787
+    sha256: 5f7505dc9da327e442de63be53541477b85184acb37ddb5b03fa4dba3277c620
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-trv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-trv.gpk
+    size: 1022
+    sha256: 472ca1247326a119ae2194b934df2a8d16afd2dbdbc6de98edec889d938443c8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-trw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-trw.gpk
+    size: 1022
+    sha256: 779fa4093c3d62be4c692328c55d3d87d7e3841158a67a3354bd5c9375415195
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ts
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ts.gpk
+    size: 1086
+    sha256: d9221ba92391c690695781eb3f574932f1309a7242d432185367463b6bec85d7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tt
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tt.gpk
+    size: 1018
+    sha256: e541c1db72c14707611a3fd07b47ec3f872e8f920444c0f97838b73035934429
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-twq
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-twq.gpk
+    size: 1023
+    sha256: f0e3c9a7f102a77105e7423a27a6b92f5eac2a5e40e1f1b9346dc0388054a7f5
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tyv
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tyv.gpk
+    size: 1023
+    sha256: 1569296c78116ad5dfaba169a7f39bb54e536e4e146166b5ae26eb716f71a8fb
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-tzm
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-tzm.gpk
+    size: 1108
+    sha256: 6e4070fc13c4d5a6e7ee9a5b0a12bf71264c1ec3817ea10c8252f028358f8948
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ug
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ug.gpk
+    size: 1138
+    sha256: 5d82c7beca1143b504bd7db89e82c33c03af40e183f2283cefdb92cbb5df7ef7
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-uk
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-uk.gpk
+    size: 5898
+    sha256: 96f56309c47cb9075d8e8f7a49a2ddc304f8e00f1ad312323c63181cb9ba6359
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ur
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ur.gpk
+    size: 1226
+    sha256: 080243811786f80efa9b8e5d07369ada354c55a0b5c10e9dcd0838bd091d425e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-uz
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-uz.gpk
+    size: 1476
+    sha256: 9eeacf75b8a4f785b1072e9811859b79d23b29730b7b22d1581bc4554b8fa6c4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-vai
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-vai.gpk
+    size: 1178
+    sha256: bfb07c673d16e063ac1d7c080924e43aa0d372645ca18534e9692582787185cf
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-ve
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-ve.gpk
+    size: 1086
+    sha256: 688f75ea86163c9bb84a5730e0a4b4010b0ac70ca92f5cd645f5b70fe12a56c3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-vec
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-vec.gpk
+    size: 10170
+    sha256: b1b56545a165b3453956ca1ec7b24082cd35e654ae101f3c775a749e1c4d470f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-vi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-vi.gpk
+    size: 2230
+    sha256: e52b4e6f0b35c9d655a75e9bff439550622b45d01e00125b23b0a22a8adcb9c6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-vmw
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-vmw.gpk
+    size: 1022
+    sha256: b95ca5c1d55b420999fba62031a6ceb40c5622e5121dcf3998bed787b5cd1a49
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-vo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-vo.gpk
+    size: 1085
+    sha256: 839acba53f6add322cfb23a164c7284d07b5abd6bcd986f54d6df1383c172918
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-vun
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-vun.gpk
+    size: 1090
+    sha256: fa864a86fbc4db98594ac084ae13b8e624b77413680c6a7cd84f75ab8a98ed8d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-wa
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-wa.gpk
+    size: 1088
+    sha256: f997444a169372359ec4210b74ca880e770c744339d86eb88c6b98114d4c883e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-wae
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-wae.gpk
+    size: 1090
+    sha256: cb687df35e659ae2d9fdd6db111eaf568c53fd91c356784e945d0009b29a663a
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-wal
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-wal.gpk
+    size: 1022
+    sha256: 866606bed447db9c77ec0dda7fa4c23d7cf900dd7b5e5a2aa79f59b8c5d03c9f
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-wbp
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-wbp.gpk
+    size: 1022
+    sha256: 2f9456442ed2bc016a8c676da3af40f14b722f026c09333e95f9ef1fa7bd38c4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-wo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-wo.gpk
+    size: 1127
+    sha256: 557e09f36c6240c3e08010ce5cd71f99e2a130c875f4af951828e697f531a901
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-xh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-xh.gpk
+    size: 1086
+    sha256: d93614b461c1c9e68da09eec0832bc4f3a3c753b1ba863d43f795b75e54f4cb4
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-xnr
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-xnr.gpk
+    size: 1022
+    sha256: f7539dac854a1266d138a77ae2f0f2ccfbc0cb78fd51301cb280a1514f2ab868
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-xog
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-xog.gpk
+    size: 1090
+    sha256: 148d0c02340f789205b095378ebc77f153aec4beb87c72f8ae83c098b438cda3
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-yav
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-yav.gpk
+    size: 1023
+    sha256: 4f1846d14be2663aa25b42360da3c7e51ac3f11a30f9120f8e6ead8273ef617d
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-yi
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-yi.gpk
+    size: 1095
+    sha256: 760fa4f1eb818f7a6b7d87edd89db83af26a799965c65179b640357629027d20
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-yo
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-yo.gpk
+    size: 1160
+    sha256: bd2ca4cd39cd47c645f3ede7e27fdcf5a1a07e5183272eff1b0fcb83513deecc
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-yrl
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-yrl.gpk
+    size: 1090
+    sha256: 4940d73e896995809c8c6c54dae1c54b8c7408994834cbfbca210f962cc2a214
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-yue
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-yue.gpk
+    size: 9044
+    sha256: d92cf37d043ca732e3b2f2a0b84c1a01e8ed3bcfd4c6455e1c88216e5ea2888e
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-za
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-za.gpk
+    size: 1017
+    sha256: f69b24c978f5bee31f5b688f86a9d8048a0467926ff2bf3c28bdb48c109cd8e8
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-zgh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-zgh.gpk
+    size: 1023
+    sha256: a9e3e6c3e7a473726f9254607b12d15ed65bfc0c393a9e7fa190aed9b5457933
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-zh
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-zh.gpk
+    size: 13554
+    sha256: 9afc3e9737b7e389732e4d125e5ca9e254feb5c9fb9738f83310311f32f181b9
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+  - name: spellout-lang-zu
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05/spellout-lang-zu.gpk
+    size: 1140
+    sha256: 0844a202f23606561312b122bed6455b06047ca27961923e8037de65b80977e6
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
 provided:
   - name: iso4217
     format: 1

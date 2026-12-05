@@ -44,14 +44,17 @@ func TestMain(m *testing.M) {
 	}())
 }
 
-func testServer(t *testing.T) *httptest.Server {
-	t.Helper()
-	return serverWith(t, dataDir)
+// eachLoadMode runs a test with the units loaded at start-up and on first use (launchpad
+// docs/platform/performance.md section 2).
+func eachLoadMode(t *testing.T, test func(t *testing.T, c gearkit.Config)) {
+	for name, c := range gearkit.LoadModes() {
+		t.Run(name, func(t *testing.T) { test(t, c) })
+	}
 }
 
-func serverWith(t *testing.T, dir string) *httptest.Server {
+func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	h, err := Open(dir)
+	h, err := Open(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,8 +125,10 @@ func TestManifestListsEveryOperation(t *testing.T) {
 	}
 }
 
-func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t)
+func TestCasesOverHTTP(t *testing.T) { eachLoadMode(t, testCasesOverHTTP) }
+
+func testCasesOverHTTP(t *testing.T, c gearkit.Config) {
+	s := serverWith(t, dataDir, c)
 	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	if len(files) != len(paths) {
@@ -186,7 +191,7 @@ func TestCasesOverHTTP(t *testing.T) {
 }
 
 func TestRejectedRequests(t *testing.T) {
-	s := testServer(t)
+	s := serverWith(t, dataDir, gearkit.Config{})
 	cases := []struct {
 		name, path string
 		body       any
@@ -227,8 +232,10 @@ func TestRejectedRequests(t *testing.T) {
 	}
 }
 
-func TestOperationsWithoutTheirData(t *testing.T) {
-	s := serverWith(t, t.TempDir())
+func TestOperationsWithoutTheirData(t *testing.T) { eachLoadMode(t, testOperationsWithoutTheirData) }
+
+func testOperationsWithoutTheirData(t *testing.T, c gearkit.Config) {
+	s := serverWith(t, t.TempDir(), c)
 	amount := map[string]any{"amount": "1", "currency": "EUR"}
 	for path, req := range map[string]any{
 		"/currencies/describe":      map[string]any{"values": []string{"EUR"}},
@@ -260,9 +267,43 @@ func TestOperationsWithoutTheirData(t *testing.T) {
 	}
 }
 
+// TestSpelloutLanguages installs root and English only: English is read from its package, a language whose package
+// is listed but not installed answers gear.data_missing, a language without a package has root's rules only
+// (launchpad docs/platform/gears.md section 3.3).
+func TestSpelloutLanguages(t *testing.T) { eachLoadMode(t, testSpelloutLanguages) }
+
+func testSpelloutLanguages(t *testing.T, c gearkit.Config) {
+	dir := t.TempDir()
+	for _, name := range []string{"spellout-common", "spellout-lang-en"} {
+		b, err := os.ReadFile(filepath.Join(dataDir, name+".gpk"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name+".gpk"), b, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	s := serverWith(t, dir, c)
+	for _, x := range []struct {
+		req  map[string]any
+		code int
+		want string
+	}{
+		{map[string]any{"locale": "en-AU", "values": []string{"21"}}, http.StatusOK, `{"results":[{"text":"twenty-one"}]}`},
+		{map[string]any{"locale": "xx", "rule_set": "roman-upper", "values": []string{"21"}}, http.StatusOK, `{"results":[{"text":"XXI"}]}`},
+		{map[string]any{"locale": "xx", "values": []string{"21"}}, http.StatusOK, `{"results":[{"problem":"unsupported_locale"}]}`},
+		{map[string]any{"locale": "fr", "values": []string{"21"}}, http.StatusServiceUnavailable, gearkit.CodeDataMissing},
+	} {
+		code, _, body := post(t, s.URL+"/numbers/spell", x.req)
+		if code != x.code || !strings.Contains(string(body), x.want) {
+			t.Errorf("%v: %d %s, want %d %s", x.req, code, body, x.code, x.want)
+		}
+	}
+}
+
 func TestManifestListsTheBuiltPackages(t *testing.T) {
-	for _, name := range packages {
-		if err := build.Run(Manifest, data.Recipes, []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
+	for name, built := range map[string]string{"units": filepath.Join(dataDir, "units.gpk"), "spellout": dataDir} {
+		if err := build.Run(Manifest, data.Recipes, []string{"release", name, built}, io.Discard); err != nil {
 			t.Error(err)
 		}
 	}

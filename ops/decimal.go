@@ -16,10 +16,20 @@ type Decimal struct {
 
 const maxExponent = 1000
 
-var (
-	bigOne = big.NewInt(1)
-	bigTen = big.NewInt(10)
-)
+type bigConstants struct {
+	one, five, ten *big.Int
+	powers         []*big.Int
+	ratOne         *big.Rat
+}
+
+var bigs = once[bigConstants]{build: func() bigConstants {
+	c := bigConstants{one: big.NewInt(1), five: big.NewInt(5), ten: big.NewInt(10), powers: make([]*big.Int, 64), ratOne: big.NewRat(1, 1)}
+	c.powers[0] = c.one
+	for i := 1; i < len(c.powers); i++ {
+		c.powers[i] = new(big.Int).Mul(c.powers[i-1], c.ten)
+	}
+	return c
+}}
 
 type number struct {
 	neg    bool
@@ -161,20 +171,12 @@ func digits(s string) bool {
 	return true
 }
 
-var smallPowers = func() []*big.Int {
-	p := make([]*big.Int, 64)
-	p[0] = big.NewInt(1)
-	for i := 1; i < len(p); i++ {
-		p[i] = new(big.Int).Mul(p[i-1], bigTen)
-	}
-	return p
-}()
-
 func pow10(n int) *big.Int {
-	if n < len(smallPowers) {
-		return smallPowers[n]
+	c := bigs.get()
+	if n < len(c.powers) {
+		return c.powers[n]
 	}
-	return new(big.Int).Exp(bigTen, big.NewInt(int64(n)), nil)
+	return new(big.Int).Exp(c.ten, big.NewInt(int64(n)), nil)
 }
 
 func absDigits(x *big.Int, buf []byte) []byte {
@@ -260,9 +262,9 @@ func divRoundInto(q, x, m *big.Int, mode gen.RoundingMode) bool {
 	twice.Lsh(twice, 1)
 	if roundAway(mode, x.Sign() < 0, false, q.Bit(0) == 1, twice.Cmp(m)) {
 		if x.Sign() < 0 {
-			q.Sub(q, bigOne)
+			q.Sub(q, bigs.get().one)
 		} else {
-			q.Add(q, bigOne)
+			q.Add(q, bigs.get().one)
 		}
 	}
 	return false

@@ -136,13 +136,21 @@ type Compound struct {
 	special bool
 }
 
-var powers = func() map[string]int {
-	m := map[string]int{"square": 2, "cubic": 3}
-	for n := 2; n <= 15; n++ {
-		m["pow"+strconv.Itoa(n)] = n
+// unitPower reads a power of UTS #35 part 6 section 3: square, cubic, pow2 to pow15.
+func unitPower(s string) (int, bool) {
+	switch s {
+	case "square":
+		return 2, true
+	case "cubic":
+		return 3, true
 	}
-	return m
-}()
+	n, ok := strings.CutPrefix(s, "pow")
+	if !ok {
+		return 0, false
+	}
+	v, err := strconv.Atoi(n)
+	return v, err == nil && v >= 2 && v <= 15 && strconv.Itoa(v) == n
+}
 
 // Unit resolves a unit identifier of UTS #35 part 6 section 3: components joined by "-", each an optional power
 // (square, cubic, pow2 to pow15), an optional SI or binary prefix and a simple unit, or a number; "per" once,
@@ -178,7 +186,7 @@ func (u *Units) parse(id string) (*Compound, gen.ValueProblem) {
 			continue
 		}
 		power := 1
-		if n, ok := powers[tokens[i]]; ok {
+		if n, ok := unitPower(tokens[i]); ok {
 			power = n
 			i++
 		}
@@ -364,8 +372,8 @@ func terminating(q *big.Int) (int, bool) {
 	x := new(big.Int).Rsh(q, uint(twos))
 	fives := 0
 	var quo, rem big.Int
-	for x.Cmp(bigOne) > 0 {
-		quo.QuoRem(x, bigFive, &rem)
+	for c := bigs.get(); x.Cmp(c.one) > 0; {
+		quo.QuoRem(x, c.five, &rem)
 		if rem.Sign() != 0 {
 			return 0, false
 		}
@@ -374,8 +382,6 @@ func terminating(q *big.Int) (int, bool) {
 	}
 	return max(twos, fives), true
 }
-
-var bigFive = big.NewInt(5)
 
 func ratAt(r *big.Rat, exp int, mode gen.RoundingMode) (Decimal, bool) {
 	var d Decimal
@@ -418,7 +424,7 @@ func ratSignificant(r *big.Rat, sig int, mode gen.RoundingMode) (Decimal, bool) 
 	}
 	d, exact := ratAt(r, e-sig+1, mode)
 	if d.coef.CmpAbs(pow10(sig)) >= 0 {
-		d.coef.Quo(&d.coef, bigTen)
+		d.coef.Quo(&d.coef, bigs.get().ten)
 		d.exp++
 	}
 	return d, exact

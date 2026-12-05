@@ -112,8 +112,8 @@ func cutDown(method gen.AllocateRequestMethod, u *big.Int, w []*big.Int, sum *bi
 		sort.SliceStable(order, func(a, b int) bool { return rems[order[a]].Cmp(rems[order[b]]) > 0 })
 	}
 	for k := 0; left.Sign() > 0; k++ {
-		shares[order[k]].Add(shares[order[k]], bigOne)
-		left.Sub(left, bigOne)
+		shares[order[k]].Add(shares[order[k]], bigs.get().one)
+		left.Sub(left, bigs.get().one)
 	}
 	return shares
 }

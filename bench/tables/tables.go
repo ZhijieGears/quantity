@@ -3,6 +3,7 @@ package tables
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"time"
 
@@ -54,13 +55,18 @@ var Currencies = sync.OnceValue(func() *ops.Currencies {
 
 var Today = time.Date(2026, 12, 5, 0, 0, 0, 0, time.UTC)
 
-func built(name string) *datapack.Pack {
-	root, err := os.OpenRoot(filepath.Join(repo(), "data", name, "sources"))
+func built(table, unit string) *datapack.Pack {
+	root, err := os.OpenRoot(filepath.Join(repo(), "data", table, "sources"))
 	if err != nil {
 		panic(err)
 	}
 	defer func() { _ = root.Close() }()
-	meta, rows, err := data.Recipes[name].Build(root, nil)
+	r, name := data.Recipes[table], table
+	build := r.Build
+	if unit != "" {
+		build, name = r.Unit(unit).Build, table+"-"+unit
+	}
+	meta, rows, err := build(root, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -76,14 +82,27 @@ func built(name string) *datapack.Pack {
 	return p
 }
 
-func must[T any](v T, err error) T {
+var Units = sync.OnceValue(func() *ops.Units {
+	u, err := ops.NewUnits(built("units", ""))
 	if err != nil {
 		panic(err)
 	}
-	return v
-}
+	return u
+})
 
-var (
-	Units    = sync.OnceValue(func() *ops.Units { return must(data.UnitsOf(built("units"))) })
-	Spellout = sync.OnceValue(func() *ops.Spellout { return data.SpelloutOf(built("spellout")) })
-)
+// Spellout reads each language's package on its first use, as the Gear does with the language units lazy (launchpad
+// docs/platform/performance.md section 2).
+var Spellout = sync.OnceValue(func() *ops.Spellout {
+	langs := map[string]func() *ops.SpellPack{}
+	for _, u := range data.Recipes["spellout"].Units {
+		if l, ok := strings.CutPrefix(u, datapack.LangUnit); ok {
+			langs[l] = sync.OnceValue(func() *ops.SpellPack { return ops.NewSpellPack(built("spellout", u)) })
+		}
+	}
+	return ops.NewSpellout(ops.NewSpellPack(built("spellout", datapack.CommonUnit)), func(l string) (*ops.SpellPack, error) {
+		if load, ok := langs[l]; ok {
+			return load(), nil
+		}
+		return nil, nil
+	})
+})

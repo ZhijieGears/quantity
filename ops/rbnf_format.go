@@ -52,7 +52,7 @@ func (s *ruleSet) findRule(x *big.Rat, e *env) *rbnfRule {
 		x = new(big.Rat).Neg(x)
 	}
 	if !x.IsInt() {
-		if r := s.nonNumericalFor(properIndex, e); x.Cmp(ratOne) < 0 && r != nil {
+		if r := s.nonNumericalFor(properIndex, e); x.Cmp(bigs.get().ratOne) < 0 && r != nil {
 			return r
 		}
 		if r := s.nonNumericalFor(improperIndex, e); r != nil {
@@ -178,7 +178,7 @@ func (r *rbnfRule) formatInt(n int64, t *textBuf, pos, depth int) error {
 func (r *rbnfRule) formatRat(x *big.Rat, t *textBuf, pos, depth int) error {
 	start, offset := r.insertText(t, pos, func() int64 {
 		d := new(big.Rat).SetInt64(r.divisor())
-		if x.Sign() >= 0 && x.Cmp(ratOne) < 0 {
+		if x.Sign() >= 0 && x.Cmp(bigs.get().ratOne) < 0 {
 			v, _ := roundHalfUp(d.Mul(d, x))
 			return v
 		}
@@ -302,8 +302,6 @@ func (sub *substitution) formatRat(x *big.Rat, t *textBuf, pos, depth int) error
 	t.insert(pos+sub.pos, sub.format.format(v, t.env.sym))
 	return nil
 }
-
-var ratOne = big.NewRat(1, 1)
 
 func floorRat(x *big.Rat) *big.Rat {
 	q := new(big.Int).Div(x.Num(), x.Denom())

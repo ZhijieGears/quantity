@@ -221,7 +221,7 @@ func (sub *substitution) parse(text string, base *big.Rat, upper float64, mask, 
 				work, n = work[1:], n+1
 			}
 		}
-		p := sub.parseIn(work, ratOne, sub.upperBound(upper), mask, depth, e)
+		p := sub.parseIn(work, bigs.get().ratOne, sub.upperBound(upper), mask, depth, e)
 		if p.n == 0 {
 			return p
 		}

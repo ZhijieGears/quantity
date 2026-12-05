@@ -5,12 +5,12 @@ import (
 	_ "embed"
 	"errors"
 	"net/http"
+	"strings"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
 
-	"github.com/ZhijieGears/quantity/data"
 	"github.com/ZhijieGears/quantity/gen"
 	"github.com/ZhijieGears/quantity/ops"
 )
@@ -19,61 +19,95 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	currencies        *ops.Currencies
-	currenciesMissing error
-	units             *ops.Units
-	unitsMissing      error
-	spellout          *ops.Spellout
-	spelloutMissing   error
+	currencies func() (loaded[*ops.Currencies], error)
+	units      func() (loaded[*ops.Units], error)
+	spellout   func() (loaded[*ops.Spellout], error)
+}
+
+// loaded is what a load unit built from its package, or datapack.ErrMissing when the package is not installed: an
+// operation that needs it answers gear.data_missing, the others work (launchpad docs/platform/gears.md section 3.3).
+type loaded[T any] struct {
+	v       T
+	missing error
+}
+
+func value[T any](load func() (loaded[T], error)) (T, error) {
+	l, err := load()
+	if err == nil {
+		err = l.missing
+	}
+	return l.v, err
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func load(s *datapack.Set, name string, missing *error, read func(*datapack.Pack) error) error {
-	p, err := s.Get(name)
-	switch {
-	case errors.Is(err, datapack.ErrMissing):
-		*missing = err
-		return nil
-	case err != nil:
-		return err
-	}
-	return read(p)
+// unit registers the load unit named like a package (launchpad docs/platform/performance.md section 2): it opens the
+// package and builds from it.
+func unit[T any](units *gearkit.Units, data *datapack.Set, name string, build func(*datapack.Pack) (T, error)) func() (loaded[T], error) {
+	return gearkit.Unit(units, name, func() (loaded[T], error) {
+		p, err := data.Get(name)
+		if errors.Is(err, datapack.ErrMissing) {
+			return loaded[T]{missing: err}, nil
+		}
+		if err != nil {
+			return loaded[T]{}, err
+		}
+		v, err := build(p)
+		return loaded[T]{v: v}, err
+	})
 }
 
-func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
-	if err != nil {
-		return nil, err
-	}
-	g := &Gear{}
-	if err := load(s, "iso4217", &g.currenciesMissing, func(p *datapack.Pack) error {
-		g.currencies = ops.NewCurrencies(p)
-		return nil
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "units", &g.unitsMissing, func(p *datapack.Pack) (err error) {
-		g.units, err = data.UnitsOf(p)
-		return err
-	}); err != nil {
-		return nil, err
-	}
-	if err := load(s, "spellout", &g.spelloutMissing, func(p *datapack.Pack) error {
-		g.spellout = data.SpelloutOf(p)
-		return nil
-	}); err != nil {
-		return nil, err
-	}
-	return g, nil
-}
-
-func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}
 	return Handler(g)
+}
+
+// New opens the Gear on a data directory; its load units (launchpad docs/platform/performance.md section 2) are the
+// data packages and what is read from them (the currency table, the units, the spellout rules of root and of each
+// language) and the tables of ops.LoadUnits.
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	data, err := units.Data(dataDir, Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	langs := map[string]func() (loaded[*ops.SpellPack], error){}
+	for _, d := range m.Data {
+		if l, ok := strings.CutPrefix(d.Name, datapack.LangPackage("spellout", "")); ok {
+			langs[l] = unit(units, data, d.Name, func(p *datapack.Pack) (*ops.SpellPack, error) { return ops.NewSpellPack(p), nil })
+		}
+	}
+	lang := func(l string) (*ops.SpellPack, error) {
+		load, ok := langs[l]
+		if !ok {
+			return nil, nil
+		}
+		return value(load)
+	}
+	g := &Gear{
+		currencies: unit(units, data, "iso4217", func(p *datapack.Pack) (*ops.Currencies, error) { return ops.NewCurrencies(p), nil }),
+		units:      unit(units, data, "units", ops.NewUnits),
+		spellout: unit(units, data, datapack.CommonPackage("spellout"), func(p *datapack.Pack) (*ops.Spellout, error) {
+			return ops.NewSpellout(ops.NewSpellPack(p), lang), nil
+		}),
+	}
+	for _, u := range ops.LoadUnits() {
+		gearkit.Unit(units, u.Name, func() (struct{}, error) {
+			u.Load()
+			return struct{}{}, nil
+		})
+	}
+	if err := units.Start(); err != nil {
+		return nil, nil, err
+	}
+	return g, units, nil
 }
 
 func each[V, R any](values []V, f func(V) R) []R {
@@ -99,27 +133,30 @@ func (g *Gear) AllocateAmounts(_ context.Context, req *gen.AllocateRequest) (*ge
 }
 
 func (g *Gear) DescribeCurrencies(_ context.Context, req *gen.CurrencyRequest) (*gen.DescribeCurrenciesOK, error) {
-	if g.currenciesMissing != nil {
-		return nil, g.currenciesMissing
+	currencies, err := value(g.currencies)
+	if err != nil {
+		return nil, err
 	}
 	d := day(req.Date)
-	return &gen.DescribeCurrenciesOK{Results: each(req.Values, func(v string) gen.CurrencyResult { return g.currencies.Describe(d, v) })}, nil
+	return &gen.DescribeCurrenciesOK{Results: each(req.Values, func(v string) gen.CurrencyResult { return currencies.Describe(d, v) })}, nil
 }
 
 func (g *Gear) RoundAmounts(_ context.Context, req *gen.RoundAmountsRequest) (*gen.RoundAmountsOK, error) {
-	if g.currenciesMissing != nil {
-		return nil, g.currenciesMissing
+	currencies, err := value(g.currencies)
+	if err != nil {
+		return nil, err
 	}
 	d := day(req.Date)
-	return &gen.RoundAmountsOK{Results: each(req.Values, func(a gen.Amount) gen.AmountResult { return g.currencies.Round(d, req.Mode, a) })}, nil
+	return &gen.RoundAmountsOK{Results: each(req.Values, func(a gen.Amount) gen.AmountResult { return currencies.Round(d, req.Mode, a) })}, nil
 }
 
 func (g *Gear) ConvertCurrencies(_ context.Context, req *gen.ConvertCurrenciesRequest) (*gen.ConvertCurrenciesOK, error) {
-	if g.currenciesMissing != nil {
-		return nil, g.currenciesMissing
+	currencies, err := value(g.currencies)
+	if err != nil {
+		return nil, err
 	}
 	d := day(req.Date)
-	return &gen.ConvertCurrenciesOK{Results: each(req.Values, func(c gen.Conversion) gen.AmountResult { return g.currencies.Convert(d, req.Mode, c) })}, nil
+	return &gen.ConvertCurrenciesOK{Results: each(req.Values, func(c gen.Conversion) gen.AmountResult { return currencies.Convert(d, req.Mode, c) })}, nil
 }
 
 func precision(places, significant gen.OptInt, mode gen.OptRoundingMode) ops.Precision {
@@ -131,27 +168,30 @@ func precision(places, significant gen.OptInt, mode gen.OptRoundingMode) ops.Pre
 }
 
 func (g *Gear) ConvertUnits(_ context.Context, req *gen.ConvertUnitsRequest) (*gen.ConvertUnitsOK, error) {
-	if g.unitsMissing != nil {
-		return nil, g.unitsMissing
+	units, err := value(g.units)
+	if err != nil {
+		return nil, err
 	}
 	p := precision(req.Places, req.Significant, req.Mode)
-	return &gen.ConvertUnitsOK{Results: each(req.Values, func(v gen.UnitValue) gen.QuantityResult { return g.units.Convert(req.To, p, v) })}, nil
+	return &gen.ConvertUnitsOK{Results: each(req.Values, func(v gen.UnitValue) gen.QuantityResult { return units.Convert(req.To, p, v) })}, nil
 }
 
 func (g *Gear) CalculateQuantities(_ context.Context, req *gen.CalculateRequest) (*gen.CalculateQuantitiesOK, error) {
-	if g.unitsMissing != nil {
-		return nil, g.unitsMissing
+	units, err := value(g.units)
+	if err != nil {
+		return nil, err
 	}
 	p := precision(req.Places, req.Significant, req.Mode)
 	to := req.To.Or("")
-	return &gen.CalculateQuantitiesOK{Results: each(req.Values, func(v string) gen.QuantityResult { return g.units.Calculate(to, p, v) })}, nil
+	return &gen.CalculateQuantitiesOK{Results: each(req.Values, func(v string) gen.QuantityResult { return units.Calculate(to, p, v) })}, nil
 }
 
 func (g *Gear) SpellNumbers(_ context.Context, req *gen.SpellRequest) (*gen.SpellNumbersOK, error) {
-	if g.spelloutMissing != nil {
-		return nil, g.spelloutMissing
+	spellout, err := value(g.spellout)
+	if err != nil {
+		return nil, err
 	}
-	r, err := g.spellout.Spell(req)
+	r, err := spellout.Spell(req)
 	if err != nil {
 		return nil, err
 	}
@@ -159,10 +199,11 @@ func (g *Gear) SpellNumbers(_ context.Context, req *gen.SpellRequest) (*gen.Spel
 }
 
 func (g *Gear) ReadNumbers(_ context.Context, req *gen.ReadRequest) (*gen.ReadNumbersOK, error) {
-	if g.spelloutMissing != nil {
-		return nil, g.spelloutMissing
+	spellout, err := value(g.spellout)
+	if err != nil {
+		return nil, err
 	}
-	r, err := g.spellout.Read(req)
+	r, err := spellout.Read(req)
 	if err != nil {
 		return nil, err
 	}
@@ -170,12 +211,13 @@ func (g *Gear) ReadNumbers(_ context.Context, req *gen.ReadRequest) (*gen.ReadNu
 }
 
 func (g *Gear) DescribeSpellout(_ context.Context, req *gen.DescribeSpelloutReq) (*gen.DescribeSpelloutOK, error) {
-	if g.spelloutMissing != nil {
-		return nil, g.spelloutMissing
+	spellout, err := value(g.spellout)
+	if err != nil {
+		return nil, err
 	}
 	out := make([]gen.SpelloutResult, len(req.Values))
 	for i, v := range req.Values {
-		r, err := g.spellout.Describe(v)
+		r, err := spellout.Describe(v)
 		if err != nil {
 			return nil, err
 		}

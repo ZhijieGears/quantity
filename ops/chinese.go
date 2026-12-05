@@ -16,8 +16,6 @@ var capitalDigits = []string{"零", "壹", "贰", "叁", "肆", "伍", "陆", "�
 
 const DefaultCapitalPrefix = "人民币"
 
-var capitalLimit = new(big.Int).Exp(big.NewInt(10), big.NewInt(16), nil)
-
 func capitalBelow10000(n int64) string {
 	var b strings.Builder
 	zero, started := false, false
@@ -66,7 +64,7 @@ func WriteChineseAmount(prefix, value string) gen.TextResult {
 		return textProblem(ProblemTooManyPlaces)
 	}
 	c := new(big.Int).Abs(cents.Num())
-	if c.Cmp(new(big.Int).Mul(capitalLimit, big.NewInt(100))) >= 0 {
+	if !c.IsInt64() || c.Int64() >= 1e18 {
 		return textProblem(ProblemOutOfRange)
 	}
 	n := c.Int64()
@@ -111,7 +109,17 @@ func capitalDigit(s string) (int64, int) {
 	return -1, 0
 }
 
-var capitalUnits = map[string]int64{"拾": 10, "佰": 100, "仟": 1000}
+func capitalUnit(s string) int64 {
+	switch s {
+	case "拾":
+		return 10
+	case "佰":
+		return 100
+	case "仟":
+		return 1000
+	}
+	return 0
+}
 
 func readCapitalInteger(s string) (int64, error) {
 	var total, wan, section int64
@@ -175,7 +183,7 @@ func readCapitalInteger(s string) (int64, error) {
 			}
 			section, num, last, zeroSince, sectionClosed = 0, -1, 0, false, true
 		default:
-			u := capitalUnits[unit]
+			u := capitalUnit(unit)
 			if num < 0 || last != 0 && u >= last {
 				return 0, bad
 			}
@@ -280,22 +288,18 @@ func WriteChineseDate(t time.Time) gen.TextResult {
 	return gen.TextResult{Text: gen.NewOptString(b.String())}
 }
 
-var (
-	capitalMonths = func() map[string]int {
-		m := map[string]int{}
-		for i := 1; i <= 12; i++ {
-			m[capitalMonth(i)] = i
-		}
-		return m
-	}()
-	capitalDays = func() map[string]int {
-		m := map[string]int{}
-		for i := 1; i <= 31; i++ {
-			m[capitalDay(i)] = i
-		}
-		return m
-	}()
-)
+type capitalDateNames struct{ months, days map[string]int }
+
+var capitalDates = once[capitalDateNames]{build: func() capitalDateNames {
+	t := capitalDateNames{months: map[string]int{}, days: map[string]int{}}
+	for i := 1; i <= 12; i++ {
+		t.months[capitalMonth(i)] = i
+	}
+	for i := 1; i <= 31; i++ {
+		t.days[capitalDay(i)] = i
+	}
+	return t
+}}
 
 func ReadChineseDate(text string) gen.DateResult {
 	fail := gen.DateResult{Problem: gen.NewOptValueProblem(ProblemNotRecognized)}
@@ -317,7 +321,8 @@ func ReadChineseDate(text string) gen.DateResult {
 		return fail
 	}
 	ds, rest, ok := strings.Cut(rest, "日")
-	m, d := capitalMonths[ms], capitalDays[ds]
+	names := capitalDates.get()
+	m, d := names.months[ms], names.days[ds]
 	if !ok || rest != "" || m == 0 || d == 0 {
 		return fail
 	}

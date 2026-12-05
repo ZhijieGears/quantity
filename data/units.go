@@ -24,11 +24,13 @@ import (
 // part 6 section 4.
 const cldrJSONVersion = "48.0.0"
 
+const cldrAttribution = "Unicode CLDR " + cldrJSONVersion + " (cldr-json), Copyright Unicode, Inc., licensed under the " +
+	"Unicode License v3 (https://www.unicode.org/license.txt)"
+
 var unitsPackage = build.Recipe{
-	License: "Unicode-3.0",
-	Attribution: "Unicode CLDR " + cldrJSONVersion + " (cldr-json), Copyright Unicode, Inc., licensed under the " +
-		"Unicode License v3 (https://www.unicode.org/license.txt)",
-	Snapshot: true,
+	License:     "Unicode-3.0",
+	Attribution: cldrAttribution,
+	Snapshot:    true,
 	Sources: func(time.Time) map[string]string {
 		return map[string]string{"cldr-core.tgz": "https://registry.npmjs.org/cldr-core/-/cldr-core-" + cldrJSONVersion + ".tgz"}
 	},
@@ -228,5 +230,3 @@ func buildUnits(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapac
 	sort.Slice(rows, func(i, j int) bool { return rows[i].Values["id"] < rows[j].Values["id"] })
 	return datapack.Meta{Columns: unitColumns, Keys: map[string][]string{"id": {"id"}}}, rows, nil
 }
-
-func UnitsOf(p *datapack.Pack) (*ops.Units, error) { return ops.NewUnits(p) }
