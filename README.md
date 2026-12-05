@@ -60,14 +60,9 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 
 没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例现场构建。
 
-## 性能目标
+## 候选与选择
 
 服务的需求：launchpad 在同一进程里调，用在单据的金额计算、导入与报表上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
-
-- 每个值的耗时 1 µs 以内（分摊按每个份额算），一次 1000 个值的请求 1 ms 以内；
-- 每个值分配的内存 1 KiB 以内。
-
-## 候选与选择
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖）；每个候选从用例的原始值开始计时，库不支持的修约方式或方法直接返回、算作不对。
 
