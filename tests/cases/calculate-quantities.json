@@ -1,178 +1,202 @@
 {
- "operation": "calculateQuantities",
- "note": "By hand: exact sums, products and quotients in the base units of CLDR 48, written in the unit asked for.",
  "cases": [
   {
+   "exact": true,
+   "number": "38",
    "params": {
     "to": "inch"
    },
-   "value": "3 foot + 2 inch",
-   "number": "38",
-   "exact": true
+   "source": "reference",
+   "value": "3 foot + 2 inch"
   },
   {
+   "exact": true,
+   "number": "40",
    "params": {
     "to": "kilometer-per-hour"
    },
-   "value": "60 kilometer / 1.5 hour",
-   "number": "40",
-   "exact": true
+   "source": "reference",
+   "value": "60 kilometer / 1.5 hour"
   },
   {
+   "exact": true,
+   "number": "3",
    "params": {
     "to": "kilogram"
    },
-   "value": "2 jin-cn * 3",
-   "number": "3",
-   "exact": true
+   "source": "reference",
+   "value": "2 jin-cn * 3"
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "square-meter"
    },
-   "value": "1 meter * 1 meter",
-   "number": "1",
-   "exact": true
+   "source": "reference",
+   "value": "1 meter * 1 meter"
   },
   {
+   "exact": true,
+   "number": "304.672",
    "params": {
     "to": "meter"
    },
-   "value": "(1 mile - 1 kilometer) / 2",
-   "number": "304.672",
-   "exact": true
+   "source": "reference",
+   "value": "(1 mile - 1 kilometer) / 2"
   },
   {
-   "value": "100 / 3",
+   "exact": false,
    "number": "33.33333333333333333333333333333333",
-   "exact": false
+   "source": "reference",
+   "value": "100 / 3"
   },
   {
+   "exact": true,
+   "number": "-4",
    "params": {
     "to": "fahrenheit"
    },
-   "value": "-20 celsius",
-   "number": "-4",
-   "exact": true
+   "source": "reference",
+   "value": "-20 celsius"
   },
   {
    "params": {
     "to": "kelvin"
    },
-   "value": "20 celsius + 1 kelvin",
-   "problem": "offset_unit"
+   "problem": "offset_unit",
+   "source": "reference",
+   "value": "20 celsius + 1 kelvin"
   },
   {
    "params": {
     "to": "meter"
    },
-   "value": "1 meter + 1 second",
-   "problem": "incompatible_units"
+   "problem": "incompatible_units",
+   "source": "reference",
+   "value": "1 meter + 1 second"
   },
   {
-   "value": "1 / 0",
-   "problem": "division_by_zero"
+   "problem": "division_by_zero",
+   "source": "reference",
+   "value": "1 / 0"
   },
   {
    "params": {
     "to": "foot"
    },
-   "value": "3 foot +",
-   "problem": "not_an_expression"
+   "problem": "not_an_expression",
+   "source": "reference",
+   "value": "3 foot +"
   },
   {
+   "exact": true,
+   "number": "19.6133",
    "params": {
     "to": "newton"
    },
-   "value": "2 kilogram * 9.80665 meter-per-square-second",
-   "number": "19.6133",
-   "exact": true
+   "source": "reference",
+   "value": "2 kilogram * 9.80665 meter-per-square-second"
   },
   {
-   "value": "1 meter",
-   "problem": "incompatible_units"
+   "problem": "incompatible_units",
+   "source": "reference",
+   "value": "1 meter"
   },
   {
    "params": {
     "to": "meter"
    },
-   "value": "10 xyz",
-   "problem": "unknown_unit"
+   "problem": "unknown_unit",
+   "source": "reference",
+   "value": "10 xyz"
   },
   {
+   "exact": true,
+   "number": "43560",
    "params": {
     "to": "foot"
    },
-   "value": "1 acre / 1 foot",
-   "number": "43560",
-   "exact": true
+   "source": "reference",
+   "value": "1 acre / 1 foot"
   },
   {
+   "exact": false,
+   "number": "47.04291666666666666666666666666667",
    "params": {
     "to": "mile-per-gallon"
    },
-   "value": "5 liter-per-100-kilometer",
-   "number": "47.04291666666666666666666666666667",
-   "exact": false
+   "source": "reference",
+   "value": "5 liter-per-100-kilometer"
   },
   {
+   "exact": false,
+   "number": "0.01745329251994329587681360086896889",
    "params": {
     "to": "radian"
    },
-   "value": "1 degree",
-   "number": "0.01745329251994329587681360086896889",
-   "exact": false
+   "source": "reference",
+   "value": "1 degree"
   },
   {
+   "exact": true,
+   "number": "2",
    "params": {
     "to": "jin-cn"
    },
-   "value": "1.5E3 gram - 0.5 kilogram",
-   "number": "2",
-   "exact": true
+   "source": "reference",
+   "value": "1.5E3 gram - 0.5 kilogram"
   },
   {
+   "exact": true,
+   "number": "300",
    "params": {
     "to": "centimeter"
    },
-   "value": "-(2 meter - 5 meter)",
-   "number": "300",
-   "exact": true
+   "source": "reference",
+   "value": "-(2 meter - 5 meter)"
   },
   {
-   "value": "2 * (3 + 4)",
+   "exact": true,
    "number": "14",
-   "exact": true
+   "source": "reference",
+   "value": "2 * (3 + 4)"
   },
   {
+   "exact": false,
+   "number": "0.00000000000000003240779289444365043212848213979160",
    "params": {
     "to": "parsec"
    },
-   "value": "1 meter",
-   "number": "0.00000000000000003240779289444365043212848213979160",
-   "exact": false
+   "source": "reference",
+   "value": "1 meter"
   },
   {
    "params": {
     "to": "meter"
    },
-   "value": "((1 meter)",
-   "problem": "not_an_expression"
+   "problem": "not_an_expression",
+   "source": "reference",
+   "value": "((1 meter)"
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "hectare"
    },
-   "value": "1 mu-cn * 15",
-   "number": "1",
-   "exact": true
+   "source": "reference",
+   "value": "1 mu-cn * 15"
   },
   {
    "params": {
     "to": "meter-per-second"
    },
-   "value": "1 beaufort",
-   "problem": "unsupported_unit"
+   "problem": "unsupported_unit",
+   "source": "reference",
+   "value": "1 beaufort"
   }
- ]
+ ],
+ "note": "Expected results from tests/make, with the units of convertUnits.",
+ "operation": "calculateQuantities"
 }

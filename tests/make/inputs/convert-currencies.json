@@ -1,0 +1,136 @@
+{
+ "operation": "convertCurrencies",
+ "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv.",
+ "cases": [
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "100",
+    "from": "USD",
+    "to": "JPY",
+    "rate": "156.255"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "100",
+    "from": "EUR",
+    "to": "CNY",
+    "rate": "8.23455"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "1",
+    "from": "EUR",
+    "to": "CNY",
+    "rate": "8.23455"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "2.5",
+    "from": "EUR",
+    "to": "KWD",
+    "rate": "0.35719"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "XAU",
+    "to": "USD",
+    "rate": "2650.5"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "USD",
+    "to": "XAU",
+    "rate": "0.0004"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "DEM",
+    "to": "EUR",
+    "rate": "0.51129"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2001-01-01"
+   },
+   "value": {
+    "amount": "10",
+    "from": "DEM",
+    "to": "EUR",
+    "rate": "0.51129"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "USD",
+    "to": "ABC",
+    "rate": "1"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "10",
+    "from": "USD",
+    "to": "EUR",
+    "rate": "1,1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "operation": "readChineseDates",
+ "note": "Expected results from tests/make: only the form writeChineseDates writes; the examples of rule 2 (7) of the PBOC rules are checked.",
+ "cases": [
+  {
+   "note": "PBOC rule 2 (7): 1 月 15 日",
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "贰零贰陆年零壹月壹拾伍日",
+   "check": {
+    "date": "2026-01-15"
+   }
+  },
+  {
+   "note": "2026-01-01",
+   "source": "reference",
+   "value": "贰零贰陆年零壹月零壹日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年零贰月零壹拾日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年叁月壹拾伍日"
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "贰零贰陆年零壹拾月零贰拾日",
+   "check": {
+    "date": "2026-10-20"
+   }
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年壹拾壹月零叁拾日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年壹拾贰月叁拾壹日"
+  },
+  {
+   "source": "reference",
+   "value": "壹玖玖玖年玖月零玖日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零零零年柒月贰拾壹日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年壹月壹日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年零贰月叁拾日"
+  },
+  {
+   "source": "reference",
+   "value": "贰零贰陆年拾伍月零壹日"
+  },
+  {
+   "source": "reference",
+   "value": "二〇二六年一月一日"
+  }
+ ]
+}

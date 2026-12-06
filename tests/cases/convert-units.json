@@ -1,1352 +1,1475 @@
 {
- "operation": "convertUnits",
- "note": "CLDR units: the results agree with ICU4J 78.3 UnitsConverter (CLDR 48, BigDecimal with DECIMAL128) to 13 significant digits or better; this gear is exact where ICU rounds (212 °F, -40 °C, 37 °C). Not ICU's: shaku-length, sun, ken, ri-jp and the units of shaku, where CLDR 48 has shaku_to_m = 4/121 and the gear 10/33 m (度量衡法 1891); ounce-troy, 31.1034768 g (480 grains, NIST Handbook 44) where CLDR has 31.10348 g. Traditional units by hand from their legal definitions (1 市尺 = 1/3 m, 1 市斤 = 0.5 kg, 1 catty = 0.60478982 kg, 1 台斤 = 0.6 kg, 1 坪 = 400/121 m²).",
  "cases": [
   {
+   "exact": true,
+   "note": "1 foot in meters",
+   "number": "0.3048",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "foot"
-   },
-   "number": "0.3048",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "2.54",
    "params": {
     "to": "centimeter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "inch"
-   },
-   "number": "2.54",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1.609344",
    "params": {
     "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "mile"
-   },
-   "number": "1.609344",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.45359237",
    "params": {
     "to": "kilogram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "pound"
-   },
-   "number": "0.45359237",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "28.349523125",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ounce"
-   },
-   "number": "28.349523125",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "3.785411784",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "gallon"
-   },
-   "number": "3.785411784",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "4.54609",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "gallon-imperial"
-   },
-   "number": "4.54609",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "29.5735295625",
    "params": {
     "to": "milliliter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "fluid-ounce"
-   },
-   "number": "29.5735295625",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "28.4130625",
    "params": {
     "to": "milliliter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "fluid-ounce-imperial"
-   },
-   "number": "28.4130625",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "4046.8564224",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "acre"
-   },
-   "number": "4046.8564224",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "2.471053814671653422482439291988063",
    "params": {
     "to": "acre"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "hectare"
-   },
-   "number": "2.471053814671653422482439291988063",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "212",
    "params": {
     "to": "fahrenheit"
    },
+   "source": "reference",
    "value": {
     "number": "100",
     "unit": "celsius"
-   },
-   "number": "212",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "-40",
    "params": {
     "to": "celsius"
    },
+   "source": "reference",
    "value": {
     "number": "-40",
     "unit": "fahrenheit"
-   },
-   "number": "-40",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "-273.15",
    "params": {
     "to": "celsius"
    },
+   "source": "reference",
    "value": {
     "number": "0",
     "unit": "kelvin"
-   },
-   "number": "-273.15",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "37",
    "params": {
     "to": "celsius"
    },
+   "source": "reference",
    "value": {
     "number": "98.6",
     "unit": "fahrenheit"
-   },
-   "number": "37",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "0.2777777777777777777777777777777778",
    "params": {
     "to": "meter-per-second"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "kilometer-per-hour"
-   },
-   "number": "0.2777777777777777777777777777777778",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "62.13711922373339696174341843633182",
    "params": {
     "to": "mile-per-hour"
    },
+   "source": "reference",
    "value": {
     "number": "100",
     "unit": "kilometer-per-hour"
-   },
-   "number": "62.13711922373339696174341843633182",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "47.04291666666666666666666666666667",
    "params": {
     "to": "mile-per-gallon"
    },
+   "source": "reference",
    "value": {
     "number": "5",
     "unit": "liter-per-100-kilometer"
-   },
-   "number": "47.04291666666666666666666666666667",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "7.840486111111111111111111111111111",
    "params": {
     "to": "liter-per-100-kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "30",
     "unit": "mile-per-gallon"
-   },
-   "number": "7.840486111111111111111111111111111",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "3600000",
    "params": {
     "to": "joule"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "kilowatt-hour"
-   },
-   "number": "3600000",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "745.69987158227022",
    "params": {
     "to": "watt"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "horsepower"
-   },
-   "number": "745.69987158227022",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "101325",
    "params": {
     "to": "pascal"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "atmosphere"
-   },
-   "number": "101325",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "14.50377377302092151542410279511940",
    "params": {
     "to": "pound-force-per-square-inch"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "bar"
-   },
-   "number": "14.50377377302092151542410279511940",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "1852",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "nautical-mile"
-   },
-   "number": "1852",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "9460730472580.8",
    "params": {
     "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "light-year"
-   },
-   "number": "9460730472580.8",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1073.741824",
    "params": {
     "to": "megabyte"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "gibibyte"
-   },
-   "number": "1073.741824",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "8",
    "params": {
     "to": "bit"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "byte"
-   },
-   "number": "8",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.09290304",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "square-foot"
-   },
-   "number": "0.09290304",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "28.316846592",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "cubic-foot"
-   },
-   "number": "28.316846592",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "3",
    "params": {
     "to": "teaspoon"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "tablespoon"
-   },
-   "number": "3",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "14",
    "params": {
     "to": "pound"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "stone"
-   },
-   "number": "14",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "31.1034768",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ounce-troy"
-   },
-   "number": "31.1034768",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "200",
    "params": {
     "to": "milligram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "carat"
-   },
-   "number": "200",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1.852",
    "params": {
     "to": "kilometer-per-hour"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "knot"
-   },
-   "number": "1.852",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "4.184",
    "params": {
     "to": "joule"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "calorie"
-   },
-   "number": "4.184",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "kilocalorie"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "foodcalorie"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "1054.350264488888888888888888888889",
    "params": {
     "to": "joule"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "british-thermal-unit"
-   },
-   "number": "1054.350264488888888888888888888889",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "168",
    "params": {
     "to": "hour"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "week"
-   },
-   "number": "168",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "86400",
    "params": {
     "to": "second"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "day"
-   },
-   "number": "86400",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "236.5882365",
    "params": {
     "to": "milliliter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "cup"
-   },
-   "number": "236.5882365",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.90718474",
    "params": {
     "to": "tonne"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ton"
-   },
-   "number": "0.90718474",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "6.47497027584",
    "params": {
     "to": "square-kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "2.5",
     "unit": "square-mile"
-   },
-   "number": "6.47497027584",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "133.322387415",
    "params": {
     "to": "pascal"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "millimeter-ofhg"
-   },
-   "number": "133.322387415",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "4.4482216152605",
    "params": {
     "to": "newton"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "pound-force"
-   },
-   "number": "4.4482216152605",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "9.80665",
    "params": {
     "to": "newton"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "kilogram-force"
-   },
-   "number": "9.80665",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "158.987294928",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "barrel"
-   },
-   "number": "158.987294928",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "35.23907016688",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "bushel"
-   },
-   "number": "35.23907016688",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "201.168",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "furlong"
-   },
-   "number": "201.168",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "66",
    "params": {
     "to": "foot"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "chain"
-   },
-   "number": "66",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "5.5",
    "params": {
     "to": "yard"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "rod"
-   },
-   "number": "5.5",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1.8288",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "fathom"
-   },
-   "number": "1.8288",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "64.79891",
    "params": {
     "to": "milligram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "grain"
-   },
-   "number": "64.79891",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "10",
    "params": {
     "to": "permille"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "percent"
-   },
-   "number": "10",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "60",
    "params": {
     "to": "arc-minute"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "degree"
-   },
-   "number": "60",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "9.80665",
    "params": {
     "to": "meter-per-square-second"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "g-force"
-   },
-   "number": "9.80665",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "10",
    "params": {
     "to": "bar"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "megapascal"
-   },
-   "number": "10",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "3.305785123966942148760330578512397",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "bu-jp"
-   },
-   "number": "3.305785123966942148760330578512397",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "9917.355371900826446280991735537190",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "cho"
-   },
-   "number": "9917.355371900826446280991735537190",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "180.3906836964688204357625845229151",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "koku"
-   },
-   "number": "180.3906836964688204357625845229151",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "18.03906836964688204357625845229151",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "to-jp"
-   },
-   "number": "18.03906836964688204357625845229151",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "100",
    "params": {
     "to": "milliliter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "cup-jp"
-   },
-   "number": "100",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.375",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "fun"
-   },
-   "number": "0.375",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "0.5555555555555555555555555555555556",
    "params": {
     "to": "kelvin"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "rankine"
-   },
-   "number": "0.5555555555555555555555555555555556",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "0.01745329251994329587681360086896889",
    "params": {
     "to": "radian"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "degree"
-   },
-   "number": "0.01745329251994329587681360086896889",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "30856775814913.67259894776382993631",
    "params": {
     "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "parsec"
-   },
-   "number": "30856775814913.67259894776382993631",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "0.00000000000000000000000000166053878283",
    "params": {
     "to": "kilogram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "dalton"
-   },
-   "number": "0.00000000000000000000000000166053878283",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "12",
    "params": {
     "to": "month"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "year"
-   },
-   "number": "12",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.5",
    "params": {
     "to": "kilogram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "jin-cn"
-   },
-   "number": "0.5",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "10",
    "params": {
     "to": "liang-cn"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "jin-cn"
-   },
-   "number": "10",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "3",
     "unit": "chi-cn"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "666.6666666666666666666666666666667",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "mu-cn"
-   },
-   "number": "666.6666666666666666666666666666667",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "hectare"
    },
+   "source": "reference",
    "value": {
     "number": "15",
     "unit": "mu-cn"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.5",
    "params": {
     "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "li-cn"
-   },
-   "number": "0.5",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "100",
    "params": {
     "to": "jin-cn"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "dan-cn"
-   },
-   "number": "100",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "10",
    "params": {
     "to": "chi-cn"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "zhang-cn"
-   },
-   "number": "10",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "chi-cn"
    },
+   "source": "reference",
    "value": {
     "number": "10",
     "unit": "cun-cn"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "100",
    "params": {
     "to": "mu-cn"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "qing-cn"
-   },
-   "number": "100",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "5",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "qian-cn"
-   },
-   "number": "5",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "10",
    "params": {
     "to": "sheng-cn"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "dou-cn"
-   },
-   "number": "10",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "604.78982",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "jin-hk"
-   },
-   "number": "604.78982",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "37.79936375",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "liang-hk"
-   },
-   "number": "37.79936375",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "100",
    "params": {
     "to": "jin-hk"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "dan-hk"
-   },
-   "number": "100",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "0.371475",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "chi-hk"
-   },
-   "number": "0.371475",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "37.1475",
    "params": {
     "to": "millimeter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "cun-hk"
-   },
-   "number": "37.1475",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "600",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "jin-tw"
-   },
-   "number": "600",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "37.5",
    "params": {
     "to": "gram"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "liang-tw"
-   },
-   "number": "37.5",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "3.305785123966942148760330578512397",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ping-tw"
-   },
-   "number": "3.305785123966942148760330578512397",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "tsubo-jp"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ping-tw"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "2934",
    "params": {
     "to": "ping-tw"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "jia-tw"
-   },
-   "number": "2934",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "0.3030303030303030303030303030303030",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "shaku-length"
-   },
-   "number": "0.3030303030303030303030303030303030",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "1.818181818181818181818181818181818",
    "params": {
     "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ken"
-   },
-   "number": "1.818181818181818181818181818181818",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "30.30303030303030303030303030303030",
    "params": {
     "to": "millimeter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "sun"
-   },
-   "number": "30.30303030303030303030303030303030",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "3.927272727272727272727272727272727",
    "params": {
     "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ri-jp"
-   },
-   "number": "3.927272727272727272727272727272727",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "1000",
    "params": {
     "to": "monme-jp"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "kan-jp"
-   },
-   "number": "1000",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "160",
    "params": {
     "to": "monme-jp"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "kin-jp"
-   },
-   "number": "160",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "3.305785123966942148760330578512397",
    "params": {
     "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "pyeong-kr"
-   },
-   "number": "3.305785123966942148760330578512397",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "100",
    "params": {
     "to": "pound"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "hundredweight"
-   },
-   "number": "100",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "112",
    "params": {
     "to": "pound"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "hundredweight-imperial"
-   },
-   "number": "112",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "2240",
    "params": {
     "to": "pound"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "ton-imperial"
-   },
-   "number": "2240",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "12",
    "params": {
     "to": "ounce-troy"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "pound-troy"
-   },
-   "number": "12",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "ounce-troy"
    },
+   "source": "reference",
    "value": {
     "number": "20",
     "unit": "pennyweight"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "8.80976754172",
    "params": {
     "to": "liter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "peck"
-   },
-   "number": "8.80976754172",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "5",
    "params": {
     "to": "fluid-ounce-imperial"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "gill-imperial"
-   },
-   "number": "5",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "100",
    "params": {
     "to": "hectare"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "square-kilometer"
-   },
-   "number": "100",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1",
    "params": {
     "to": "milliliter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "cubic-centimeter"
-   },
-   "number": "1",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "1024",
    "params": {
     "to": "byte"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "kibibyte"
-   },
-   "number": "1024",
-   "exact": true
+   }
   },
   {
+   "exact": true,
+   "number": "3",
    "params": {
     "to": "cubic-meter"
    },
+   "source": "reference",
    "value": {
     "number": "3",
     "unit": "pow3-meter"
-   },
-   "number": "3",
-   "exact": true
+   }
   },
   {
    "params": {
     "to": "mile-per-gallon"
    },
+   "problem": "division_by_zero",
+   "source": "reference",
    "value": {
     "number": "0",
     "unit": "liter-per-100-kilometer"
-   },
-   "problem": "division_by_zero"
+   }
   },
   {
    "params": {
     "to": "meter"
    },
+   "problem": "unknown_unit",
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "furlongs"
-   },
-   "problem": "unknown_unit"
+   }
   },
   {
    "params": {
     "to": "second"
    },
+   "problem": "incompatible_units",
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "meter"
-   },
-   "problem": "incompatible_units"
+   }
   },
   {
    "params": {
     "to": "meter-per-second"
    },
+   "problem": "unsupported_unit",
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "beaufort"
-   },
-   "problem": "unsupported_unit"
+   }
   },
   {
    "params": {
     "to": "foot"
    },
+   "problem": "not_a_number",
+   "source": "reference",
    "value": {
     "number": "x",
     "unit": "meter"
-   },
-   "problem": "not_a_number"
+   }
   },
   {
    "params": {
     "to": "kilogram-per-pernot"
    },
+   "problem": "unknown_unit",
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "meter"
-   },
-   "problem": "unknown_unit"
+   }
   },
   {
    "params": {
     "to": "hertz"
    },
+   "problem": "incompatible_units",
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "per-second"
-   },
-   "problem": "incompatible_units"
+   }
   },
   {
+   "exact": false,
+   "number": "2.47",
    "params": {
-    "to": "acre",
-    "places": 2
+    "places": 2,
+    "to": "acre"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "hectare"
-   },
-   "number": "2.47",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "2.47",
    "params": {
-    "to": "acre",
-    "significant": 3
+    "significant": 3,
+    "to": "acre"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "hectare"
-   },
-   "number": "2.47",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "1.6",
    "params": {
-    "to": "kilometer",
-    "places": 1
+    "places": 1,
+    "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "mile"
-   },
-   "number": "1.6",
-   "exact": false
+   }
   },
   {
+   "exact": true,
+   "number": "0.304800",
    "params": {
-    "to": "meter",
-    "places": 6
+    "places": 6,
+    "to": "meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "foot"
-   },
-   "number": "0.304800",
-   "exact": true
+   }
   },
   {
+   "exact": false,
+   "number": "4.02",
    "params": {
-    "to": "kilometer",
+    "mode": "half_even",
     "places": 2,
-    "mode": "half_even"
+    "to": "kilometer"
    },
+   "source": "reference",
    "value": {
     "number": "2.5",
     "unit": "mile"
-   },
-   "number": "4.02",
-   "exact": false
+   }
   },
   {
-   "params": {
-    "to": "square-meter",
-    "places": 2,
-    "mode": "up"
-   },
-   "value": {
-    "number": "1",
-    "unit": "mu-cn"
-   },
+   "exact": false,
    "number": "666.67",
-   "exact": false
-  },
-  {
    "params": {
-    "to": "square-meter",
-    "significant": 2,
-    "mode": "down"
+    "mode": "up",
+    "places": 2,
+    "to": "square-meter"
    },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "mu-cn"
-   },
-   "number": "660",
-   "exact": false
+   }
   },
   {
+   "exact": false,
+   "number": "660",
    "params": {
-    "to": "meter",
-    "significant": 10
+    "mode": "down",
+    "significant": 2,
+    "to": "square-meter"
    },
+   "source": "reference",
+   "value": {
+    "number": "1",
+    "unit": "mu-cn"
+   }
+  },
+  {
+   "exact": true,
+   "number": "0.3048000000",
+   "params": {
+    "significant": 10,
+    "to": "meter"
+   },
+   "source": "reference",
    "value": {
     "number": "1",
     "unit": "foot"
-   },
-   "number": "0.3048000000",
-   "exact": true
+   }
   }
- ]
+ ],
+ "note": "Expected results from tests/make: the CLDR 48 factors of the archived cldr-core (with the two corrections README.md names) and the legal definitions of the traditional units, in exact rationals.",
+ "operation": "convertUnits"
 }

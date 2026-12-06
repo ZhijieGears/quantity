@@ -1,0 +1,1618 @@
+{
+ "operation": "roundNumbers",
+ "note": "Expected results from tests/make. GB/T 8170-2008 sections 3.2 and 3.3, ISO 80000-1:2009 annex B and the table of java.math.RoundingMode (Java 25) are published examples whose figures are checked.",
+ "cases": [
+  {
+   "note": "GB/T 8170-2008 3.2.1: 12.1498 to one place",
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "12.1498",
+   "check": {
+    "number": "12.1"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "12.1498",
+   "check": {
+    "number": "12"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "10.5002",
+   "check": {
+    "number": "11"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "1.050",
+   "check": {
+    "number": "1.0"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "0.35",
+   "check": {
+    "number": "0.4"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "1000"
+   },
+   "value": "2500",
+   "check": {
+    "number": "2000"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "1000"
+   },
+   "value": "3500",
+   "check": {
+    "number": "4000"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": -1
+   },
+   "value": "-355",
+   "check": {
+    "number": "-360"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": -1
+   },
+   "value": "-325",
+   "check": {
+    "number": "-320"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "places": 3
+   },
+   "value": "-0.0365",
+   "check": {
+    "number": "-0.036"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "60.25",
+   "check": {
+    "number": "60.0"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "60.38",
+   "check": {
+    "number": "60.5"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "60.28",
+   "check": {
+    "number": "60.5"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "0.5"
+   },
+   "value": "-60.75",
+   "check": {
+    "number": "-61.0"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "20"
+   },
+   "value": "830",
+   "check": {
+    "number": "840"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "20"
+   },
+   "value": "842",
+   "check": {
+    "number": "840"
+   }
+  },
+  {
+   "source": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p2=8170-2008",
+   "params": {
+    "mode": "half_even",
+    "increment": "20"
+   },
+   "value": "-930",
+   "check": {
+    "number": "-920"
+   }
+  },
+  {
+   "source": "https://www.iso.org/standard/30669.html",
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "12.25",
+   "check": {
+    "number": "12.2"
+   }
+  },
+  {
+   "source": "https://www.iso.org/standard/30669.html",
+   "params": {
+    "mode": "half_even",
+    "places": 1
+   },
+   "value": "12.35",
+   "check": {
+    "number": "12.4"
+   }
+  },
+  {
+   "source": "https://www.iso.org/standard/30669.html",
+   "params": {
+    "mode": "half_up",
+    "places": 1
+   },
+   "value": "12.25",
+   "check": {
+    "number": "12.3"
+   }
+  },
+  {
+   "source": "https://www.iso.org/standard/30669.html",
+   "params": {
+    "mode": "half_up",
+    "places": 1
+   },
+   "value": "12.35",
+   "check": {
+    "number": "12.4"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_ceiling"
+   },
+   "value": "2.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_ceiling"
+   },
+   "value": "-2.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_ceiling"
+   },
+   "value": "-2.6"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_floor"
+   },
+   "value": "2.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_floor"
+   },
+   "value": "-2.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_floor"
+   },
+   "value": "2.6"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "increment": "0.05"
+   },
+   "value": "1.025"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "increment": "0.05"
+   },
+   "value": "1.024"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "increment": "0.05"
+   },
+   "value": "0.075"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1.5E2"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "+0.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "-0.4"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": ".5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "5."
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "places": 2
+   },
+   "value": "2.345e-1"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "places": 3
+   },
+   "value": "1.2"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "places": -2
+   },
+   "value": "1234.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "abc"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1,5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": ""
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1e"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "--1"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1e+-2"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even"
+   },
+   "value": "1E1001"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "increment": "0"
+   },
+   "value": "1.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "increment": "-0.5"
+   },
+   "value": "1.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "increment": "x"
+   },
+   "value": "1.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "places": 2,
+    "significant": 5,
+    "increment": "0.01"
+   },
+   "value": "0.005"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "places": 2,
+    "significant": 1
+   },
+   "value": "0.004"
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "3"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-3"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "up",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "5"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "down",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-5"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "3"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "ceiling",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-5"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "5"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-3"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "floor",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "3"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-3"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_up",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "5"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_down",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-5"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "5.5",
+   "check": {
+    "number": "6"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "2.5",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "1.6",
+   "check": {
+    "number": "2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "1.1",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "1.0",
+   "check": {
+    "number": "1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-1.0",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-1.1",
+   "check": {
+    "number": "-1"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-1.6",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-2.5",
+   "check": {
+    "number": "-2"
+   }
+  },
+  {
+   "source": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/RoundingMode.html",
+   "params": {
+    "mode": "half_even",
+    "places": 0
+   },
+   "value": "-5.5",
+   "check": {
+    "number": "-6"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "note": "30 significant digits",
+   "source": "reference",
+   "params": {
+    "mode": "up",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "down",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "ceiling",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "floor",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_up",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_down",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 3
+   },
+   "value": "12345"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 3
+   },
+   "value": "0.0012355"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 2
+   },
+   "value": "-98.76"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 4
+   },
+   "value": "999.96"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 2
+   },
+   "value": "0.000"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 1
+   },
+   "value": "1.5E3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "mode": "half_even",
+    "significant": 30
+   },
+   "value": "123456789012345678901234567890.5"
+  }
+ ]
+}

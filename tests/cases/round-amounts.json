@@ -1,134 +1,145 @@
 {
- "operation": "roundAmounts",
- "note": "Minor units of the sample table tests/data/iso4217.csv; rounding by hand.",
  "cases": [
   {
+   "amount": "12.35",
+   "currency": "EUR",
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "source": "reference",
    "value": {
     "amount": "12.345",
     "currency": "EUR"
-   },
-   "amount": "12.35",
-   "currency": "EUR"
+   }
   },
   {
+   "amount": "12.34",
+   "currency": "EUR",
    "params": {
-    "mode": "half_even",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_even"
    },
+   "source": "reference",
    "value": {
     "amount": "12.345",
     "currency": "978"
-   },
-   "amount": "12.34",
-   "currency": "EUR"
+   }
   },
   {
+   "amount": "1235",
+   "currency": "JPY",
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "source": "reference",
    "value": {
     "amount": "1234.5",
     "currency": "JPY"
-   },
-   "amount": "1235",
-   "currency": "JPY"
+   }
   },
   {
+   "amount": "1.235",
+   "currency": "KWD",
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "source": "reference",
    "value": {
     "amount": "1.23456",
     "currency": "KWD"
-   },
-   "amount": "1.235",
-   "currency": "KWD"
+   }
   },
   {
+   "amount": "1.2345",
+   "currency": "CLF",
    "params": {
-    "mode": "down",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "down"
    },
+   "source": "reference",
    "value": {
     "amount": "1.23456",
     "currency": "CLF"
-   },
-   "amount": "1.2345",
-   "currency": "CLF"
+   }
   },
   {
+   "amount": "0.00",
+   "currency": "USD",
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "source": "reference",
    "value": {
     "amount": "-0.004",
     "currency": "USD"
-   },
-   "amount": "0.00",
-   "currency": "USD"
+   }
   },
   {
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "problem": "no_minor_unit",
+   "source": "reference",
    "value": {
     "amount": "1",
     "currency": "XAU"
-   },
-   "problem": "no_minor_unit"
+   }
   },
   {
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "problem": "currency_not_in_use",
+   "source": "reference",
    "value": {
     "amount": "1",
     "currency": "DEM"
-   },
-   "problem": "currency_not_in_use"
+   }
   },
   {
-   "params": {
-    "mode": "half_up",
-    "date": "2001-01-01"
-   },
-   "value": {
-    "amount": "1",
-    "currency": "DEM"
-   },
    "amount": "1.00",
-   "currency": "DEM"
+   "currency": "DEM",
+   "params": {
+    "date": "2001-01-01",
+    "mode": "half_up"
+   },
+   "source": "reference",
+   "value": {
+    "amount": "1",
+    "currency": "DEM"
+   }
   },
   {
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "problem": "unknown_currency",
+   "source": "reference",
    "value": {
     "amount": "1",
     "currency": "ABC"
-   },
-   "problem": "unknown_currency"
+   }
   },
   {
    "params": {
-    "mode": "half_up",
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "mode": "half_up"
    },
+   "problem": "not_a_number",
+   "source": "reference",
    "value": {
     "amount": "1.2.3",
     "currency": "EUR"
-   },
-   "problem": "not_a_number"
+   }
   }
- ]
+ ],
+ "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv.",
+ "operation": "roundAmounts"
 }

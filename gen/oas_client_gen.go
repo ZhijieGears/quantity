@@ -152,12 +152,12 @@ type Invoker interface {
 	//
 	// By the rules of the People's Bank of China for filling in instruments and settlement vouchers
 	// (《正确填写票据和结算 凭证的基本规定》): 壹贰叁肆伍陆柒捌玖,
-	// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分, and after 角 when there is
-	// no 分; one 零 for zeros between digits; 零 after 元 when the 元 digit is 0 and 角 is not, and
-	// when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分, 叁佰贰拾伍元零肆分); no
-	// 零 where the rules allow leaving it out (壹拾万柒仟元). Tens start with 壹 (壹拾元整).
-	// prefix (default 人民币) goes before the amount; "" for none. Amounts have at most two decimal
-	// places and are below 10^16; negative ones start with 负.
+	// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分 (none after 角, which the
+	// rules allow to leave out); one 零 for zeros between digits; 零 after 元 when the 元 digit is 0
+	// and 角 is not, and when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分,
+	// 叁佰贰拾伍元零肆分); no 零 where the rules allow leaving it out (壹拾万柒仟元). Tens
+	// start with 壹 (壹拾元整). prefix (default 人民币) goes before the amount; "" for none.
+	// Amounts have at most two decimal places and are below 10^16; negative ones start with 负.
 	//
 	// POST /amounts/chinese
 	WriteChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (*WriteChineseAmountsOK, error)
@@ -1260,12 +1260,12 @@ func (c *Client) sendSpellNumbers(ctx context.Context, request *SpellRequest) (r
 //
 // By the rules of the People's Bank of China for filling in instruments and settlement vouchers
 // (《正确填写票据和结算 凭证的基本规定》): 壹贰叁肆伍陆柒捌玖,
-// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分, and after 角 when there is
-// no 分; one 零 for zeros between digits; 零 after 元 when the 元 digit is 0 and 角 is not, and
-// when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分, 叁佰贰拾伍元零肆分); no
-// 零 where the rules allow leaving it out (壹拾万柒仟元). Tens start with 壹 (壹拾元整).
-// prefix (default 人民币) goes before the amount; "" for none. Amounts have at most two decimal
-// places and are below 10^16; negative ones start with 负.
+// 拾佰仟万亿, 元角分; 整 after 元 when there are no 角 and 分 (none after 角, which the
+// rules allow to leave out); one 零 for zeros between digits; 零 after 元 when the 元 digit is 0
+// and 角 is not, and when 角 is 0 and 分 is not (壹仟陆佰捌拾元零叁角贰分,
+// 叁佰贰拾伍元零肆分); no 零 where the rules allow leaving it out (壹拾万柒仟元). Tens
+// start with 壹 (壹拾元整). prefix (default 人民币) goes before the amount; "" for none.
+// Amounts have at most two decimal places and are below 10^16; negative ones start with 负.
 //
 // POST /amounts/chinese
 func (c *Client) WriteChineseAmounts(ctx context.Context, request *ChineseAmountsRequest) (*WriteChineseAmountsOK, error) {

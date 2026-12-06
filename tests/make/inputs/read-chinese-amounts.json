@@ -1,0 +1,173 @@
+{
+ "operation": "readChineseAmounts",
+ "note": "Expected results from tests/make, which reads a text when it is one of the forms the PBOC rules allow for its value; the examples of rule 2 (5) and 2 (6) are checked.",
+ "cases": [
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币壹仟肆佰零玖元伍角",
+   "check": {
+    "number": "1409.50"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币陆仟零柒元壹角肆分",
+   "check": {
+    "number": "6007.14"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币壹仟陆佰捌拾元零叁角贰分",
+   "check": {
+    "number": "1680.32"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币壹拾万柒仟元零伍角叁分",
+   "check": {
+    "number": "107000.53"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币壹万陆仟肆佰零玖元零贰分",
+   "check": {
+    "number": "16409.02"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币叁佰贰拾伍元零肆分",
+   "check": {
+    "number": "325.04"
+   }
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹拾元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币零元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币伍分"
+  },
+  {
+   "source": "reference",
+   "value": "人民币伍角"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹拾万零伍佰元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹亿元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹亿零伍佰元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹拾亿零伍万元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹仟贰佰叁拾肆亿伍仟陆佰柒拾捌万玖仟零壹拾贰元叁角肆分"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹仟贰佰叁拾肆万亿元整"
+  },
+  {
+   "source": "reference",
+   "value": "人民币玖仟玖佰玖拾玖万玖仟玖佰玖拾玖亿玖仟玖佰玖拾玖万玖仟玖佰玖拾玖元玖角玖分"
+  },
+  {
+   "source": "reference",
+   "value": "人民币负壹拾贰元伍角"
+  },
+  {
+   "source": "reference",
+   "value": "人民币贰拾元零壹角"
+  },
+  {
+   "source": "reference",
+   "value": "人民币壹佰伍拾元整"
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "壹仟陆佰捌拾元叁角贰分",
+   "check": {
+    "number": "1680.32"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "人民币壹拾万零柒仟元伍角叁分",
+   "check": {
+    "number": "107000.53"
+   }
+  },
+  {
+   "source": "reference",
+   "value": "壹仟肆佰零玖元伍角整"
+  },
+  {
+   "source": "reference",
+   "value": "壹仟肆佰零玖圆正"
+  },
+  {
+   "source": "reference",
+   "value": "壹佰贰"
+  },
+  {
+   "source": "reference",
+   "value": "壹佰贰元整"
+  },
+  {
+   "source": "reference",
+   "value": "壹万伍元整"
+  },
+  {
+   "source": "reference",
+   "value": "伍佰陆仟元整"
+  },
+  {
+   "source": "reference",
+   "value": "壹贰元整"
+  },
+  {
+   "source": "reference",
+   "value": "壹元"
+  },
+  {
+   "source": "reference",
+   "value": "壹元伍分"
+  },
+  {
+   "source": "reference",
+   "value": "零壹元整"
+  },
+  {
+   "source": "reference",
+   "value": "one"
+  },
+  {
+   "source": "reference",
+   "value": ""
+  },
+  {
+   "source": "reference",
+   "params": {
+    "prefix": "港币"
+   },
+   "value": "港币捌元整"
+  }
+ ]
+}

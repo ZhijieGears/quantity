@@ -1,92 +1,101 @@
 {
- "operation": "describeCurrencies",
- "note": "Against the sample table tests/data/iso4217.csv (a few rows written after the ISO 4217 lists one and three, not the published table).",
  "cases": [
   {
-   "params": {
-    "date": "2026-12-05"
-   },
-   "value": "EUR",
-   "status": "valid",
    "code": "EUR",
-   "numeric": "978",
-   "name": "Euro",
-   "minor_units": 2
-  },
-  {
-   "params": {
-    "date": "2026-12-05"
-   },
-   "value": "978",
-   "status": "valid",
-   "code": "EUR",
-   "numeric": "978",
-   "name": "Euro",
-   "minor_units": 2
-  },
-  {
-   "params": {
-    "date": "2026-12-05"
-   },
-   "value": "jpy",
-   "status": "valid",
-   "code": "JPY",
-   "numeric": "392",
-   "name": "Yen",
-   "minor_units": 0
-  },
-  {
-   "params": {
-    "date": "2026-12-05"
-   },
-   "value": "XAU",
-   "status": "valid",
-   "code": "XAU",
-   "numeric": "959",
-   "name": "Gold"
-  },
-  {
-   "params": {
-    "date": "2026-12-05"
-   },
-   "value": "DEM",
-   "status": "withdrawn",
-   "code": "DEM",
-   "numeric": "276",
-   "name": "Deutsche Mark",
    "minor_units": 2,
-   "valid_to": "2002-03-01"
+   "name": "Euro",
+   "note": "EUR by its alphabetic code",
+   "numeric": "978",
+   "params": {
+    "date": "2026-12-05"
+   },
+   "source": "reference",
+   "status": "valid",
+   "value": "EUR"
   },
   {
+   "code": "EUR",
+   "minor_units": 2,
+   "name": "Euro",
+   "numeric": "978",
+   "params": {
+    "date": "2026-12-05"
+   },
+   "source": "reference",
+   "status": "valid",
+   "value": "978"
+  },
+  {
+   "code": "JPY",
+   "minor_units": 0,
+   "name": "Yen",
+   "numeric": "392",
+   "params": {
+    "date": "2026-12-05"
+   },
+   "source": "reference",
+   "status": "valid",
+   "value": "jpy"
+  },
+  {
+   "code": "XAU",
+   "name": "Gold",
+   "numeric": "959",
+   "params": {
+    "date": "2026-12-05"
+   },
+   "source": "reference",
+   "status": "valid",
+   "value": "XAU"
+  },
+  {
+   "code": "DEM",
+   "minor_units": 2,
+   "name": "Deutsche Mark",
+   "numeric": "276",
+   "params": {
+    "date": "2026-12-05"
+   },
+   "source": "reference",
+   "status": "withdrawn",
+   "valid_to": "2002-03-01",
+   "value": "DEM"
+  },
+  {
+   "code": "DEM",
+   "minor_units": 2,
+   "name": "Deutsche Mark",
+   "numeric": "276",
    "params": {
     "date": "2001-01-01"
    },
-   "value": "DEM",
+   "source": "reference",
    "status": "valid",
-   "code": "DEM",
-   "numeric": "276",
-   "name": "Deutsche Mark",
-   "minor_units": 2,
-   "valid_to": "2002-03-01"
+   "valid_to": "2002-03-01",
+   "value": "DEM"
   },
   {
+   "code": "VES",
+   "minor_units": 2,
+   "name": "Bolívar Soberano",
+   "numeric": "928",
    "params": {
     "date": "2010-01-01"
    },
-   "value": "VES",
+   "source": "reference",
    "status": "not_yet_valid",
-   "code": "VES",
-   "numeric": "928",
-   "name": "Bolívar Soberano",
-   "minor_units": 2,
-   "valid_from": "2018-08-20"
+   "valid_from": "2018-08-20",
+   "value": "VES"
   },
   {
    "params": {
     "date": "2026-12-05"
    },
-   "value": "ABC",
-   "status": "unknown"
+   "source": "reference",
+   "status": "unknown",
+   "value": "ABC"
   }
- ]
+ ],
+ "note": "Expected results from tests/make, against the sample table tests/data/iso4217.csv (a few rows written after the ISO 4217 lists one and three, not the published table).",
+ "operation": "describeCurrencies"
 }

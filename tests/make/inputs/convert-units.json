@@ -1,0 +1,1238 @@
+{
+ "operation": "convertUnits",
+ "note": "Expected results from tests/make: the CLDR 48 factors of the archived cldr-core (with the two corrections README.md names) and the legal definitions of the traditional units, in exact rationals.",
+ "cases": [
+  {
+   "note": "1 foot in meters",
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "foot"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "centimeter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "inch"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer"
+   },
+   "value": {
+    "number": "1",
+    "unit": "mile"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilogram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "pound"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ounce"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "gallon"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "gallon-imperial"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milliliter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "fluid-ounce"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milliliter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "fluid-ounce-imperial"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "acre"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "acre"
+   },
+   "value": {
+    "number": "1",
+    "unit": "hectare"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "fahrenheit"
+   },
+   "value": {
+    "number": "100",
+    "unit": "celsius"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "celsius"
+   },
+   "value": {
+    "number": "-40",
+    "unit": "fahrenheit"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "celsius"
+   },
+   "value": {
+    "number": "0",
+    "unit": "kelvin"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "celsius"
+   },
+   "value": {
+    "number": "98.6",
+    "unit": "fahrenheit"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kilometer-per-hour"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "mile-per-hour"
+   },
+   "value": {
+    "number": "100",
+    "unit": "kilometer-per-hour"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "mile-per-gallon"
+   },
+   "value": {
+    "number": "5",
+    "unit": "liter-per-100-kilometer"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter-per-100-kilometer"
+   },
+   "value": {
+    "number": "30",
+    "unit": "mile-per-gallon"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "joule"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kilowatt-hour"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "watt"
+   },
+   "value": {
+    "number": "1",
+    "unit": "horsepower"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pascal"
+   },
+   "value": {
+    "number": "1",
+    "unit": "atmosphere"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pound-force-per-square-inch"
+   },
+   "value": {
+    "number": "1",
+    "unit": "bar"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "nautical-mile"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer"
+   },
+   "value": {
+    "number": "1",
+    "unit": "light-year"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "megabyte"
+   },
+   "value": {
+    "number": "1",
+    "unit": "gibibyte"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "bit"
+   },
+   "value": {
+    "number": "1",
+    "unit": "byte"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "square-foot"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "cubic-foot"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "teaspoon"
+   },
+   "value": {
+    "number": "1",
+    "unit": "tablespoon"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pound"
+   },
+   "value": {
+    "number": "1",
+    "unit": "stone"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ounce-troy"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milligram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "carat"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "value": {
+    "number": "1",
+    "unit": "knot"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "joule"
+   },
+   "value": {
+    "number": "1",
+    "unit": "calorie"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilocalorie"
+   },
+   "value": {
+    "number": "1",
+    "unit": "foodcalorie"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "joule"
+   },
+   "value": {
+    "number": "1",
+    "unit": "british-thermal-unit"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "hour"
+   },
+   "value": {
+    "number": "1",
+    "unit": "week"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "second"
+   },
+   "value": {
+    "number": "1",
+    "unit": "day"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milliliter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "cup"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "tonne"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ton"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-kilometer"
+   },
+   "value": {
+    "number": "2.5",
+    "unit": "square-mile"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pascal"
+   },
+   "value": {
+    "number": "1",
+    "unit": "millimeter-ofhg"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "newton"
+   },
+   "value": {
+    "number": "1",
+    "unit": "pound-force"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "newton"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kilogram-force"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "barrel"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "bushel"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "furlong"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "foot"
+   },
+   "value": {
+    "number": "1",
+    "unit": "chain"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "yard"
+   },
+   "value": {
+    "number": "1",
+    "unit": "rod"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "fathom"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milligram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "grain"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "permille"
+   },
+   "value": {
+    "number": "1",
+    "unit": "percent"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "arc-minute"
+   },
+   "value": {
+    "number": "1",
+    "unit": "degree"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter-per-square-second"
+   },
+   "value": {
+    "number": "1",
+    "unit": "g-force"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "bar"
+   },
+   "value": {
+    "number": "1",
+    "unit": "megapascal"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "bu-jp"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "cho"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "koku"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "to-jp"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milliliter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "cup-jp"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "fun"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kelvin"
+   },
+   "value": {
+    "number": "1",
+    "unit": "rankine"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "radian"
+   },
+   "value": {
+    "number": "1",
+    "unit": "degree"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer"
+   },
+   "value": {
+    "number": "1",
+    "unit": "parsec"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilogram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "dalton"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "month"
+   },
+   "value": {
+    "number": "1",
+    "unit": "year"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilogram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "jin-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liang-cn"
+   },
+   "value": {
+    "number": "1",
+    "unit": "jin-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "3",
+    "unit": "chi-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "mu-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "hectare"
+   },
+   "value": {
+    "number": "15",
+    "unit": "mu-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer"
+   },
+   "value": {
+    "number": "1",
+    "unit": "li-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "jin-cn"
+   },
+   "value": {
+    "number": "1",
+    "unit": "dan-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "chi-cn"
+   },
+   "value": {
+    "number": "1",
+    "unit": "zhang-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "chi-cn"
+   },
+   "value": {
+    "number": "10",
+    "unit": "cun-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "mu-cn"
+   },
+   "value": {
+    "number": "1",
+    "unit": "qing-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "qian-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "sheng-cn"
+   },
+   "value": {
+    "number": "1",
+    "unit": "dou-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "jin-hk"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "liang-hk"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "jin-hk"
+   },
+   "value": {
+    "number": "1",
+    "unit": "dan-hk"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "chi-hk"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "millimeter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "cun-hk"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "jin-tw"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "gram"
+   },
+   "value": {
+    "number": "1",
+    "unit": "liang-tw"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ping-tw"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "tsubo-jp"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ping-tw"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "ping-tw"
+   },
+   "value": {
+    "number": "1",
+    "unit": "jia-tw"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "shaku-length"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ken"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "millimeter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "sun"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ri-jp"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "monme-jp"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kan-jp"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "monme-jp"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kin-jp"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "pyeong-kr"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pound"
+   },
+   "value": {
+    "number": "1",
+    "unit": "hundredweight"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pound"
+   },
+   "value": {
+    "number": "1",
+    "unit": "hundredweight-imperial"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "pound"
+   },
+   "value": {
+    "number": "1",
+    "unit": "ton-imperial"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "ounce-troy"
+   },
+   "value": {
+    "number": "1",
+    "unit": "pound-troy"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "ounce-troy"
+   },
+   "value": {
+    "number": "20",
+    "unit": "pennyweight"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "liter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "peck"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "fluid-ounce-imperial"
+   },
+   "value": {
+    "number": "1",
+    "unit": "gill-imperial"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "hectare"
+   },
+   "value": {
+    "number": "1",
+    "unit": "square-kilometer"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "milliliter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "cubic-centimeter"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "byte"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kibibyte"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "cubic-meter"
+   },
+   "value": {
+    "number": "3",
+    "unit": "pow3-meter"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "mile-per-gallon"
+   },
+   "value": {
+    "number": "0",
+    "unit": "liter-per-100-kilometer"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "furlongs"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "second"
+   },
+   "value": {
+    "number": "1",
+    "unit": "meter"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "value": {
+    "number": "1",
+    "unit": "beaufort"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "foot"
+   },
+   "value": {
+    "number": "x",
+    "unit": "meter"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilogram-per-pernot"
+   },
+   "value": {
+    "number": "1",
+    "unit": "meter"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "hertz"
+   },
+   "value": {
+    "number": "1",
+    "unit": "per-second"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "acre",
+    "places": 2
+   },
+   "value": {
+    "number": "1",
+    "unit": "hectare"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "acre",
+    "significant": 3
+   },
+   "value": {
+    "number": "1",
+    "unit": "hectare"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer",
+    "places": 1
+   },
+   "value": {
+    "number": "1",
+    "unit": "mile"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter",
+    "places": 6
+   },
+   "value": {
+    "number": "1",
+    "unit": "foot"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer",
+    "places": 2,
+    "mode": "half_even"
+   },
+   "value": {
+    "number": "2.5",
+    "unit": "mile"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter",
+    "places": 2,
+    "mode": "up"
+   },
+   "value": {
+    "number": "1",
+    "unit": "mu-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter",
+    "significant": 2,
+    "mode": "down"
+   },
+   "value": {
+    "number": "1",
+    "unit": "mu-cn"
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter",
+    "significant": 10
+   },
+   "value": {
+    "number": "1",
+    "unit": "foot"
+   }
+  }
+ ]
+}

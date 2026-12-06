@@ -1,2442 +1,2790 @@
 {
  "operation": "readNumbers",
- "note": "From RuleBasedNumberFormat.parse of ICU4J 78.3 (strict) over the spellout rule sets of the locale; the texts are written by spellNumbers. The cases with a rule_set and the problems are by hand; ICU parses with every public rule set and cannot be limited to one.",
+ "note": "Each text is what RuleBasedNumberFormat of ICU4J 78.3 writes for the number (its strict parse reads it back); with a rule_set, the text that rule set writes. The problems are those the contract defines.",
  "cases": [
   {
    "params": {
     "locale": "af"
    },
    "value": "vyf-en-sestig",
-   "number": "65"
+   "number": "65",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "af"
    },
    "value": "honderd agt",
-   "number": "108"
+   "number": "108",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "af"
    },
    "value": "nege-en-vyftig",
-   "number": "59"
+   "number": "59",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "af"
    },
    "value": "vyftigste",
-   "number": "50"
+   "number": "50",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ak"
    },
    "value": "aha-abien",
-   "number": "200"
+   "number": "200",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ak"
    },
    "value": "abiasa akron",
-   "number": "39"
+   "number": "39",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ak"
    },
    "value": "­ɔha-na-­anan",
-   "number": "104"
+   "number": "104",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ak"
    },
    "value": "a-ɛ-tɔ-so-mpem-ɔha-na-apem",
-   "number": "101000"
+   "number": "101000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "am"
    },
    "value": "ሦስት አስር ስምንት",
-   "number": "38"
+   "number": "38",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "am"
    },
    "value": "ዘጠኝ አስር ዘጠኝ",
-   "number": "99"
+   "number": "99",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "am"
    },
    "value": "ሁለት ሺኛ",
-   "number": "2000"
+   "number": "2000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "am"
    },
    "value": "መቶኛ",
-   "number": "100"
+   "number": "100",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ar"
    },
    "value": "إحدى عشر",
-   "number": "11"
+   "number": "11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ar"
    },
    "value": "الخامسة والسبعون",
-   "number": "75"
+   "number": "75",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ar"
    },
    "value": "السابع والسبعون",
-   "number": "77"
+   "number": "77",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ar"
    },
    "value": "واحدة",
-   "number": "1"
+   "number": "1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "az"
    },
    "value": "dörd",
-   "number": "4"
+   "number": "4",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "az"
    },
    "value": "iyirmi bir",
-   "number": "21"
+   "number": "21",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "az"
    },
    "value": "səkkiz",
-   "number": "8"
+   "number": "8",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "az"
    },
    "value": "bir milyon",
-   "number": "1000000"
+   "number": "1000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "be"
    },
    "value": "трыццаць першая",
-   "number": "31"
+   "number": "31",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "be"
    },
    "value": "дзявятая",
-   "number": "9"
+   "number": "9",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "be"
    },
    "value": "-7,8",
-   "number": "-7.8"
+   "number": "-7.8",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "be"
    },
    "value": "дзевяноста трэйці",
-   "number": "93"
+   "number": "93",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bg"
    },
    "value": "седемдесет и две",
-   "number": "72"
+   "number": "72",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bg"
    },
    "value": "нула цяло и нула пет",
-   "number": "0.05"
+   "number": "0.05",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bg"
    },
    "value": "деветдесет и трима",
-   "number": "93"
+   "number": "93",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bg"
    },
    "value": "четиридесет и шестима",
-   "number": "46"
+   "number": "46",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bs"
    },
    "value": "jedno",
-   "number": "1"
+   "number": "1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bs"
    },
    "value": "devedeset osam",
-   "number": "98"
+   "number": "98",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bs"
    },
    "value": "sto jedinica hiljada",
-   "number": "101000"
+   "number": "101000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "bs"
    },
    "value": "sto šestnaest",
-   "number": "116"
+   "number": "116",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ca"
    },
    "value": "cent dosè",
-   "number": "102"
+   "number": "102",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ca"
    },
    "value": "cent unena",
-   "number": "101"
+   "number": "101",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ca"
    },
    "value": "setze",
-   "number": "16"
+   "number": "16",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ca"
    },
    "value": "quaranta-cinc",
-   "number": "45"
+   "number": "45",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ccp"
    },
    "value": "𑄆𑄇𑄴𑄥𑄧 𑄇𑄪𑄢𑄨 𑄆𑄇𑄴 𑄛𑄳𑄆𑄘𑄳𑄠𑄬",
-   "number": "121"
+   "number": "121",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ccp"
    },
    "value": "𑄆𑄇𑄴𑄥𑄧 𑄇𑄪𑄢𑄨 𑄖𑄨𑄚𑄴",
-   "number": "123"
+   "number": "123",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ccp"
    },
    "value": "𑄶.𑄶",
-   "number": "0"
+   "number": "0",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ccp"
    },
    "value": "𑄶.𑄻",
-   "number": "0.5"
+   "number": "0.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "chr"
    },
    "value": "ꮝꭺꭿ",
-   "number": "10"
+   "number": "10",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "chr"
    },
    "value": "ꮝꭺꭿ ꭲꮿꭶᏼꮅ ꮠꮼ",
-   "number": "10001"
+   "number": "10001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "chr"
    },
    "value": "ꮕꭹꮝꭺ ꭶꮅꮙꭹ",
-   "number": "47"
+   "number": "47",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "chr"
    },
    "value": "ꮠꮼ ꭲꮿꭶᏼꮅ ꮠꮼ ꮝꭺꭿꮵꮖ",
-   "number": "1100"
+   "number": "1100",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cs"
    },
    "value": "jedenáct",
-   "number": "11"
+   "number": "11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cs"
    },
    "value": "dvacet",
-   "number": "20"
+   "number": "20",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cs"
    },
    "value": "padesát pět",
-   "number": "55"
+   "number": "55",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cs"
    },
    "value": "třicet sedm",
-   "number": "37"
+   "number": "37",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cy"
    },
    "value": "un cant naw",
-   "number": "109"
+   "number": "109",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cy"
    },
    "value": "un cant chwe",
-   "number": "106"
+   "number": "106",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cy"
    },
    "value": "dau mil un",
-   "number": "2001"
+   "number": "2001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "cy"
    },
    "value": "dau ddeg un mil",
-   "number": "21000"
+   "number": "21000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "da"
    },
    "value": "tusind ni hundrede og ni­og­halvfemsindstyvende",
-   "number": "1999"
+   "number": "1999",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "da"
    },
    "value": "halvfems",
-   "number": "90"
+   "number": "90",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "da"
    },
    "value": "ni­og­tres",
-   "number": "69"
+   "number": "69",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "da"
    },
    "value": "hundrede og to­og­tyve",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de"
    },
    "value": "acht­und­achtzigstem",
-   "number": "88"
+   "number": "88",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de"
    },
    "value": "ein­hundert­zwei­und­zwanzigste",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de"
    },
    "value": "ein­und­achtzigsten",
-   "number": "81"
+   "number": "81",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de"
    },
    "value": "einem",
-   "number": "1"
+   "number": "1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de-CH"
    },
    "value": "zwei­und­achtzigster",
-   "number": "82"
+   "number": "82",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de-CH"
    },
    "value": "drei­und­zwanzigsten",
-   "number": "23"
+   "number": "23",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de-CH"
    },
    "value": "ein­hundert­elftes",
-   "number": "111"
+   "number": "111",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "de-CH"
    },
    "value": "acht­und­vierzig",
-   "number": "48"
+   "number": "48",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ee"
    },
    "value": "blaasieke vɔ asiekelia",
-   "number": "99"
+   "number": "99",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ee"
    },
    "value": "blaadre vɔ ene",
-   "number": "74"
+   "number": "74",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ee"
    },
    "value": "miliɔn akpe ɖekalia",
-   "number": "1000000000"
+   "number": "1000000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ee"
    },
    "value": "ewo",
-   "number": "10"
+   "number": "10",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "el"
    },
    "value": "0,0",
-   "number": "0"
+   "number": "0",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "el"
    },
    "value": "τεσσαρακοστή έβδομη",
-   "number": "47"
+   "number": "47",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "el"
    },
    "value": "τρίτο",
-   "number": "3"
+   "number": "3",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "el"
    },
    "value": "χιλιοστός εκατοστός",
-   "number": "1100"
+   "number": "1100",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "one hundred and twenty-second",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "eighty-sixth",
-   "number": "86"
+   "number": "86",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "one hundred and sixth",
-   "number": "106"
+   "number": "106",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "one hundred eighth",
-   "number": "108"
+   "number": "108",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en-IN"
    },
    "value": "one hundred and sixth",
-   "number": "106"
+   "number": "106",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en-IN"
    },
    "value": "one thousand first",
-   "number": "1001"
+   "number": "1001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en-IN"
    },
    "value": "twenty-eight",
-   "number": "28"
+   "number": "28",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en-IN"
    },
    "value": "one hundred and thirteenth",
-   "number": "113"
+   "number": "113",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "eo"
    },
    "value": "dek sep",
-   "number": "17"
+   "number": "17",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "eo"
    },
    "value": "okdek kvar",
-   "number": "84"
+   "number": "84",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "eo"
    },
    "value": "oka",
-   "number": "8"
+   "number": "8",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "eo"
    },
    "value": "dek naŭ",
-   "number": "19"
+   "number": "19",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "es"
    },
    "value": "centésima tercera",
-   "number": "103"
+   "number": "103",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "es"
    },
    "value": "decimoprimera",
-   "number": "11"
+   "number": "11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "es"
    },
    "value": "centésima décima",
-   "number": "110"
+   "number": "110",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "es"
    },
    "value": "trigésimo séptimos",
-   "number": "37"
+   "number": "37",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "et"
    },
    "value": "neliteist",
-   "number": "14"
+   "number": "14",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "et"
    },
    "value": "seitsekümmend seitse",
-   "number": "77"
+   "number": "77",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "et"
    },
    "value": "1 000 000 000 000 000 000",
-   "number": "1000000000000000000"
+   "number": "1000000000000000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "et"
    },
    "value": "ükssada kaksteist",
-   "number": "112"
+   "number": "112",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa"
    },
    "value": "صد و هجده",
-   "number": "118"
+   "number": "118",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa"
    },
    "value": "صد و بیست و یک",
-   "number": "121"
+   "number": "121",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa"
    },
    "value": "صد و چهار",
-   "number": "104"
+   "number": "104",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa"
    },
    "value": "هفتاد و پنج",
-   "number": "75"
+   "number": "75",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa-AF"
    },
    "value": "۰٫۰",
-   "number": "0"
+   "number": "0",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa-AF"
    },
    "value": "صفر عشاریه پنج",
-   "number": "0.5"
+   "number": "0.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa-AF"
    },
    "value": "۹٬۲۲۳٬۳۷۲٬۰۳۶٬۸۵۴٬۷۷۵٬۸۰۷",
-   "number": "9223372036854775807"
+   "number": "9223372036854775807",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fa-AF"
    },
    "value": "چهل و یک",
-   "number": "41"
+   "number": "41",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ff"
    },
    "value": "sappo e ɗiɗo",
-   "number": "12"
+   "number": "12",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ff"
    },
    "value": "cepanze jeenawi e jeegoʼo",
-   "number": "96"
+   "number": "96",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ff"
    },
    "value": "cepanze jeeɗiɗo e jeegomo",
-   "number": "76"
+   "number": "76",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ff"
    },
    "value": "temedere gooto e jeetato",
-   "number": "108"
+   "number": "108",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fi"
    },
    "value": "kolmissa­kymmenissä­kuusissa",
-   "number": "36"
+   "number": "36",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fi"
    },
    "value": "yhdensistätoista",
-   "number": "11"
+   "number": "11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fi"
    },
    "value": "sadannen­neljännentoista",
-   "number": "114"
+   "number": "114",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fi"
    },
    "value": "miljardinsina",
-   "number": "1000000000"
+   "number": "1000000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fil"
    },
    "value": "limá",
-   "number": "5"
+   "number": "5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fil"
    },
    "value": "ika siyám na pû’t limá",
-   "number": "95"
+   "number": "95",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fil"
    },
    "value": "limáng pû’t limá",
-   "number": "55"
+   "number": "55",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fil"
    },
    "value": "ika isáng libó",
-   "number": "1000"
+   "number": "1000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fo"
    },
    "value": "tjúgo­fimm",
-   "number": "25"
+   "number": "25",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fo"
    },
    "value": "fýrati­tvær",
-   "number": "42"
+   "number": "42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fo"
    },
    "value": "áttati­tvey",
-   "number": "82"
+   "number": "82",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fo"
    },
    "value": "null",
-   "number": "0"
+   "number": "0",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr"
    },
    "value": "soixante-et-une",
-   "number": "61"
+   "number": "61",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr"
    },
    "value": "quatre-vingt-huitièmes",
-   "number": "88"
+   "number": "88",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr"
    },
    "value": "cent dixièmes",
-   "number": "110"
+   "number": "110",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr"
    },
    "value": "trentième",
-   "number": "30"
+   "number": "30",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-BE"
    },
    "value": "cent vingt-deux",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-BE"
    },
    "value": "millièmes",
-   "number": "1000"
+   "number": "1000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-BE"
    },
    "value": "septante-cinquième",
-   "number": "75"
+   "number": "75",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-BE"
    },
    "value": "septante-sixièmes",
-   "number": "76"
+   "number": "76",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-CH"
    },
    "value": "deux cent une",
-   "number": "201"
+   "number": "201",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-CH"
    },
    "value": "septante-cinquième",
-   "number": "75"
+   "number": "75",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-CH"
    },
    "value": "nonante-quatrièmes",
-   "number": "94"
+   "number": "94",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "fr-CH"
    },
    "value": "cent vingt-deuxième",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ga"
    },
    "value": "daichead a ceathair",
-   "number": "44"
+   "number": "44",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ga"
    },
    "value": "tríocha a seacht",
-   "number": "37"
+   "number": "37",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ga"
    },
    "value": "daichead a dó",
-   "number": "42"
+   "number": "42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ga"
    },
    "value": "daichead",
-   "number": "40"
+   "number": "40",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "gu"
    },
    "value": "એક સો એકમી",
-   "number": "101"
+   "number": "101",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "gu"
    },
    "value": "બે સો",
-   "number": "200"
+   "number": "200",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "gu"
    },
    "value": "અઢાર",
-   "number": "18"
+   "number": "18",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "gu"
    },
    "value": "નકારાત્મક પેહલી",
-   "number": "-1"
+   "number": "-1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "he"
    },
    "value": "חמישים וחמישה",
-   "number": "55"
+   "number": "55",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "he"
    },
    "value": "מינוס ראשונה",
-   "number": "-1"
+   "number": "-1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "he"
    },
    "value": "שלושים וארבעה",
-   "number": "34"
+   "number": "34",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "he"
    },
    "value": "חמישים ושלושה",
-   "number": "53"
+   "number": "53",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hi"
    },
    "value": "अड़तीसवें",
-   "number": "38"
+   "number": "38",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hi"
    },
    "value": "इक्कीस हज़ार",
-   "number": "21000"
+   "number": "21000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hi"
    },
    "value": "साठवी",
-   "number": "60"
+   "number": "60",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hi"
    },
    "value": "बारह दशमलव पाँच",
-   "number": "12.5"
+   "number": "12.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hr"
    },
    "value": "petnaesti",
-   "number": "15"
+   "number": "15",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hr"
    },
    "value": "1,2o",
-   "number": "1.2"
+   "number": "1.2",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hr"
    },
    "value": "dvije tisućei",
-   "number": "2000"
+   "number": "2000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hr"
    },
    "value": "sto zarez nula jedno",
-   "number": "100.01"
+   "number": "100.01",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hu"
    },
    "value": "hetven­öt",
-   "number": "75"
+   "number": "75",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hu"
    },
    "value": "harminc­nyolc",
-   "number": "38"
+   "number": "38",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hu"
    },
    "value": "kilencvenegyedik",
-   "number": "91"
+   "number": "91",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hu"
    },
    "value": "száz­egy­ezer",
-   "number": "101000"
+   "number": "101000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hy"
    },
    "value": "յոթանասուն­երկու",
-   "number": "72"
+   "number": "72",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hy"
    },
    "value": "ինը­հարյուր իննասուն­ինը",
-   "number": "999"
+   "number": "999",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hy"
    },
    "value": "երեսուն­երկու",
-   "number": "32"
+   "number": "32",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "hy"
    },
    "value": "քսան­երեք",
-   "number": "23"
+   "number": "23",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "id"
    },
    "value": "delapan belas",
-   "number": "18"
+   "number": "18",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "id"
    },
    "value": "satu kuadriliun",
-   "number": "1000000000000000"
+   "number": "1000000000000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "id"
    },
    "value": "keseratus dua belas",
-   "number": "112"
+   "number": "112",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "id"
    },
    "value": "kedua ribu satu",
-   "number": "2001"
+   "number": "2001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "is"
    },
    "value": "eitt­hundrað og sjó",
-   "number": "107"
+   "number": "107",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "is"
    },
    "value": "þrjátíu og þrjár",
-   "number": "33"
+   "number": "33",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "is"
    },
    "value": "eitt­hundrað og tíu",
-   "number": "110"
+   "number": "110",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "is"
    },
    "value": "sjötíu og sex",
-   "number": "76"
+   "number": "76",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "it"
    },
    "value": "cento­uno­mille­simo",
-   "number": "101000"
+   "number": "101000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "it"
    },
    "value": "cinquant­ottesima",
-   "number": "58"
+   "number": "58",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "it"
    },
    "value": "quaranta­quattresime",
-   "number": "44"
+   "number": "44",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "it"
    },
    "value": "ottanta­novesimo",
-   "number": "89"
+   "number": "89",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ja"
    },
    "value": "86",
-   "number": "86"
+   "number": "86",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ja"
    },
    "value": "13",
-   "number": "13"
+   "number": "13",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ja"
    },
    "value": "弐千弐拾四",
-   "number": "2024"
+   "number": "2024",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ja"
    },
    "value": "八拾",
-   "number": "80"
+   "number": "80",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ka"
    },
    "value": "ას­ოცდა­ოთხი",
-   "number": "124"
+   "number": "124",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ka"
    },
    "value": "ორმოცდა­ჩვიდმეტი",
-   "number": "57"
+   "number": "57",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ka"
    },
    "value": "სამოცდა­სამი",
-   "number": "63"
+   "number": "63",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ka"
    },
    "value": "ას­ჩვიდმეტი",
-   "number": "117"
+   "number": "117",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kk"
    },
    "value": "отыз үш",
-   "number": "33"
+   "number": "33",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kk"
    },
    "value": "он екі мың үш жүз қырық бесінші",
-   "number": "12345"
+   "number": "12345",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kk"
    },
    "value": "оныншы",
-   "number": "10"
+   "number": "10",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kk"
    },
    "value": "жүз тоғыз",
-   "number": "109"
+   "number": "109",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kl"
    },
    "value": "sisamanik qulillit arfinillit",
-   "number": "46"
+   "number": "46",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kl"
    },
    "value": "ataaseq komma marluk tallimat",
-   "number": "1.25"
+   "number": "1.25",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kl"
    },
    "value": "marluk komma tallimat",
-   "number": "2.5"
+   "number": "2.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "kl"
    },
    "value": "sisamanik qulillit arfineq-pingasut",
-   "number": "48"
+   "number": "48",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "km"
    },
    "value": "ប៉ែតសិប​បួន",
-   "number": "84"
+   "number": "84",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "km"
    },
    "value": "ទីដប់​មួយ",
-   "number": "11"
+   "number": "11",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "km"
    },
    "value": "ទីចិតសិប​ប្រាំបួន",
-   "number": "79"
+   "number": "79",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "km"
    },
    "value": "ទីហុកសិប​បួន",
-   "number": "64"
+   "number": "64",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ko"
    },
    "value": "칠십삼째",
-   "number": "73"
+   "number": "73",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ko"
    },
    "value": "열 여덟",
-   "number": "18"
+   "number": "18",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ko"
    },
    "value": "백십사 번째",
-   "number": "114"
+   "number": "114",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ko"
    },
    "value": "육십사째",
-   "number": "64"
+   "number": "64",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ky"
    },
    "value": "отуз",
-   "number": "30"
+   "number": "30",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ky"
    },
    "value": "жыйырма бир миңиңчи",
-   "number": "21000"
+   "number": "21000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ky"
    },
    "value": "бир жүз он бешинчи",
-   "number": "115"
+   "number": "115",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ky"
    },
    "value": "бир жүз алтынчы",
-   "number": "106"
+   "number": "106",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lb"
    },
    "value": "siwwenzegst",
-   "number": "70"
+   "number": "70",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lb"
    },
    "value": "­honnert­éischter",
-   "number": "101"
+   "number": "101",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lb"
    },
    "value": "véierannonzeg",
-   "number": "94"
+   "number": "94",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lb"
    },
    "value": "zéng­dausend­eent",
-   "number": "10001"
+   "number": "10001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lo"
    },
    "value": "ແປດ​ສິບ​ຫ້າ",
-   "number": "85"
+   "number": "85",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lo"
    },
    "value": "ເກົ້າ​ສິບ​ເອັດ",
-   "number": "91"
+   "number": "91",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lo"
    },
    "value": "ที่​ເຈັດ",
-   "number": "7"
+   "number": "7",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lo"
    },
    "value": "ເກົ້າ​ສິບ​ຫ້າ",
-   "number": "95"
+   "number": "95",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lrc"
    },
    "value": "هفتاد و دۏ",
-   "number": "72"
+   "number": "72",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lrc"
    },
    "value": "یٱک هزار و صد",
-   "number": "1100"
+   "number": "1100",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lrc"
    },
    "value": "۲٫۵",
-   "number": "2.5"
+   "number": "2.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lrc"
    },
    "value": "شٱصد و دۏ",
-   "number": "62"
+   "number": "62",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lt"
    },
    "value": "keturiasdešimt devynių",
-   "number": "49"
+   "number": "49",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lt"
    },
    "value": "septyniasdešimt devintiems",
-   "number": "79"
+   "number": "79",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lt"
    },
    "value": "šimtas antras",
-   "number": "102"
+   "number": "102",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lt"
    },
    "value": "šešiasdešimt septintuose",
-   "number": "67"
+   "number": "67",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lv"
    },
    "value": "piecdesmit septiņas",
-   "number": "57"
+   "number": "57",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lv"
    },
    "value": "trīsdesmit sešas",
-   "number": "36"
+   "number": "36",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lv"
    },
    "value": "piecdesmit četras",
-   "number": "54"
+   "number": "54",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "lv"
    },
    "value": "pieci",
-   "number": "5"
+   "number": "5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mk"
    },
    "value": "еднасто дваесет и два",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mk"
    },
    "value": "седумдесет",
-   "number": "70"
+   "number": "70",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mk"
    },
    "value": "деведесет и две",
-   "number": "92"
+   "number": "92",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mk"
    },
    "value": "осумдесет и шест",
-   "number": "86"
+   "number": "86",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ms"
    },
    "value": "100",
-   "number": "100"
+   "number": "100",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ms"
    },
    "value": "negatif pertama",
-   "number": "-1"
+   "number": "-1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ms"
    },
    "value": "seratus empat",
-   "number": "104"
+   "number": "104",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ms"
    },
    "value": "kelima puluh satu",
-   "number": "51"
+   "number": "51",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mt"
    },
    "value": "mitt punt żero waħda",
-   "number": "100.01"
+   "number": "100.01",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mt"
    },
    "value": "mija u tnax",
-   "number": "112"
+   "number": "112",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mt"
    },
    "value": "tmienja u disgħin",
-   "number": "98"
+   "number": "98",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "mt"
    },
    "value": "mija u wieħed elf",
-   "number": "101000"
+   "number": "101000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "my"
    },
    "value": "နှစ်ဆယ်တစ်",
-   "number": "21"
+   "number": "21",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "my"
    },
    "value": "သတ္တမ",
-   "number": "7"
+   "number": "7",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "my"
    },
    "value": "သုံးဆယ်တစ်",
-   "number": "31"
+   "number": "31",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "my"
    },
    "value": "တစ်ရာ့ဆယ့်ခုနှစ်",
-   "number": "117"
+   "number": "117",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ne"
    },
    "value": "छत्तिस",
-   "number": "36"
+   "number": "36",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ne"
    },
    "value": "एकहत्तरौँ",
-   "number": "71"
+   "number": "71",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ne"
    },
    "value": "सन्ताउन्नौँ",
-   "number": "57"
+   "number": "57",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ne"
    },
    "value": "चौहत्तरौँ",
-   "number": "74"
+   "number": "74",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nl"
    },
    "value": "twaalf­duizend­drie­honderd­vijf­en­veertig",
-   "number": "12345"
+   "number": "12345",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nl"
    },
    "value": "negen­en­veertig",
-   "number": "49"
+   "number": "49",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nl"
    },
    "value": "een­en­vijftigste",
-   "number": "51"
+   "number": "51",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nl"
    },
    "value": "twee­ën­vijftig",
-   "number": "52"
+   "number": "52",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nn"
    },
    "value": "førti­to",
-   "number": "42"
+   "number": "42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nn"
    },
    "value": "førti",
-   "number": "40"
+   "number": "40",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nn"
    },
    "value": "sytten",
-   "number": "17"
+   "number": "17",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "nn"
    },
    "value": "eitt hundre og åtte",
-   "number": "108"
+   "number": "108",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "no"
    },
    "value": "sytti­sjuende",
-   "number": "77"
+   "number": "77",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "no"
    },
    "value": "én million to hundre og tretti­fire tusen fem hundre og seksti­sju",
-   "number": "1234567"
+   "number": "1234567",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "no"
    },
    "value": "femti­andre",
-   "number": "52"
+   "number": "52",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "no"
    },
    "value": "minus ett",
-   "number": "-1"
+   "number": "-1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pl"
    },
    "value": "szesdziesiątych szóstych",
-   "number": "66"
+   "number": "66",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pl"
    },
    "value": "piętdziesiątą dziewiątą",
-   "number": "59"
+   "number": "59",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pl"
    },
    "value": "dwoma tysiącami jeden",
-   "number": "2001"
+   "number": "2001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pl"
    },
    "value": "sto szesnastych",
-   "number": "116"
+   "number": "116",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt"
    },
    "value": "duas mil e vinte e quatro",
-   "number": "2024"
+   "number": "2024",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt"
    },
    "value": "trigésima quarta",
-   "number": "34"
+   "number": "34",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt"
    },
    "value": "quadragésimo terceiro",
-   "number": "43"
+   "number": "43",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt"
    },
    "value": "oitenta e duas",
-   "number": "82"
+   "number": "82",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt-PT"
    },
    "value": "centésima décima nona",
-   "number": "119"
+   "number": "119",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt-PT"
    },
    "value": "milésima centésima",
-   "number": "1100"
+   "number": "1100",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt-PT"
    },
    "value": "doze",
-   "number": "12"
+   "number": "12",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "pt-PT"
    },
    "value": "trinta e oito",
-   "number": "38"
+   "number": "38",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "qu"
    },
    "value": "tawa chunka pusaq-ni-yuq-ñiqin",
-   "number": "48"
+   "number": "48",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "qu"
    },
    "value": "huk pachak iskay chunka kinsa-yuq",
-   "number": "123"
+   "number": "123",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "qu"
    },
    "value": "huk pachak tawa-ñiqin",
-   "number": "104"
+   "number": "104",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "qu"
    },
    "value": "tawa chunka suqta-yuq-ñiqin",
-   "number": "46"
+   "number": "46",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ro"
    },
    "value": "una sută una mii",
-   "number": "101000"
+   "number": "101000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ro"
    },
    "value": "-7,8",
-   "number": "-7.8"
+   "number": "-7.8",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ro"
    },
    "value": "șasezeci",
-   "number": "60"
+   "number": "60",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ro"
    },
    "value": "minus patruzeci și două",
-   "number": "-42"
+   "number": "-42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ru"
    },
    "value": "девяноста одних",
-   "number": "91"
+   "number": "91",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ru"
    },
    "value": "восемьдесят седьмыми",
-   "number": "87"
+   "number": "87",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ru"
    },
    "value": "двенадцать тысяч триста сорок пятый",
-   "number": "12345"
+   "number": "12345",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ru"
    },
    "value": "двадцать седьмую",
-   "number": "27"
+   "number": "27",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "se"
    },
    "value": "guokte­logi­okta­duhát",
-   "number": "21000"
+   "number": "21000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "se"
    },
    "value": "golbma­logi­njeallje",
-   "number": "34"
+   "number": "34",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "se"
    },
    "value": "okta­čuođi­guokte­logi­golbma",
-   "number": "123"
+   "number": "123",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "se"
    },
    "value": "golbma­logi­vihtta",
-   "number": "35"
+   "number": "35",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sk"
    },
    "value": "osemdesiat­jeden",
-   "number": "81"
+   "number": "81",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sk"
    },
    "value": "3,1",
-   "number": "3.1"
+   "number": "3.1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sk"
    },
    "value": "jedna­sto šesť",
-   "number": "106"
+   "number": "106",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sk"
    },
    "value": "jedna tisíc jedno",
-   "number": "1001"
+   "number": "1001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sl"
    },
    "value": "osemdeset sedem",
-   "number": "87"
+   "number": "87",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sl"
    },
    "value": "petdeset dve",
-   "number": "52"
+   "number": "52",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sl"
    },
    "value": "sto petnajst",
-   "number": "115"
+   "number": "115",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sl"
    },
    "value": "sto dvaset dva",
-   "number": "122"
+   "number": "122",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sq"
    },
    "value": "dymbëdhjetë presje pesë",
-   "number": "12.5"
+   "number": "12.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sq"
    },
    "value": "shtatëmbëdhjetë",
-   "number": "17"
+   "number": "17",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sq"
    },
    "value": "minus dyzet e dy",
-   "number": "-42"
+   "number": "-42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sq"
    },
    "value": "nëntëdhjetë e nëntë",
-   "number": "99"
+   "number": "99",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr"
    },
    "value": "шеснаести",
-   "number": "16"
+   "number": "16",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr"
    },
    "value": "педесет и шест",
-   "number": "56"
+   "number": "56",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr"
    },
    "value": "0",
-   "number": "0"
+   "number": "0",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr"
    },
    "value": "педесет и једно",
-   "number": "51"
+   "number": "51",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr-Latn"
    },
    "value": "pedeset i jedna",
-   "number": "51"
+   "number": "51",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr-Latn"
    },
    "value": "jedna hiljadu",
-   "number": "1000"
+   "number": "1000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr-Latn"
    },
    "value": "pedeset i osam",
-   "number": "58"
+   "number": "58",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sr-Latn"
    },
    "value": "devedeset i dva",
-   "number": "92"
+   "number": "92",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "su"
    },
    "value": "saratus sabelas",
-   "number": "111"
+   "number": "111",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "su"
    },
    "value": "katilu puluh lima",
-   "number": "35"
+   "number": "35",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "su"
    },
    "value": "dalapan puluh dua",
-   "number": "82"
+   "number": "82",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "su"
    },
    "value": "saratus salapan",
-   "number": "109"
+   "number": "109",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sv"
    },
    "value": "tjugo­en",
-   "number": "21"
+   "number": "21",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sv"
    },
    "value": "femtio­ett",
-   "number": "51"
+   "number": "51",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sv"
    },
    "value": "en",
-   "number": "1"
+   "number": "1",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sv"
    },
    "value": "femtio­åtta",
-   "number": "58"
+   "number": "58",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sw"
    },
    "value": "wa sabini na tatu",
-   "number": "73"
+   "number": "73",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sw"
    },
    "value": "wa mia moja na tisa",
-   "number": "109"
+   "number": "109",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sw"
    },
    "value": "tisini na tisa",
-   "number": "99"
+   "number": "99",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "sw"
    },
    "value": "wa thelathini na moja",
-   "number": "31"
+   "number": "31",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ta"
    },
    "value": "அறுபது ஐந்து",
-   "number": "65"
+   "number": "65",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ta"
    },
    "value": "எண்பது",
-   "number": "80"
+   "number": "80",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ta"
    },
    "value": "26ாவது",
-   "number": "26"
+   "number": "26",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "ta"
    },
    "value": "ஐம்பது ஏழு",
-   "number": "57"
+   "number": "57",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "th"
    },
    "value": "ยี่​สิบ​เอ็ด",
-   "number": "21"
+   "number": "21",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "th"
    },
    "value": "หนึ่ง​ร้อย​ยี่​สิบ​สี่",
-   "number": "124"
+   "number": "124",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "th"
    },
    "value": "หนึ่ง​พัน​เก้า​ร้อย​เก้า​สิบ​เก้า",
-   "number": "1999"
+   "number": "1999",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "th"
    },
    "value": "แปด",
-   "number": "8"
+   "number": "8",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "tr"
    },
    "value": "yetmiş birinci",
-   "number": "71"
+   "number": "71",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "tr"
    },
    "value": "doksan bir",
-   "number": "91"
+   "number": "91",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "tr"
    },
    "value": "doksanıncı",
-   "number": "90"
+   "number": "90",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "tr"
    },
    "value": "yüz on sekiz",
-   "number": "118"
+   "number": "118",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "uk"
    },
    "value": "один мільйон",
-   "number": "1000000"
+   "number": "1000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "uk"
    },
    "value": "сорок",
-   "number": "40"
+   "number": "40",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "uk"
    },
    "value": "пʼятдесят пʼять",
-   "number": "55"
+   "number": "55",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "uk"
    },
    "value": "двісті один",
-   "number": "201"
+   "number": "201",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vec"
    },
    "value": "manca cuarant­adù",
-   "number": "-42"
+   "number": "-42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vec"
    },
    "value": "­dódeze",
-   "number": "12"
+   "number": "12",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vec"
    },
    "value": "sesanta­duèzemo",
-   "number": "62"
+   "number": "62",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vec"
    },
    "value": "0",
-   "number": "0"
+   "number": "0",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vi"
    },
    "value": "thứ bảy mươi hai",
-   "number": "72"
+   "number": "72",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vi"
    },
    "value": "chín mươi bảy",
-   "number": "97"
+   "number": "97",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vi"
    },
    "value": "tám mươi",
-   "number": "80"
+   "number": "80",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "vi"
    },
    "value": "thứ mười nghìn không trăm lẻ một",
-   "number": "10001"
+   "number": "10001",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue"
    },
    "value": "負肆拾貳",
-   "number": "-42"
+   "number": "-42",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue"
    },
    "value": "第一百一十三",
-   "number": "113"
+   "number": "113",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue"
    },
    "value": "捌拾陸",
-   "number": "86"
+   "number": "86",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue"
    },
    "value": "七十四",
-   "number": "74"
+   "number": "74",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue-Hans"
    },
    "value": "十七",
-   "number": "17"
+   "number": "17",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue-Hans"
    },
    "value": "第一百一十六",
-   "number": "116"
+   "number": "116",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue-Hans"
    },
    "value": "第四十六",
-   "number": "46"
+   "number": "46",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "yue-Hans"
    },
    "value": "肆拾叁",
-   "number": "43"
+   "number": "43",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh"
    },
    "value": "第一百一十九",
-   "number": "119"
+   "number": "119",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh"
    },
    "value": "第二十二",
-   "number": "22"
+   "number": "22",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh"
    },
    "value": "第二十六",
-   "number": "26"
+   "number": "26",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh"
    },
    "value": "卌八",
-   "number": "48"
+   "number": "48",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh-Hant"
    },
    "value": "拾伍",
-   "number": "15"
+   "number": "15",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh-Hant"
    },
    "value": "兩萬一千",
-   "number": "21000"
+   "number": "21000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh-Hant"
    },
    "value": "壹兆",
-   "number": "1000000000000"
+   "number": "1000000000000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh-Hant"
    },
    "value": "陸拾貳",
-   "number": "62"
+   "number": "62",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2444,7 +2792,8 @@
     "rule_set": "spellout-cardinal"
    },
    "value": "one thousand two hundred thirty-four",
-   "number": "1234"
+   "number": "1234",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2452,7 +2801,8 @@
     "rule_set": "spellout-cardinal"
    },
    "value": "minus three point two five",
-   "number": "-3.25"
+   "number": "-3.25",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2460,7 +2810,8 @@
     "rule_set": "spellout-ordinal"
    },
    "value": "twenty-first",
-   "number": "21"
+   "number": "21",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2468,7 +2819,8 @@
     "rule_set": "spellout-numbering-year"
    },
    "value": "nineteen oh-five",
-   "number": "1905"
+   "number": "1905",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2476,7 +2828,8 @@
     "rule_set": "digits-ordinal"
    },
    "value": "23rd",
-   "number": "23"
+   "number": "23",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2484,7 +2837,8 @@
     "rule_set": "roman-upper"
    },
    "value": "MCMXCIX",
-   "number": "1999"
+   "number": "1999",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
@@ -2492,42 +2846,48 @@
     "rule_set": "spellout-cardinal-feminine"
    },
    "value": "одна целая пять десятых",
-   "number": "1.5"
+   "number": "1.5",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "zh-TW"
    },
    "value": "一萬零八十六",
-   "number": "10086"
+   "number": "10086",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "one thousand one hundred and",
-   "problem": "not_recognized"
+   "problem": "not_recognized",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "One",
-   "problem": "not_recognized"
+   "problem": "not_recognized",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "",
-   "problem": "not_recognized"
+   "problem": "not_recognized",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
     "locale": "en"
    },
    "value": "forty-two ",
-   "problem": "not_recognized"
+   "problem": "not_recognized",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
@@ -2535,14 +2895,16 @@
     "rule_set": "spellout-cardinal-feminine"
    },
    "value": "one",
-   "problem": "unknown_rule_set"
+   "problem": "unknown_rule_set",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   },
   {
    "params": {
     "locale": "tg"
    },
    "value": "one",
-   "problem": "unsupported_locale"
+   "problem": "unsupported_locale",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   }
  ]
 }

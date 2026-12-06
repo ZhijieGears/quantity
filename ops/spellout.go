@@ -13,52 +13,20 @@ import (
 
 var ruleFileNames = []string{"spellout", "ordinal", "numbering"}
 
-// SpellPack is one package of the spellout table (data.spelloutPackage): spellout-common, or the
-// spellout-lang-<language> of one language with the locales it falls back to.
-type SpellPack struct {
-	p       *datapack.Pack
-	rules   map[string]int
-	plurals map[string][2]int
-	symbols map[string]int
-	parents map[string]string
-	scripts map[string]string
+// SpelloutKey is the key of a row of the spellout package (data.spelloutPackage): rules and plural rows are named
+// within their locale (rules/en/spellout, plural/en/ordinal); a locale has one row of symbols, parent and likely
+// subtags (symbols/en, parent/nb, likely/zh-TW).
+func SpelloutKey(kind, locale, name string) string {
+	if kind == "rules" || kind == "plural" {
+		return kind + "/" + locale + "/" + name
+	}
+	return kind + "/" + locale
 }
 
-func NewSpellPack(p *datapack.Pack) *SpellPack {
-	s := &SpellPack{
-		p: p, rules: map[string]int{}, plurals: map[string][2]int{}, symbols: map[string]int{},
-		parents: map[string]string{}, scripts: map[string]string{},
-	}
-	for r := range p.Rows() {
-		locale, name := p.Value(r, "locale"), p.Value(r, "name")
-		switch p.Value(r, "kind") {
-		case "rules":
-			s.rules[locale+"/"+name] = r
-		case "plural":
-			rows := s.plurals[locale]
-			if name == "ordinal" {
-				rows[1] = r + 1
-			} else {
-				rows[0] = r + 1
-			}
-			s.plurals[locale] = rows
-		case "symbols":
-			s.symbols[locale] = r
-		case "parent":
-			s.parents[locale] = name
-		case "likely":
-			s.scripts[locale] = name
-		}
-	}
-	return s
-}
-
-// Spellout reads a tag's locales from the package of its language, given by lang (nil without a package for that
-// language, datapack.ErrMissing when it is not installed), and root from common (launchpad docs/platform/gears.md
-// section 3.3).
+// Spellout reads the spellout package where it is mapped (launchpad docs/platform/gears.md section 3.3), finding each
+// row by its key, and compiles a locale's rule files, plural rules and number symbols when a request first names it.
 type Spellout struct {
-	common *SpellPack
-	lang   func(language string) (*SpellPack, error)
+	p *datapack.Pack
 
 	mu           sync.Mutex
 	files        map[string]*ruleFile
@@ -69,11 +37,29 @@ type Spellout struct {
 
 const localeCacheSize = 4096
 
-func NewSpellout(common *SpellPack, lang func(language string) (*SpellPack, error)) *Spellout {
+func NewSpellout(p *datapack.Pack) *Spellout {
 	return &Spellout{
-		common: common, lang: lang, files: map[string]*ruleFile{}, pluralRules: map[string]*pluralRules{},
+		p: p, files: map[string]*ruleFile{}, pluralRules: map[string]*pluralRules{},
 		numberSymbol: map[string]*numberSymbols{}, locales: map[string]spellLocale{},
 	}
+}
+
+// row finds the row of a key: the keys are unique (datapack.Build rejects overlapping periods of one key).
+func (s *Spellout) row(key string) (int, bool) {
+	var buf [1]int
+	rows := s.p.Find("key", key, buf[:0])
+	if len(rows) == 0 {
+		return 0, false
+	}
+	return rows[0], true
+}
+
+func (s *Spellout) name(key string) string {
+	r, ok := s.row(key)
+	if !ok {
+		return ""
+	}
+	return s.p.Value(r, "name")
 }
 
 func ParsePlurals(text string) error {
@@ -99,13 +85,13 @@ func ParseSymbols(text string) error {
 	return err
 }
 
-func (s *Spellout) symbolsOf(p *SpellPack, locale string) (*numberSymbols, error) {
+func (s *Spellout) symbolsOf(locale string, row int) (*numberSymbols, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if sym, ok := s.numberSymbol[locale]; ok {
 		return sym, nil
 	}
-	sym, err := parseSymbols(p.p.Value(p.symbols[locale], "text"))
+	sym, err := parseSymbols(s.p.Value(row, "text"))
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", locale, err)
 	}
@@ -113,22 +99,23 @@ func (s *Spellout) symbolsOf(p *SpellPack, locale string) (*numberSymbols, error
 	return sym, nil
 }
 
-func (s *Spellout) pluralsOf(pack *SpellPack, locale string) (*pluralRules, error) {
+func (s *Spellout) pluralsOf(locale string) (*pluralRules, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if p, ok := s.pluralRules[locale]; ok {
 		return p, nil
 	}
 	p := &pluralRules{}
-	for i, row := range pack.plurals[locale] {
-		if row == 0 {
+	for _, kind := range []string{"cardinal", "ordinal"} {
+		row, ok := s.row(SpelloutKey("plural", locale, kind))
+		if !ok {
 			continue
 		}
-		rules, err := parsePluralRules(pack.p.Value(row-1, "text"))
+		rules, err := parsePluralRules(s.p.Value(row, "text"))
 		if err != nil {
 			return nil, fmt.Errorf("plural rules of %s: %w", locale, err)
 		}
-		if i == 1 {
+		if kind == "ordinal" {
 			p.ordinal = rules
 		} else {
 			p.cardinal = rules
@@ -159,17 +146,12 @@ func language(tag string) string {
 
 // chain gives the locales to look in for a BCP 47 tag, most specific first, ending with root: the script is added
 // from the likely subtags when it is not the language's default (zh-TW is zh-Hant-TW), then the parent locales of
-// CLDR, else the tag without its last subtag (UTS #35 part 1 section 4.1). The likely subtags and parents are in the
-// package of the tag's language (nil without one).
-func chain(tag string, p *SpellPack) []string {
+// CLDR, else the tag without its last subtag (UTS #35 part 1 section 4.1).
+func (s *Spellout) chain(tag string) []string {
 	parts := strings.FieldsFunc(tag, func(r rune) bool { return r == '-' || r == '_' })
 	lang := language(tag)
 	if lang == "" || len(parts) == 0 {
 		return nil
-	}
-	var scripts, parents map[string]string
-	if p != nil {
-		scripts, parents = p.scripts, p.parents
 	}
 	script, region := "", ""
 	rest := parts[1:]
@@ -181,9 +163,9 @@ func chain(tag string, p *SpellPack) []string {
 		region = strings.ToUpper(rest[0])
 	}
 	if script == "" && region != "" {
-		script = scripts[lang+"-"+region]
+		script = s.name(SpelloutKey("likely", lang+"-"+region, ""))
 	}
-	if script == scripts[lang] {
+	if script == s.name(SpelloutKey("likely", lang, "")) {
 		script = ""
 	}
 	id := lang
@@ -195,8 +177,8 @@ func chain(tag string, p *SpellPack) []string {
 	var out []string
 	for id != "" && len(out) < 8 {
 		out = append(out, id)
-		switch p, ok := parents[id]; {
-		case ok:
+		switch p := s.name(SpelloutKey("parent", id, "")); {
+		case p != "":
 			id = p
 		case strings.Contains(id, "-"):
 			id = id[:strings.LastIndexByte(id, '-')]
@@ -209,50 +191,25 @@ func chain(tag string, p *SpellPack) []string {
 	return out
 }
 
-type located struct {
-	locale string
-	p      *SpellPack
-}
-
-// locate pairs each locale of the chain with its package: root with common, the others with the package of the
-// tag's language (launchpad docs/platform/gears.md section 3.3).
-func (s *Spellout) locate(chain []string, lang *SpellPack) []located {
-	out := make([]located, 0, len(chain))
-	for _, l := range chain {
-		switch {
-		case l == "root":
-			out = append(out, located{l, s.common})
-		case lang != nil:
-			out = append(out, located{l, lang})
-		}
-	}
-	return out
-}
-
-func (s *Spellout) compiled(k ruleKey) (*ruleFile, error) {
-	key := k.key
+func (s *Spellout) compiled(key string) (*ruleFile, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if f, ok := s.files[key]; ok {
 		return f, nil
 	}
-	f, err := parseRuleFile(k.p.p.Value(k.p.rules[key], "text"))
+	row, _ := s.row(key)
+	f, err := parseRuleFile(s.p.Value(row, "text"))
 	if err != nil {
-		return nil, fmt.Errorf("rules %s: %w", key, err)
+		return nil, fmt.Errorf("%s: %w", key, err)
 	}
 	s.files[key] = f
 	return f, nil
 }
 
-type ruleKey struct {
-	key string
-	p   *SpellPack
-}
-
 type spellLocale struct {
 	env  *env
 	data string
-	keys []ruleKey
+	keys []string
 }
 
 func (s *Spellout) locale(tag string) (spellLocale, error) {
@@ -275,18 +232,11 @@ func (s *Spellout) locale(tag string) (spellLocale, error) {
 }
 
 func (s *Spellout) resolve(tag string) (spellLocale, error) {
-	var lang *SpellPack
-	if l := language(tag); l != "" {
-		var err error
-		if lang, err = s.lang(l); err != nil {
-			return spellLocale{}, err
-		}
-	}
-	chain := s.locate(chain(tag, lang), lang)
+	chain := s.chain(tag)
 	e := &env{sym: latinSymbols}
-	for _, c := range chain {
-		if _, ok := c.p.symbols[c.locale]; ok {
-			sym, err := s.symbolsOf(c.p, c.locale)
+	for _, locale := range chain {
+		if row, ok := s.row(SpelloutKey("symbols", locale, "")); ok {
+			sym, err := s.symbolsOf(locale, row)
 			if err != nil {
 				return spellLocale{}, err
 			}
@@ -294,9 +244,11 @@ func (s *Spellout) resolve(tag string) (spellLocale, error) {
 			break
 		}
 	}
-	for _, c := range chain {
-		if _, ok := c.p.plurals[c.locale]; ok {
-			p, err := s.pluralsOf(c.p, c.locale)
+	for _, locale := range chain {
+		_, cardinal := s.row(SpelloutKey("plural", locale, "cardinal"))
+		_, ordinal := s.row(SpelloutKey("plural", locale, "ordinal"))
+		if cardinal || ordinal {
+			p, err := s.pluralsOf(locale)
 			if err != nil {
 				return spellLocale{}, err
 			}
@@ -306,18 +258,18 @@ func (s *Spellout) resolve(tag string) (spellLocale, error) {
 	}
 	l := spellLocale{env: e}
 	for _, name := range ruleFileNames {
-		for _, c := range chain {
-			key := c.locale + "/" + name
-			if _, ok := c.p.rules[key]; !ok {
+		for _, locale := range chain {
+			key := SpelloutKey("rules", locale, name)
+			if _, ok := s.row(key); !ok {
 				continue
 			}
 			if name == "spellout" {
-				if c.locale == "root" {
+				if locale == "root" {
 					break
 				}
-				l.data = c.locale
+				l.data = locale
 			}
-			l.keys = append(l.keys, ruleKey{key, c.p})
+			l.keys = append(l.keys, key)
 			break
 		}
 	}

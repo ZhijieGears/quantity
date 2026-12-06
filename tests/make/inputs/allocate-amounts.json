@@ -1,0 +1,509 @@
+{
+ "operation": "allocateAmounts",
+ "note": "Expected results from tests/make, by the methods the contract defines.",
+ "cases": [
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 2
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 2
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_largest",
+    "places": 2
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "1.00",
+    "weights": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 2
+   },
+   "value": {
+    "total": "1.00",
+    "weights": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 2
+   },
+   "value": {
+    "total": "1.00",
+    "weights": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_largest",
+    "places": 2
+   },
+   "value": {
+    "total": "1.00",
+    "weights": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 0
+   },
+   "value": {
+    "total": "10",
+    "weights": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 0
+   },
+   "value": {
+    "total": "10",
+    "weights": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 0
+   },
+   "value": {
+    "total": "10",
+    "weights": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_largest",
+    "places": 0
+   },
+   "value": {
+    "total": "10",
+    "weights": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 0
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 0
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 0
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_largest",
+    "places": 0
+   },
+   "value": {
+    "total": "100",
+    "weights": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 0
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "0.3",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 0
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "0.3",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 0
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "0.3",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_largest",
+    "places": 0
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "0.3",
+     "0.3",
+     "0.4"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 2
+   },
+   "value": {
+    "total": "0.03",
+    "weights": [
+     "0",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 2
+   },
+   "value": {
+    "total": "0.03",
+    "weights": [
+     "1",
+     "1",
+     "0"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "-100",
+    "weights": [
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 2
+   },
+   "value": {
+    "total": "0.03",
+    "weights": [
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 2,
+    "mode": "down"
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "1",
+     "1",
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": -2
+   },
+   "value": {
+    "total": "1000",
+    "weights": [
+     "1",
+     "2"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "100.00",
+    "weights": [
+     "33.5",
+     "66.5"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "1.000",
+    "weights": [
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "1.005",
+    "weights": [
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "largest_remainder",
+    "places": 2
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "-1",
+     "2"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "to_last",
+    "places": 2
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "0",
+     "0"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 2
+   },
+   "value": {
+    "total": "x",
+    "weights": [
+     "1"
+    ]
+   }
+  },
+  {
+   "source": "reference",
+   "params": {
+    "method": "in_order",
+    "places": 2
+   },
+   "value": {
+    "total": "1",
+    "weights": [
+     "1",
+     "1e2000"
+    ]
+   }
+  }
+ ]
+}

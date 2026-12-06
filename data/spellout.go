@@ -7,13 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"maps"
 	"os"
 	"path"
-	"slices"
 	"sort"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -22,13 +19,13 @@ import (
 	"github.com/ZhijieGears/quantity/ops"
 )
 
-// spelloutPackage is split by language (launchpad docs/platform/gears.md section 3.3): spellout-lang-<language>
-// holds the rule files, plural rules and number symbols of the locales of one language, with the likely subtags and
-// parent locales that resolve its tags, and the rows of the locales of other languages its locales fall back to
-// (CLDR 48.0.0 parentLocales: nb and nn to no, hi-Latn to en-IN); spellout-common holds root, where every locale
-// ends (UTS #35 part 1 section 4.1).
+// spelloutPackage is one package under 8 MB, read where it is mapped (launchpad docs/platform/gears.md section 3.3):
+// the rule files, plural rules and number symbols of every locale, with the likely subtags and parent locales that
+// resolve a tag, each row found by its key (SpelloutKey).
 var spelloutPackage = build.Recipe{
-	Snapshot: true,
+	License:     "Unicode-3.0",
+	Attribution: cldrAttribution,
+	Snapshot:    true,
 	Sources: func(time.Time) map[string]string {
 		base := "https://registry.npmjs.org/"
 		return map[string]string{
@@ -37,142 +34,20 @@ var spelloutPackage = build.Recipe{
 			"cldr-numbers-full.tgz": base + "cldr-numbers-full/-/cldr-numbers-full-" + cldrJSONVersion + ".tgz",
 		}
 	},
-	Units: spelloutUnits(),
-	Unit: func(unit string) build.Package {
-		return build.Package{License: "Unicode-3.0", Attribution: cldrAttribution, Build: func(sources *os.Root, recorded []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-			split, err := spelloutRows(sources, recorded)
-			if err != nil {
-				return datapack.Meta{}, nil, err
-			}
-			return datapack.Meta{Columns: spelloutColumns}, split[unit], nil
-		}}
+	Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+		rows, err := buildSpellout(sources)
+		if err != nil {
+			return datapack.Meta{}, nil, err
+		}
+		for _, r := range rows {
+			r.Values["key"] = ops.SpelloutKey(r.Values["kind"], r.Values["locale"], r.Values["name"])
+		}
+		sort.Slice(rows, func(i, j int) bool { return rows[i].Values["key"] < rows[j].Values["key"] })
+		return datapack.Meta{Columns: spelloutColumns, Keys: map[string][]string{"key": {"key"}}}, rows, nil
 	},
 }
 
-func spelloutUnits() []string {
-	out := []string{datapack.CommonUnit}
-	for _, l := range spelloutLanguages {
-		out = append(out, datapack.LangUnit+l)
-	}
-	return out
-}
-
-// spelloutRows reads the cldr-json 48.0.0 archives once for all the units of a build.
-var spelloutRows = func() func(*os.Root, []datapack.Source) (map[string][]datapack.Row, error) {
-	var mu sync.Mutex
-	built := map[string]map[string][]datapack.Row{}
-	return func(sources *os.Root, recorded []datapack.Source) (map[string][]datapack.Row, error) {
-		mu.Lock()
-		defer mu.Unlock()
-		key := sources.Name()
-		for _, r := range recorded {
-			key += " " + r.SHA256
-		}
-		if s, ok := built[key]; ok {
-			return s, nil
-		}
-		rows, err := buildSpellout(sources)
-		if err != nil {
-			return nil, err
-		}
-		s, err := splitSpellout(rows)
-		if err != nil {
-			return nil, err
-		}
-		built[key] = s
-		return s, nil
-	}
-}()
-
-// splitSpellout puts each row in the unit of its locale's language and copies the rows a unit's locales fall back to
-// in other languages, following the parents as ops.Spellout does: parentLocales, else the locale less its last
-// subtag, down to root (UTS #35 part 1 section 4.1). Likely subtags go to the language they start with.
-func splitSpellout(rows []datapack.Row) (map[string][]datapack.Row, error) {
-	language := func(locale string) string { return strings.ToLower(strings.Split(locale, "-")[0]) }
-	locales := map[string][]datapack.Row{}
-	parents := map[string]datapack.Row{}
-	likely := map[string][]datapack.Row{}
-	for _, r := range rows {
-		switch locale := r.Values["locale"]; r.Values["kind"] {
-		case "likely":
-			likely[language(locale)] = append(likely[language(locale)], r)
-		case "parent":
-			parents[locale] = r
-		default:
-			locales[locale] = append(locales[locale], r)
-		}
-	}
-	parent := func(l string) string {
-		if p, ok := parents[l]; ok {
-			return p.Values["name"]
-		}
-		if k := strings.LastIndexByte(l, '-'); k >= 0 {
-			return l[:k]
-		}
-		return "root"
-	}
-	byLanguage := map[string]map[string]bool{}
-	add := func(lang, locale string) {
-		if byLanguage[lang] == nil {
-			byLanguage[lang] = map[string]bool{}
-		}
-		byLanguage[lang][locale] = true
-	}
-	for l := range locales {
-		if l != "root" {
-			add(language(l), l)
-		}
-	}
-	for l := range parents {
-		add(language(l), l)
-	}
-	sortSpellout(locales["root"])
-	out := map[string][]datapack.Row{datapack.CommonUnit: locales["root"]}
-	want := map[string]bool{}
-	for _, l := range spelloutLanguages {
-		want[l] = true
-	}
-	for lang, starts := range byLanguage {
-		if !want[lang] {
-			return nil, fmt.Errorf("CLDR %s has language %s, which spelloutLanguages does not list", cldrJSONVersion, lang)
-		}
-		delete(want, lang)
-		reached := map[string]bool{}
-		for start := range starts {
-			for l := start; l != "root" && !reached[l]; l = parent(l) {
-				reached[l] = true
-			}
-		}
-		unit := slices.Clone(likely[lang])
-		for _, l := range slices.Sorted(maps.Keys(reached)) {
-			unit = append(unit, locales[l]...)
-			if p, ok := parents[l]; ok {
-				unit = append(unit, p)
-			}
-		}
-		sortSpellout(unit)
-		out[datapack.LangUnit+lang] = unit
-	}
-	if len(want) > 0 {
-		return nil, fmt.Errorf("spelloutLanguages lists %v, which CLDR %s has no data for", slices.Sorted(maps.Keys(want)), cldrJSONVersion)
-	}
-	return out, nil
-}
-
-func sortSpellout(rows []datapack.Row) {
-	sort.Slice(rows, func(i, j int) bool {
-		a, b := rows[i].Values, rows[j].Values
-		if a["kind"] != b["kind"] {
-			return a["kind"] < b["kind"]
-		}
-		if a["locale"] != b["locale"] {
-			return a["locale"] < b["locale"]
-		}
-		return a["name"] < b["name"]
-	})
-}
-
-var spelloutColumns = []string{"kind", "locale", "name", "text"}
+var spelloutColumns = []string{"key", "kind", "locale", "name", "text"}
 
 func tgzFiles(sources *os.Root, file string, want func(string) bool) (map[string][]byte, error) {
 	f, err := sources.Open(file)

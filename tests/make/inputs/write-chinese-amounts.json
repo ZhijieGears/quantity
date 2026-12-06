@@ -1,0 +1,130 @@
+{
+ "operation": "writeChineseAmounts",
+ "note": "Expected results from tests/make; the examples of rule 2 (5) and 2 (6) of the PBOC rules are checked.",
+ "cases": [
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "1409.50",
+   "check": {
+    "text": "人民币壹仟肆佰零玖元伍角"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "6007.14",
+   "check": {
+    "text": "人民币陆仟零柒元壹角肆分"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "1680.32",
+   "check": {
+    "text": "人民币壹仟陆佰捌拾元零叁角贰分"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "107000.53",
+   "check": {
+    "text": "人民币壹拾万柒仟元零伍角叁分"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "16409.02",
+   "check": {
+    "text": "人民币壹万陆仟肆佰零玖元零贰分"
+   }
+  },
+  {
+   "source": "https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html",
+   "value": "325.04",
+   "check": {
+    "text": "人民币叁佰贰拾伍元零肆分"
+   }
+  },
+  {
+   "source": "reference",
+   "value": "10"
+  },
+  {
+   "source": "reference",
+   "value": "0"
+  },
+  {
+   "source": "reference",
+   "value": "0.05"
+  },
+  {
+   "source": "reference",
+   "value": "0.50"
+  },
+  {
+   "source": "reference",
+   "value": "100500"
+  },
+  {
+   "source": "reference",
+   "value": "100000000"
+  },
+  {
+   "source": "reference",
+   "value": "100000500"
+  },
+  {
+   "source": "reference",
+   "value": "1000050000"
+  },
+  {
+   "source": "reference",
+   "value": "123456789012.34"
+  },
+  {
+   "source": "reference",
+   "value": "1234000000000000"
+  },
+  {
+   "source": "reference",
+   "value": "9999999999999999.99"
+  },
+  {
+   "source": "reference",
+   "value": "-12.5"
+  },
+  {
+   "source": "reference",
+   "value": "20.10"
+  },
+  {
+   "source": "reference",
+   "value": "1.5E2"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "prefix": ""
+   },
+   "value": "1409.50"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "prefix": "港币"
+   },
+   "value": "8"
+  },
+  {
+   "source": "reference",
+   "value": "1.005"
+  },
+  {
+   "source": "reference",
+   "value": "10000000000000000"
+  },
+  {
+   "source": "reference",
+   "value": "abc"
+  }
+ ]
+}

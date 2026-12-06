@@ -1,0 +1,162 @@
+{
+ "operation": "calculateQuantities",
+ "note": "Expected results from tests/make, with the units of convertUnits.",
+ "cases": [
+  {
+   "source": "reference",
+   "params": {
+    "to": "inch"
+   },
+   "value": "3 foot + 2 inch"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "value": "60 kilometer / 1.5 hour"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kilogram"
+   },
+   "value": "2 jin-cn * 3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "square-meter"
+   },
+   "value": "1 meter * 1 meter"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": "(1 mile - 1 kilometer) / 2"
+  },
+  {
+   "source": "reference",
+   "value": "100 / 3"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "fahrenheit"
+   },
+   "value": "-20 celsius"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "kelvin"
+   },
+   "value": "20 celsius + 1 kelvin"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": "1 meter + 1 second"
+  },
+  {
+   "source": "reference",
+   "value": "1 / 0"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "foot"
+   },
+   "value": "3 foot +"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "newton"
+   },
+   "value": "2 kilogram * 9.80665 meter-per-square-second"
+  },
+  {
+   "source": "reference",
+   "value": "1 meter"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": "10 xyz"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "foot"
+   },
+   "value": "1 acre / 1 foot"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "mile-per-gallon"
+   },
+   "value": "5 liter-per-100-kilometer"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "radian"
+   },
+   "value": "1 degree"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "jin-cn"
+   },
+   "value": "1.5E3 gram - 0.5 kilogram"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "centimeter"
+   },
+   "value": "-(2 meter - 5 meter)"
+  },
+  {
+   "source": "reference",
+   "value": "2 * (3 + 4)"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "parsec"
+   },
+   "value": "1 meter"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter"
+   },
+   "value": "((1 meter)"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "hectare"
+   },
+   "value": "1 mu-cn * 15"
+  },
+  {
+   "source": "reference",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "value": "1 beaufort"
+  }
+ ]
+}

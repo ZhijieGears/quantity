@@ -5,7 +5,6 @@ import (
 	_ "embed"
 	"errors"
 	"net/http"
-	"strings"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
@@ -57,46 +56,19 @@ func unit[T any](units *gearkit.Units, data *datapack.Set, name string, build fu
 	})
 }
 
-func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
-	g, _, err := New(dataDir, c)
-	if err != nil {
-		return nil, err
-	}
-	return Handler(g)
-}
-
-// New opens the Gear on a data directory; its load units (launchpad docs/platform/performance.md section 2) are the
-// data packages and what is read from them (the currency table, the units, the spellout rules of root and of each
-// language) and the tables of ops.LoadUnits.
+// New builds the Gear on the data installed in dataDir. Its load units (launchpad docs/platform/performance.md section
+// 2) are the data packages, read where they are mapped (the currency table, the units, the spellout rules), and the
+// tables of ops.LoadUnits; nothing is built at package initialization.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
 	data, err := units.Data(dataDir, Manifest)
 	if err != nil {
 		return nil, nil, err
 	}
-	m, err := datapack.ParseManifest(Manifest)
-	if err != nil {
-		return nil, nil, err
-	}
-	langs := map[string]func() (loaded[*ops.SpellPack], error){}
-	for _, d := range m.Data {
-		if l, ok := strings.CutPrefix(d.Name, datapack.LangPackage("spellout", "")); ok {
-			langs[l] = unit(units, data, d.Name, func(p *datapack.Pack) (*ops.SpellPack, error) { return ops.NewSpellPack(p), nil })
-		}
-	}
-	lang := func(l string) (*ops.SpellPack, error) {
-		load, ok := langs[l]
-		if !ok {
-			return nil, nil
-		}
-		return value(load)
-	}
 	g := &Gear{
 		currencies: unit(units, data, "iso4217", func(p *datapack.Pack) (*ops.Currencies, error) { return ops.NewCurrencies(p), nil }),
 		units:      unit(units, data, "units", ops.NewUnits),
-		spellout: unit(units, data, datapack.CommonPackage("spellout"), func(p *datapack.Pack) (*ops.Spellout, error) {
-			return ops.NewSpellout(ops.NewSpellPack(p), lang), nil
-		}),
+		spellout:   unit(units, data, "spellout", func(p *datapack.Pack) (*ops.Spellout, error) { return ops.NewSpellout(p), nil }),
 	}
 	for _, u := range ops.LoadUnits() {
 		gearkit.Unit(units, u.Name, func() (struct{}, error) {
@@ -108,6 +80,22 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 		return nil, nil, err
 	}
 	return g, units, nil
+}
+
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
+}
+
+func Handler(g *Gear) (http.Handler, error) {
+	return gen.NewServer(g,
+		gen.WithErrorHandler(gearkit.ErrorHandler),
+		gen.WithNotFound(gearkit.NotFound),
+		gen.WithMethodNotAllowed(gearkit.MethodNotAllowed),
+	)
 }
 
 func each[V, R any](values []V, f func(V) R) []R {
@@ -250,12 +238,4 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 		Type: "about:blank", Status: p.Status, Code: p.Code, Retryable: p.Retryable,
 		Detail: gen.NewOptString(p.Detail),
 	}}
-}
-
-func Handler(g *Gear) (http.Handler, error) {
-	return gen.NewServer(g,
-		gen.WithErrorHandler(gearkit.ErrorHandler),
-		gen.WithNotFound(gearkit.NotFound),
-		gen.WithMethodNotAllowed(gearkit.MethodNotAllowed),
-	)
 }

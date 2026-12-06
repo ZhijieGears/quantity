@@ -28,7 +28,8 @@
     "roman-upper",
     "tamil",
     "zz-default"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/cldr-json/tree/48.0.0"
   },
   {
    "value": "pt-AO",
@@ -57,7 +58,8 @@
     "roman-upper",
     "tamil",
     "zz-default"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/cldr-json/tree/48.0.0"
   },
   {
    "value": "zh-TW",
@@ -84,7 +86,8 @@
     "roman-upper",
     "tamil",
     "zz-default"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/cldr-json/tree/48.0.0"
   },
   {
    "value": "sr-ME",
@@ -111,7 +114,8 @@
     "roman-upper",
     "tamil",
     "zz-default"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/cldr-json/tree/48.0.0"
   },
   {
    "value": "es-MX",
@@ -146,15 +150,18 @@
     "roman-upper",
     "tamil",
     "zz-default"
-   ]
+   ],
+   "source": "https://github.com/unicode-org/cldr-json/tree/48.0.0"
   },
   {
    "value": "tg",
-   "problem": "unsupported_locale"
+   "problem": "unsupported_locale",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   },
   {
    "value": "!!",
-   "problem": "unsupported_locale"
+   "problem": "unsupported_locale",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
   }
  ]
 }
