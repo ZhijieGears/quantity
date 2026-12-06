@@ -148,7 +148,7 @@ func language(tag string) string {
 func (s *Spellout) chain(tag string) []string {
 	parts := strings.FieldsFunc(tag, func(r rune) bool { return r == '-' || r == '_' })
 	lang := language(tag)
-	if lang == "" || len(parts) == 0 {
+	if lang == "" {
 		return nil
 	}
 	script, region := "", ""
@@ -336,6 +336,9 @@ func spellOne(set *ruleSet, e *env, value string) gen.TextResult {
 		return textProblem(p)
 	}
 	t := textBuf{env: e}
+	// Up to 18 digits fit in an int64 (2^63 - 1 has 19), so they skip the exact rational below; the general path
+	// gives the same text for every integer, so moving either bound inward by one (exp > 0, digits < 18) changes
+	// nothing but the time.
 	if num.exp >= 0 && len(num.digits)+num.exp <= 18 {
 		var n int64
 		for _, c := range num.digits {
@@ -363,7 +366,7 @@ func spellOne(set *ruleSet, e *env, value string) gen.TextResult {
 		whole, ok := truncate(x)
 		// Without a -x rule the sign is carried by the integer part (truncRat, unlike ICU4J 78.3), which a number between -1 and 0
 		// does not have.
-		if !ok || x.Sign() < 0 && whole == 0 && set.nonNumerical[negativeIndex] == nil {
+		if !ok || num.neg && whole == 0 && set.nonNumerical[negativeIndex] == nil {
 			return textProblem(ProblemOutOfRange)
 		}
 		err = set.formatRat(x, &t, 0, 0)
@@ -416,21 +419,19 @@ func numberProblem(p gen.ValueProblem) gen.NumberResult {
 	return gen.NumberResult{Problem: gen.NewOptValueProblem(p)}
 }
 
+// readOne takes the first rule set that reads the whole text: ICU4J 78.3 RuleBasedNumberFormat.parse keeps the
+// longest match and the earlier set on a tie, and only a match of the whole text is a result here.
 func readOne(sets []*ruleSet, e *env, text string) gen.NumberResult {
-	best := parsed{v: ratZero}
-	for _, set := range sets {
-		if p := set.parse(text, math.MaxFloat64, 0, 0, e); p.n > best.n {
-			best = p
-		}
-		if best.n == len(text) {
-			break
-		}
-	}
-	if text == "" || best.n != len(text) {
+	if text == "" {
 		return numberProblem(ProblemNotRecognized)
 	}
-	n, _ := Precision{Mode: gen.RoundingModeHalfEven}.write(best.v)
-	return gen.NumberResult{Number: gen.NewOptString(n)}
+	for _, set := range sets {
+		if p := set.parse(text, math.MaxFloat64, 0, 0, e); p.n == len(text) {
+			n, _ := Precision{Mode: gen.RoundingModeHalfEven}.write(p.v)
+			return gen.NumberResult{Number: gen.NewOptString(n)}
+		}
+	}
+	return numberProblem(ProblemNotRecognized)
 }
 
 func (s *Spellout) Describe(tag string) (gen.SpelloutResult, error) {
