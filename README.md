@@ -35,7 +35,7 @@
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
-单位是 CLDR 48 的单位标识（UTS #35 第 6 部分）：`meter`、`fluid-ounce-imperial`、`kilometer-per-hour`、`square-foot`，带 SI 与二进制前缀、`square`/`cubic`/`powN` 与 `per`。CLDR 没有的传统单位用地区后缀：市制 `chi-cn`（1/3 米）、`cun-cn`、`zhang-cn`、`li-cn`、`mu-cn`（2000/3 平方米）、`qing-cn`、`jin-cn`（0.5 千克）、`liang-cn`、`qian-cn`、`dan-cn`、`sheng-cn`、`dou-cn`；香港 `jin-hk`、`liang-hk`、`dan-hk`、`chi-hk`、`cun-hk`；台湾 `jin-tw`、`liang-tw`、`ping-tw`、`jia-tw`；日本 `tsubo-jp`、`monme-jp`、`kan-jp`、`kin-jp`（尺、寸、間、里用 CLDR 的 `shaku-length`、`sun`、`ken`、`ri-jp`）；韩国 `pyeong-kr`；美制与英制 `hundredweight`、`hundredweight-imperial`、`ton-imperial`、`pennyweight`、`pound-troy`、`peck`、`gill-imperial`。每个的来源写在 [`ops/units_traditional.go`](ops/units_traditional.go)。CLDR 48 的两处错误在构建时改正：日本的尺（`shaku_to_m`，CLDR 是 4/121 米，按 1891 年《度量衡法》是 10/33 米）与金衡盎司（`ounce-troy`，CLDR 是舍入过的 31.10348 克，按 NIST Handbook 44 是 31.1034768 克）。
+单位是 CLDR 48 的单位标识（UTS #35 第 6 部分）：`meter`、`fluid-ounce-imperial`、`kilometer-per-hour`、`square-foot`，带 SI 与二进制前缀、`square`/`cubic`/`powN` 与 `per`。CLDR 没有的传统单位用地区后缀：市制 `chi-cn`（1/3 米）、`cun-cn`、`zhang-cn`、`li-cn`、`mu-cn`（2000/3 平方米）、`qing-cn`、`jin-cn`（0.5 千克）、`liang-cn`、`qian-cn`、`dan-cn`、`sheng-cn`、`dou-cn`；香港 `jin-hk`、`liang-hk`、`dan-hk`、`chi-hk`、`cun-hk`；台湾 `jin-tw`、`liang-tw`、`ping-tw`、`jia-tw`；日本 `tsubo-jp`、`monme-jp`、`kan-jp`、`kin-jp`（尺、寸、間、里用 CLDR 的 `shaku-length`、`sun`、`ken`、`ri-jp`）；韩国 `pyeong-kr`；美制与英制 `hundredweight`、`hundredweight-imperial`、`ton-imperial`、`pennyweight`、`pound-troy`、`peck`、`gill-imperial`。每个的来源写在 [`data/units_traditional.go`](data/units_traditional.go)。CLDR 48 的两处错误在构建时改正：日本的尺（`shaku_to_m`，CLDR 是 4/121 米，按 1891 年《度量衡法》是 10/33 米）与金衡盎司（`ounce-troy`，CLDR 是舍入过的 31.10348 克，按 NIST Handbook 44 是 31.1034768 克）。
 
 数的文字读写照 ICU4J 78.3 的 RuleBasedNumberFormat 解释 CLDR 48 的规则文件，结果与 ICU 逐字对照过（差别写在 [`candidates.yaml`](candidates.yaml)）；`rule_set` 是不带 `%` 的规则集名，不给时用该语言的默认（`spellout-numbering`）；语言标签按 CLDR 的父区域找规则（`en-AU` 用 `en`，`pt-AO` 用 `pt-PT`，`zh-TW` 用 `zh-Hant`）。整数超出 ±(2^63-1) 报 `out_of_range`；小数末尾的 0 不读。读法是 ICU 的严格解析：整段文字都要是规则写得出的样子（大小写与空格都要对）。中文大写的写法在规定允许两种时取第一种，读的时候两种都认。日期的其他文字形式不在这里：日期的读写在 lexical，各历法的日期文字在 calendar。
 
@@ -43,7 +43,7 @@
 
 | 数据包 | 来源 | 更新 |
 | --- | --- | --- |
-| `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `ops/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`、`go run ./data/build list units dist https://github.com/ZhijieGears/quantity gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
+| `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `data/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`、`go run ./data/build list units dist https://github.com/ZhijieGears/quantity gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
 | `spellout` | cldr-json 48.0.0 的 `cldr-rbnf`（RBNF 规则文件）、`cldr-core`（复数规则、父区域、likely subtags、记数系统）与 `cldr-numbers-full`（各区域的数字符号），Unicode License v3 | 与 `units` 一样跟 CLDR 换版本（fetch、build、list 都换成 `spellout`），跑测试（用例来自 ICU，换版本时用同一版 CLDR 的 ICU 重新对照），打 `data/spellout/<版本>`。|
 
 `spellout` 整张发布（launchpad `docs/platform/gears.md` 3.3 节：不到 8 MB 的表不拆）：一个约 0.57 MB 的包，每行是一份规则文件、复数规则、数字符号、父区域或 likely subtags，按键（`rules/<区域>/<规则集组>`、`plural/<语言>/<种类>`、`symbols/<区域>`、`parent/<区域>`、`likely/<标签>`）精确索引。包读时映射，一次请求只读它的语言要的那几行；规则在某个区域第一次用到时编译，之后留着。没装这个包时报 `data_missing`（503）；CLDR 没有规则的语言只有 root 的规则（默认规则集报 `unsupported_locale`，`roman-upper` 这类照常）。
@@ -58,7 +58,7 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 | --- | --- | --- |
 | `iso4217` | 项目的 CSV：`go run github.com/ZhijieGears/quantity/data/build@<版本> csv iso4217 <文件.csv> <目录>`，表头是 `valid_from,valid_to,code,numeric,minor_units,name`；`minor_units` 是小数位数，没有小数位的写 `N.A.`（与 ISO 的表一样） | 项目写进 CSV 的期间：ISO 的表一（现行）不写起止，表三（已停用）的停用年月写成 `valid_to`；小数位改过的币种，每段一行 |
 
-没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例构建它，`units` 与 `spellout` 从存档的来源构建；构建结果按输入（`data/`、`ops/`、`gen/`、`tests/data/`、`gear.yaml`、`go.mod`、`go.sum`）的哈希缓存在用户缓存目录（`internal/buildcache`），输入没变的再跑不重建。
+没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例构建它，`units` 与 `spellout` 从存档的来源构建；构建结果按构建读的输入（`data/`、`ops/spellout_key.go`、`tests/data/`、`gear.yaml`、`go.mod`、`go.sum`）的哈希缓存在用户缓存目录（`internal/buildcache`），输入没变的再跑不重建，变异检查改 `ops/` 时也不重建。
 
 用例：修约、分摊、币种、单位与计算、中文大写的期望值由 [`tests/make/`](tests/make/) 生成——按契约与它引用的标准、法规另写的参照实现（`math/big` 的精确有理数，不调用 Gear 的代码），抄自公开示例的用例（GB/T 8170、ISO 80000-1、Java 的 `RoundingMode`、人民银行的票据填写规定）在生成时核对公开的结果，用例的 `source` 写出处，其余写 `reference`；`go run ./tests/make tests` 重新生成。带单位的计算另与 pint 0.26.2 的结果逐条比（[`tests/sources/pint-calculate-quantities.json`](tests/sources/pint-calculate-quantities.json)，由 `bench/reference/calculate_pint.py` 写出；两处定义不同的跳过并写明原因）。数的文字读写的用例来自 ICU4J 78.3 的输出。
 
@@ -68,10 +68,15 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 
 每个候选跑同一批用例（`bench/compare`，适配在 `bench/adapt/<候选>`），全部对的才有资格计时（launchpad `docs/platform/gears.md` 2.3 节）。八个部分都只有自己写的全部对，所以都用自己写的、按适配定，不计时；各候选过了多少、缺什么，以及以前量过的读数（`bench/results/` 里的几次，性能模式、两轮），写在 [`candidates.yaml`](candidates.yaml)。以前的读数里自己写的每个值都在 1 µs、1 KiB 以内，只有带单位的计算约 1.8 µs、1 KiB（一次请求 1000 个表达式约 2 ms）；那时 `spellout` 还按语言拆成包，改成一个映射的包以后没有重测。什么时候该复测：出现第二个全部对的候选，或自己写的热路径改了而要拿来比较时。
 
-加载的读数（`gearbench -load`，在 `candidates.yaml` 的 `load`）在 `spellout` 改成一个包以后要重新量。
+加载（`gearbench -load`，devkit v0.13.4，在 bfcc981 量、性能模式，原始输出在 `bench/results/2026-12-06-bfcc981/`，读数在 `candidates.yaml` 的 `load`）：启动时全部加载约 0.81 ms、堆 47 KB；`spellout` 还按语言拆成 330 个包时是约 17 ms、0.91 MB（每个包各建一份行的索引）。单个单位最多约 0.78 ms（`units`，建单位表）。
+
+单个单位的堆读数比拆包时多出 11–17 KB（`chinese` 2.8→14 KB、`decimal` 6.5→17.7 KB、`iso4217` 2.2→19.5 KB、`units` 13.9→31.3 KB），这不是这些单位的开销，而是量法的基线：
+- 约 11 KB 是 Go 运行时为垃圾回收新建的线程（`runtime.allocm`，每个约 5.6 KB）。拆包时 `New` 本身分配约 0.9 MB，期间已经回收过几次，这些线程在基线之前就有了；现在 `New` 只分配几十 KB，第一次回收落在 devkit 量单位时取基线的那次。在同一个进程里先多回收几次再量，`chinese` 是 2816 B、`decimal` 6496 B，与拆包时相同。
+- 数据包单位另有约 4–5 KB 是 `encoding/json/v2` 第一次读包头（`datapack.Meta`）时建的类型缓存，整个进程只建一次，记在先加载的那个数据包上。
+- 去掉这两项，`iso4217` 约 2–4 KB（包头与映射），`units` 约 15 KB（单位表本身，拆包时读数 13.9 KB）。这几个数是在同一个进程里多回收几次后、用 `runtime.MemStats.HeapAlloc` 前后相减量的，每个跑三次，相差在一个线程（约 5.6 KB）以内。
 
 自己写的部分跟随的上游，与多久对照一次：
-- 单位：CLDR 的 `units.json`（每年两个版本）；换版本时重新构建 `units`，构建会在 CLDR 改正日本的尺与金衡盎司时报错。传统单位的法定定义（`ops/units_traditional.go` 写着每个的出处）没有定期的更新，各地修订度量衡法规时改。
+- 单位：CLDR 的 `units.json`（每年两个版本）；换版本时重新构建 `units`，构建会在 CLDR 改正日本的尺与金衡盎司时报错。传统单位的法定定义（`data/units_traditional.go` 写着每个的出处）没有定期的更新，各地修订度量衡法规时改。
 - 数的文字读写：CLDR 的 RBNF 规则文件与 ICU4J 的 RuleBasedNumberFormat；CLDR 出新版本时重新构建 `spellout`，用同一版 CLDR 的 ICU 重新生成用例、全量对照。
 - 修约：ISO 80000-1 与 GB/T 8170；分摊与按汇率换算：契约本身；币种：由项目提供的 ISO 4217 表。标准换版时补用例。
 - 中文大写：人民银行《正确填写票据和结算凭证的基本规定》；规定修订时补用例。

@@ -35,7 +35,11 @@ import (
 // released (launchpad docs/platform/gears.md section 3.3).
 var builtData string
 
-var dataInputs = []string{"data", "ops", "gen", "tests/data", "gear.yaml", "go.mod", "go.sum"}
+// dataInputs are what the build reads: the recipes and archived sources in data/, the sample currency table, the
+// manifest and the module's versions. Of ops it takes only the row keys (ops/spellout_key.go); the rule parsers it
+// calls check the rows and write nothing, so a change in the rest of ops/ (each mutant of gearcheck -mutate, launchpad
+// docs/platform/gears.md section 2.4) reuses the built packages.
+var dataInputs = []string{"data", "ops/spellout_key.go", "tests/data", "gear.yaml", "go.mod", "go.sum"}
 
 var packages = []string{"units", "spellout"}
 

@@ -15,8 +15,6 @@ import (
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
-
-	"github.com/ZhijieGears/quantity/ops"
 )
 
 // cldr-json (https://github.com/unicode-org/cldr-json, Unicode License v3) publishes the CLDR supplemental data; the
@@ -219,7 +217,7 @@ func buildUnits(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapac
 			"approximate": flag(approx), "special": c.Special, "source": "CLDR",
 		}})
 	}
-	for _, t := range ops.TraditionalUnits {
+	for _, t := range TraditionalUnits {
 		if _, ok := u.Supplemental.ConvertUnits[t.ID]; ok {
 			return fail(fmt.Errorf("CLDR now has the unit %s: drop it from the traditional units", t.ID))
 		}

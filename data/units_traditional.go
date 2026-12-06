@@ -1,4 +1,4 @@
-package ops
+package data
 
 type TraditionalUnit struct {
 	ID, Base, Factor, Source string

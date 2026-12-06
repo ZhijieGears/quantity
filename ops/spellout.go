@@ -13,13 +13,6 @@ import (
 
 var ruleFileNames = []string{"spellout", "ordinal", "numbering"}
 
-func SpelloutKey(kind, locale, name string) string {
-	if kind == "rules" || kind == "plural" {
-		return kind + "/" + locale + "/" + name
-	}
-	return kind + "/" + locale
-}
-
 // Spellout reads the spellout package where it is mapped (launchpad docs/platform/gears.md section 3.3), finding each
 // row by its key, and compiles a locale's rule files, plural rules and number symbols when a request first names it.
 type Spellout struct {
