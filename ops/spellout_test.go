@@ -38,8 +38,11 @@ func spelloutOf(t *testing.T, rows [][3]string) *Spellout {
 // neither and is left out.
 func TestLocaleChain(t *testing.T) {
 	s := spelloutOf(t, [][3]string{
-		{"likely", "zh", "Hans"}, {"likely", "zh-TW", "Hant"}, {"parent", "zh-Hant", "root"},
-		{"parent", "xa", "xb"}, {"parent", "xb", "xa"},
+		{"likely", "zh", "Hans"},
+		{"likely", "zh-TW", "Hant"},
+		{"parent", "zh-Hant", "root"},
+		{"parent", "xa", "xb"},
+		{"parent", "xb", "xa"},
 	})
 	for _, c := range []struct {
 		tag  string
@@ -55,7 +58,8 @@ func TestLocaleChain(t *testing.T) {
 		{"a", nil},
 		{"12", nil},
 		{"12-US", nil},
-		// A cycle in the parent locales (none in CLDR 48) ends after 8 locales.
+		// A cycle in the parent locales ends after 8 locales; cldr-json 48.0.0 has none
+		// (https://github.com/unicode-org/cldr-json/tree/48.0.0).
 		{"xa", []string{"xa", "xb", "xa", "xb", "xa", "xb", "xa", "xb"}},
 	} {
 		if got := s.chain(c.tag); !slices.Equal(got, c.want) {

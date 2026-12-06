@@ -336,9 +336,9 @@ func spellOne(set *ruleSet, e *env, value string) gen.TextResult {
 		return textProblem(p)
 	}
 	t := textBuf{env: e}
-	// Up to 18 digits fit in an int64 (2^63 - 1 has 19), so they skip the exact rational below; the general path
-	// gives the same text for every integer, so moving either bound inward by one (exp > 0, digits < 18) changes
-	// nothing but the time.
+	// Up to 18 digits fit in an int64 (2^63 - 1 has 19, https://go.dev/ref/spec#Numeric_types), so they skip the
+	// exact rational below; the general path gives the same text for every integer, so moving either bound inward by
+	// one (exp > 0, digits < 18) changes nothing but the time.
 	if num.exp >= 0 && len(num.digits)+num.exp <= 18 {
 		var n int64
 		for _, c := range num.digits {
