@@ -1,12 +1,12 @@
 lang: go
 load:
-  all: {ns: [806435], mem: [47128]}
+  all: {ns: [1112171], mem: [29592]}
   units:
-    - {unit: chinese, ns: [16389], cpu: [38000], mem: [13984]}
-    - {unit: decimal, ns: [15999], cpu: [23000], mem: [17664]}
-    - {unit: iso4217, ns: [141874], cpu: [262000], mem: [19504]}
-    - {unit: spellout, ns: [154414], cpu: [266000], mem: [22496]}
-    - {unit: units, ns: [777411], cpu: [913000], mem: [31256]}
+    - {unit: chinese, ns: [14161], cpu: [18000], mem: [2832]}
+    - {unit: decimal, ns: [19242], cpu: [27000], mem: [6496]}
+    - {unit: iso4217, ns: [105564], cpu: [112000], mem: [2144]}
+    - {unit: spellout, ns: [98746], cpu: [105000], mem: [4992]}
+    - {unit: units, ns: [815690], cpu: [825000], mem: [14040]}
 functions:
   "数字、金额与日期的文字形式：按语言读写（例如中文大写、英文的 words）与解析":
     - part: 数字的读法

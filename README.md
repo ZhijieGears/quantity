@@ -68,12 +68,7 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 
 每个候选跑同一批用例（`bench/compare`，适配在 `bench/adapt/<候选>`），全部对的才有资格计时（launchpad `docs/platform/gears.md` 2.3 节）。八个部分都只有自己写的全部对，所以都用自己写的、按适配定，不计时；各候选过了多少、缺什么，以及以前量过的读数（`bench/results/` 里的几次，性能模式、两轮），写在 [`candidates.yaml`](candidates.yaml)。以前的读数里自己写的每个值都在 1 µs、1 KiB 以内，只有带单位的计算约 1.8 µs、1 KiB（一次请求 1000 个表达式约 2 ms）；那时 `spellout` 还按语言拆成包，改成一个映射的包以后没有重测。什么时候该复测：出现第二个全部对的候选，或自己写的热路径改了而要拿来比较时。
 
-加载（`gearbench -load`，devkit v0.13.4，在 bfcc981 量、性能模式，原始输出在 `bench/results/2026-12-06-bfcc981/`，读数在 `candidates.yaml` 的 `load`）：启动时全部加载约 0.81 ms、堆 47 KB；`spellout` 还按语言拆成 330 个包时是约 17 ms、0.91 MB（每个包各建一份行的索引）。单个单位最多约 0.78 ms（`units`，建单位表）。
-
-单个单位的堆读数比拆包时多出 11–17 KB（`chinese` 2.8→14 KB、`decimal` 6.5→17.7 KB、`iso4217` 2.2→19.5 KB、`units` 13.9→31.3 KB），这不是这些单位的开销，而是量法的基线：
-- 约 11 KB 是 Go 运行时为垃圾回收新建的线程（`runtime.allocm`，每个约 5.6 KB）。拆包时 `New` 本身分配约 0.9 MB，期间已经回收过几次，这些线程在基线之前就有了；现在 `New` 只分配几十 KB，第一次回收落在 devkit 量单位时取基线的那次。在同一个进程里先多回收几次再量，`chinese` 是 2816 B、`decimal` 6496 B，与拆包时相同。
-- 数据包单位另有约 4–5 KB 是 `encoding/json/v2` 第一次读包头（`datapack.Meta`）时建的类型缓存，整个进程只建一次，记在先加载的那个数据包上。
-- 去掉这两项，`iso4217` 约 2–4 KB（包头与映射），`units` 约 15 KB（单位表本身，拆包时读数 13.9 KB）。这几个数是在同一个进程里多回收几次后、用 `runtime.MemStats.HeapAlloc` 前后相减量的，每个跑三次，相差在一个线程（约 5.6 KB）以内。
+加载（`gearbench -load`，devkit v0.13.5，在 5a4bc18 量、性能模式，原始输出在 `bench/results/2026-12-06-5a4bc18/`，读数在 `candidates.yaml` 的 `load`）：启动时全部加载约 1.1 ms、堆 30 KB；`spellout` 还按语言拆成 330 个包时是约 17 ms、0.91 MB（每个包各建一份行的索引）。单个单位最多约 0.82 ms（`units`，建单位表，堆 14 KB）；`spellout` 约 0.1 ms、5 KB，其中约 4–5 KB 是 `encoding/json/v2` 第一次读包头（`datapack.Meta`）时建的类型缓存，整个进程只建一次，记在先加载的那个数据包上。
 
 自己写的部分跟随的上游，与多久对照一次：
 - 单位：CLDR 的 `units.json`（每年两个版本）；换版本时重新构建 `units`，构建会在 CLDR 改正日本的尺与金衡盎司时报错。传统单位的法定定义（`data/units_traditional.go` 写着每个的出处）没有定期的更新，各地修订度量衡法规时改。

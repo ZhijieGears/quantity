@@ -1,0 +1,5 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 5a4bc18; 2026-12-06T18:15:17Z
+# parts: ; load: true; round 2 of 2
+# other programs used 2.76 cores during the round

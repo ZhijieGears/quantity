@@ -1,0 +1,35 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 5a4bc18; 2026-12-06T18:15:16Z
+# parts: ; load: true; round 1 of 2
+load-all ns 1066286 cpu 1077000 heap_bytes 29592
+load-all ns 936484 cpu 941000 heap_bytes 29592
+load-all ns 1274068 cpu 1279000 heap_bytes 29816
+load-all ns 1141563 cpu 1148000 heap_bytes 29592
+load-all ns 1112171 cpu 1118000 heap_bytes 29592
+load-unit chinese ns 14509 cpu 21000 heap_bytes 2832
+load-unit chinese ns 15430 cpu 18000 heap_bytes 2816
+load-unit chinese ns 13615 cpu 15000 heap_bytes 2816
+load-unit chinese ns 14161 cpu 17000 heap_bytes 2832
+load-unit chinese ns 14056 cpu 23000 heap_bytes 2928
+load-unit decimal ns 16771 cpu 27000 heap_bytes 6496
+load-unit decimal ns 19708 cpu 27000 heap_bytes 6496
+load-unit decimal ns 20291 cpu 27000 heap_bytes 6496
+load-unit decimal ns 15716 cpu 27000 heap_bytes 6496
+load-unit decimal ns 19242 cpu 24000 heap_bytes 6496
+load-unit iso4217 ns 109936 cpu 112000 heap_bytes 2160
+load-unit iso4217 ns 99996 cpu 106000 heap_bytes 2144
+load-unit iso4217 ns 133153 cpu 146000 heap_bytes 2144
+load-unit iso4217 ns 92924 cpu 96000 heap_bytes 2144
+load-unit iso4217 ns 105564 cpu 112000 heap_bytes 2144
+load-unit spellout ns 164262 cpu 168000 heap_bytes 5152
+load-unit spellout ns 97785 cpu 105000 heap_bytes 4992
+load-unit spellout ns 116570 cpu 121000 heap_bytes 4992
+load-unit spellout ns 93074 cpu 99000 heap_bytes 5008
+load-unit spellout ns 98746 cpu 105000 heap_bytes 4992
+load-unit units ns 815690 cpu 828000 heap_bytes 13880
+load-unit units ns 819513 cpu 825000 heap_bytes 13896
+load-unit units ns 564598 cpu 569000 heap_bytes 14040
+load-unit units ns 896596 cpu 911000 heap_bytes 14040
+load-unit units ns 564878 cpu 602000 heap_bytes 14040
+# other programs used 3.13 cores during the round
