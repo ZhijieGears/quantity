@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: quantity
-  version: 0.1.0
+  version: 0.1.2
   description: |
     Numbers, amounts and quantities: rounding, allocation, currencies and their minor units. Every operation takes a
     batch of values and returns one result per value, in the same order. A value that cannot be processed gets a
