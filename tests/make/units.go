@@ -174,7 +174,7 @@ func expression(text string, constant func(string) (*big.Rat, bool)) (*big.Rat, 
 }
 
 func cldrFile(archive, name string) ([]byte, error) {
-	f, err := os.Open(archive)
+	f, err := os.Open(archive) //nolint:gosec // the archived CLDR sources of this repository, as data/build reads them
 	if err != nil {
 		return nil, err
 	}
@@ -198,7 +198,6 @@ func cldrFile(archive, name string) ([]byte, error) {
 	}
 }
 
-// quantity is an exact value in base units with its dimension (base unit → power).
 type quantity struct {
 	v       *big.Rat
 	dims    map[string]int
@@ -216,10 +215,13 @@ type compound struct {
 	special bool
 }
 
-var baseAtoms = []string{"kilogram", "meter", "second", "kelvin", "ampere", "candela", "mole", "revolution", "year",
-	"part", "bit", "item", "portion", "pixel", "em", "solar-luminosity", "night"}
+var baseAtoms = []string{
+	"kilogram", "meter", "second", "kelvin", "ampere", "candela", "mole", "revolution", "year",
+	"part", "bit", "item", "portion", "pixel", "em", "solar-luminosity", "night",
+}
 
-// parseUnit gives the compound for an identifier, or the problem unknown_unit.
+// parseUnit reads a unit identifier into its compound, or gives the problem unknown_unit (UTS #35 part 6 section 3,
+// https://www.unicode.org/reports/tr35/tr35-info.html#Unit_Identifiers).
 func parseUnit(id string) (compound, string) {
 	c := compound{factor: big.NewRat(1, 1), dims: map[string]int{}}
 	tokens := strings.Split(id, "-")
@@ -286,7 +288,6 @@ func parseUnit(id string) (compound, string) {
 	return c, ""
 }
 
-// simpleAt matches the longest simple unit, with or without a prefix, at tokens[i]; next is -1 when none matches.
 func simpleAt(tokens []string, i int) (unitDef, *big.Rat, int) {
 	t := units()
 	for j := len(tokens); j > i; j-- {
@@ -313,7 +314,6 @@ func mulPow(r, f *big.Rat, n int) {
 	}
 }
 
-// baseDims reads a CLDR base unit (kilogram-square-meter-per-square-second) into its base atoms.
 func baseDims(base string) map[string]int {
 	out := map[string]int{}
 	tokens := strings.Split(base, "-")
@@ -354,7 +354,7 @@ func inverse(d map[string]int) map[string]int {
 	return out
 }
 
-// express writes q in the unit c: the same dimension, or its inverse by the reciprocal (contract
+// express writes q in the unit c: the same dimension, or its inverse by the reciprocal (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml
 // paths./units/convert).
 func express(q quantity, to compound, p obj) obj {
 	if to.special {
@@ -381,7 +381,8 @@ func express(q quantity, to compound, p obj) obj {
 }
 
 // written writes a result at places or significant digits when asked, else exactly when it terminates, else at 34
-// significant digits; exact says whether the number written is the exact value of exact factors.
+// significant digits; exact says whether the number written is the exact value of exact factors (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml
+// components.schemas.QuantityResult).
 func written(r *big.Rat, approx bool, p obj) obj {
 	mode := str(p, "mode")
 	if mode == "" {
@@ -413,13 +414,13 @@ func hasInt(p obj, k string) bool {
 	return ok
 }
 
-// opConvertUnits: contract paths./units/convert.
+// opConvertUnits: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/convert.
 func opConvertUnits(p obj, v any) obj {
 	to, prob := parseUnit(str(p, "to"))
 	if prob != "" {
 		return problem(prob)
 	}
-	val := v.(obj)
+	val := asObject(v)
 	from, prob := parseUnit(str(val, "unit"))
 	if prob != "" {
 		return problem(prob)

@@ -1,8 +1,9 @@
 # Differential reference for calculateQuantities: evaluates every case of tests/cases/calculate-quantities.json with
-# pint 0.26.2 (https://github.com/hgrecco/pint) on exact fractions and prints each case whose result differs, then
-# the count. pint names units its own way, so CLDR 48 unit identifiers are mapped to pint's below; jin-cn and mu-cn,
-# which pint lacks, are defined as in ops/units_traditional.go (国务院《关于统一我国计量制度的命令》（1959）).
-# Run with python -I calculate_pint.py ../../tests/cases/calculate-quantities.json in a venv with pint==0.26.2.
+# pint 0.26.2 (https://github.com/hgrecco/pint) on exact fractions and writes the results, numbers as exact fractions,
+# to tests/sources/pint-calculate-quantities.json, which tests/make compares with its own. pint names units its own
+# way, so CLDR 48 unit identifiers are mapped to pint's below; jin-cn and mu-cn, which pint lacks, are defined as in ops/units_traditional.go (国务院《关于统一我国计量制度的命令》（1959）).
+# Run from the repository root: uv run --no-project --with pint==0.26.2 python -I bench/reference/calculate_pint.py
+# tests/cases/calculate-quantities.json > tests/sources/pint-calculate-quantities.json
 import json
 import re
 import sys
@@ -90,21 +91,13 @@ def evaluate(case):
         return {"problem": problem(err)}
 
 
-def same(want, got):
-    if "problem" in want or "problem" in got:
-        return want.get("problem") == got.get("problem")
-    w, g = Fraction(Decimal(want["number"])), Fraction(got["number"])
-    if want.get("exact"):
-        return w == g
-    return w == g or abs(w - g) <= abs(w) * Fraction(1, 10**13)
+def written(got):
+    if "number" in got:
+        return {"number": str(Fraction(got["number"]))}
+    return got
 
 
 cases = json.load(open(sys.argv[1]))["cases"]
-agree = 0
-for c in cases:
-    got = evaluate(c)
-    if same(c, got):
-        agree += 1
-    else:
-        print("differs:", json.dumps(c, ensure_ascii=False), "pint:", got)
-print("agree %d/%d" % (agree, len(cases)))
+out = [dict({"value": c["value"], "params": c.get("params", {})}, **written(evaluate(c))) for c in cases]
+json.dump({"reference": "pint 0.26.2", "cases": out}, sys.stdout, ensure_ascii=False, indent=1)
+print()

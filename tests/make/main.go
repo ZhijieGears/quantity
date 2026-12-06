@@ -91,8 +91,11 @@ func write(dir string) (err error) {
 			return fmt.Errorf("%s: no reference for %s", f.Name(), in.Operation)
 		}
 		var cases []any
+		var results []obj
+		var values []any
 		for i, c := range in.Cases {
 			res := op(c.Params, c.Value)
+			results, values = append(results, res), append(values, c.Value)
 			if c.Check != nil && !casejson.Matches(res, c.Check, nil, nil) {
 				return fmt.Errorf("%s case %d (%s): the reference gives %v, the published result is %v", in.Operation, i, c.Note, res, c.Check)
 			}
@@ -110,6 +113,11 @@ func write(dir string) (err error) {
 				out["note"] = c.Note
 			}
 			cases = append(cases, out)
+		}
+		if in.Operation == "calculateQuantities" {
+			if err := checkPint(results, values); err != nil {
+				return err
+			}
 		}
 		var buf bytes.Buffer
 		enc := json.NewEncoder(&buf)
@@ -137,3 +145,27 @@ func integer(m obj, k string) (int, bool) {
 }
 
 func problem(p string) obj { return obj{"problem": p} }
+
+func asText(v any) string {
+	s, ok := v.(string)
+	if !ok {
+		panic(fmt.Sprintf("want a string, the input has %v", v))
+	}
+	return s
+}
+
+func asObject(v any) obj {
+	o, ok := v.(obj)
+	if !ok {
+		panic(fmt.Sprintf("want an object, the input has %v", v))
+	}
+	return o
+}
+
+func asList(v any) []any {
+	l, ok := v.([]any)
+	if !ok {
+		panic(fmt.Sprintf("want a list, the input has %v", v))
+	}
+	return l
+}

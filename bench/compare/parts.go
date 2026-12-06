@@ -3,107 +3,102 @@ package compare
 import (
 	"fmt"
 	"slices"
-	"strings"
-)
 
-// Candidate is one implementation of a part; Same also measures it and the own implementation on the cases it
-// passes, when it passes only some (devkit v0.10.3 README, bench.Candidate Same).
-type Candidate struct {
-	Name      string
-	Run       func(c map[string]any) string
-	Footprint string
-	Same      bool
-}
+	"github.com/ZhijieGears/devkit/go/bench"
+
+	"github.com/ZhijieGears/quantity/bench/adapt/apd"
+	"github.com/ZhijieGears/quantity/bench/adapt/bojanz"
+	"github.com/ZhijieGears/quantity/bench/adapt/gomoney"
+	"github.com/ZhijieGears/quantity/bench/adapt/gounits"
+	"github.com/ZhijieGears/quantity/bench/adapt/govalues"
+	"github.com/ZhijieGears/quantity/bench/adapt/martinlindhe"
+	"github.com/ZhijieGears/quantity/bench/adapt/moul"
+	"github.com/ZhijieGears/quantity/bench/adapt/mouxiaojun"
+	"github.com/ZhijieGears/quantity/bench/adapt/num2words"
+	"github.com/ZhijieGears/quantity/bench/adapt/own"
+	"github.com/ZhijieGears/quantity/bench/adapt/shopspring"
+	"github.com/ZhijieGears/quantity/bench/cases"
+	"github.com/ZhijieGears/quantity/bench/kit"
+	"github.com/ZhijieGears/quantity/internal/casejson"
+)
 
 const Own = "自己写"
 
+type Candidate struct {
+	Name      string
+	Footprint string
+	Prepare   func(c map[string]any) any
+	Run       func(in any) any
+	Same      bool
+}
+
+func (c Candidate) Input(k map[string]any) any {
+	if c.Prepare == nil {
+		return k
+	}
+	return c.Prepare(k)
+}
+
 type Part struct {
 	Name       string
-	Files      []string
-	Cases      func(c map[string]any) bool
-	Want       func(c map[string]any) string
+	Input      []string
 	Candidates []Candidate
+	Check      func(got any, k map[string]any) bool
 }
 
-func param[T any](c map[string]any, k string, def T) T {
-	p, _ := c["params"].(map[string]any)
-	if v, ok := p[k].(T); ok {
-		return v
-	}
-	return def
+func answer(key string) func(got any, k map[string]any) bool {
+	want := kit.Want(key)
+	return func(got any, k map[string]any) bool { return got == want(k) }
 }
 
-func str(v any) string {
-	s, _ := v.(string)
-	return s
+var chineseKey = map[string]string{
+	"writeChineseAmounts": "text", "readChineseAmounts": "number", "writeChineseDates": "text", "readChineseDates": "date",
 }
 
-func field(c map[string]any, k string) string {
-	v, _ := c["value"].(map[string]any)
-	return str(v[k])
+func chinese(got any, k map[string]any) bool {
+	return answer(chineseKey[kit.Str(k["operation"])])(got, k)
 }
 
-const unsupported = "unsupported"
-
-func problem(p string) string { return "problem " + p }
-
-func answer(key string) func(c map[string]any) string {
-	return func(c map[string]any) string {
-		if p, ok := c["problem"]; ok {
-			return problem(str(p))
-		}
-		if l, ok := c[key].([]any); ok {
-			out := make([]string, len(l))
-			for i, v := range l {
-				out[i] = str(v)
-			}
-			return strings.Join(out, " ")
-		}
-		return str(c[key])
-	}
-}
-
-func all(map[string]any) bool { return true }
-
-func inOrder(c map[string]any) bool { return param(c, "method", "") == "in_order" }
-
+// Parts: no part has two candidates that pass all its cases, so every part is decided by fit and nothing is timed
+// (launchpad docs/platform/gears.md section 2.3): no candidate has a footprint program. MouXiaoJun/cny keeps the
+// Same it had when it was timed.
 var Parts = []Part{
-	{"数值修约", []string{"round-numbers.json"}, all, answer("number"), []Candidate{
-		{Own, ownRound, "own", false},
-		{"shopspring/decimal", shopspringRound, "shopspring", false},
-		{"cockroachdb/apd", apdRound, "apd", false},
-		{"govalues/decimal", govaluesRound, "govalues", false},
-	}},
-	{"单位换算", []string{"convert-units.json"}, all, answer("number"), []Candidate{
-		{Own, ownConvertUnits, "own", false},
-		{"martinlindhe/unit", martinlindheConvert, "martinlindhe-unit", false},
-		{"bcicen/go-units", goUnitsConvert, "go-units", false},
-	}},
-	{"数字的读法", []string{"spell-numbers.json"}, all, answer("text"), []Candidate{
-		{Own, ownSpell, "own", false},
-		{"moul.io/number-to-words", moulSpell, "number-to-words", false},
-		{"divan/num2words", divanSpell, "num2words", false},
-	}},
-	{"按比例分摊", []string{"allocate-amounts.json"}, inOrder, answer("shares"), []Candidate{
-		{Own, ownAllocate, "own", false},
-		{"bojanz/currency", bojanzAllocate, "bojanz-currency", false},
-		{"Rhymond/go-money", goMoneyAllocate, "go-money", false},
-	}},
-	{"按币种的小数位舍入", []string{"round-amounts.json"}, all, answer("amount"), []Candidate{
-		{Own, ownRoundAmount, "own", false},
-		{"bojanz/currency", bojanzRoundAmount, "bojanz-currency", false},
-	}},
-	{"按汇率换算", []string{"convert-currencies.json"}, all, answer("amount"), []Candidate{
-		{Own, ownConvert, "own", false},
-		{"bojanz/currency", bojanzConvert, "bojanz-currency", false},
-	}},
-	{"中文大写金额与票据日期", []string{"write-chinese-amounts.json", "read-chinese-amounts.json", "write-chinese-dates.json", "read-chinese-dates.json"}, all, chineseAnswer, []Candidate{
-		{Own, ownChinese, "own", false},
-		{"MouXiaoJun/cny", mouxiaojunChinese, "mouxiaojun-cny", true},
-	}},
-	{"带单位的计算", []string{"calculate-quantities.json"}, all, answer("number"), []Candidate{
-		{Own, ownCalculate, "own", false},
-	}},
+	{"数值修约", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareRound, Run: own.Round},
+		{Name: "shopspring/decimal", Run: shopspring.Round},
+		{Name: "cockroachdb/apd", Run: apd.Round},
+		{Name: "govalues/decimal", Run: govalues.Round},
+	}, answer("number")},
+	{"单位换算", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareUnits, Run: own.ConvertUnits},
+		{Name: "martinlindhe/unit", Run: martinlindhe.Convert},
+		{Name: "bcicen/go-units", Run: gounits.Convert},
+	}, answer("number")},
+	{"带单位的计算", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareUnits, Run: own.Calculate},
+	}, answer("number")},
+	{"数字的读法", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareSpell, Run: own.Spell},
+		{Name: "moul.io/number-to-words", Run: moul.Spell},
+		{Name: "divan/num2words", Run: num2words.Spell},
+	}, answer("text")},
+	{"按比例分摊", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareAllocate, Run: own.Allocate},
+		{Name: "bojanz/currency", Run: bojanz.Allocate},
+		{Name: "Rhymond/go-money", Run: gomoney.Allocate},
+	}, answer("shares")},
+	{"按币种的小数位舍入", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareAmount, Run: own.RoundAmount},
+		{Name: "bojanz/currency", Run: bojanz.RoundAmount},
+	}, answer("amount")},
+	{"按汇率换算", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareAmount, Run: own.ConvertCurrency},
+		{Name: "bojanz/currency", Run: bojanz.Convert},
+	}, answer("amount")},
+	{"中文大写金额与票据日期", nil, []Candidate{
+		{Name: Own, Prepare: own.PrepareChinese, Run: own.Chinese},
+		{Name: "MouXiaoJun/cny", Run: mouxiaojun.Write, Same: true},
+	}, chinese},
 }
 
 func Find(names []string) ([]Part, error) {
@@ -121,4 +116,50 @@ func Find(names []string) ([]Part, error) {
 	return out, nil
 }
 
-func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
+func (p Part) OwnIndex() int {
+	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
+}
+
+func (p Part) Cases(root string) ([]map[string]any, []string, error) {
+	src, err := cases.Of(p.Name)
+	if err != nil {
+		return nil, nil, err
+	}
+	return src.Read(p.Name, root)
+}
+
+// Timed is how many candidates are timed: those with a footprint program, which come first in Candidates so that
+// bench.Part's c<i> are their indexes in bench/list; a candidate without one failed fit and is not timed (devkit
+// v0.13.4).
+func (p Part) Timed() int {
+	n := slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Footprint == "" })
+	if n < 0 {
+		return len(p.Candidates)
+	}
+	return n
+}
+
+func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
+	out := make([]bench.Candidate, p.Timed())
+	for i, c := range p.Candidates[:p.Timed()] {
+		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		for j, k := range cs {
+			in := c.Input(k)
+			out[i].Calls[j] = func() { c.Run(in) }
+			out[i].Pass[j] = p.Passes(c, in, k, echo)
+		}
+	}
+	return out
+}
+
+func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass bool) {
+	defer func() {
+		if recover() != nil {
+			pass = false
+		}
+	}()
+	if p.Check != nil {
+		return p.Check(c.Run(in), k)
+	}
+	return casejson.Matches(c.Run(in), k, p.Input, echo)
+}

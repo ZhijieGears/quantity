@@ -1,73 +1,22 @@
-package compare
+// Package martinlindhe converts units (convertUnits) with martinlindhe/unit v0.0.0-20261202080512-eac5e02b8bb2,
+// in float64: its constants by dimension, under the CLDR unit ids, and its temperature functions.
+package martinlindhe
 
 import (
 	"strconv"
 	"sync"
 
-	units "github.com/bcicen/go-units"
 	"github.com/martinlindhe/unit"
 
-	"github.com/ZhijieGears/quantity/gen"
-	"github.com/ZhijieGears/quantity/ops"
-
-	"github.com/ZhijieGears/quantity/bench/tables"
+	"github.com/ZhijieGears/quantity/bench/kit"
 )
-
-var precisionOf = func(c map[string]any) ops.Precision {
-	p := ops.Precision{Mode: gen.RoundingMode(param(c, "mode", string(gen.RoundingModeHalfEven))), Significant: int(param(c, "significant", 0.0))}
-	if v, ok := param[any](c, "places", nil).(float64); ok {
-		n := int(v)
-		p.Places = &n
-	}
-	return p
-}
-
-func ownConvertUnits(c map[string]any) string {
-	r := tables.Units().Convert(param(c, "to", ""), precisionOf(c), gen.UnitValue{
-		Number: gen.Decimal(field(c, "number")), Unit: field(c, "unit"),
-	})
-	if p, ok := r.Problem.Get(); ok {
-		return problem(string(p))
-	}
-	return r.Number.Value
-}
-
-func floatAnswer(c map[string]any, v float64) string {
-	if _, ok := param[any](c, "significant", nil).(float64); ok {
-		return unsupported
-	}
-	if places, ok := param[any](c, "places", nil).(float64); ok {
-		return positiveZero(strconv.FormatFloat(v, 'f', int(places), 64))
-	}
-	return positiveZero(strconv.FormatFloat(v, 'f', -1, 64))
-}
-
-func goUnitsConvert(c map[string]any) string {
-	v, err := strconv.ParseFloat(field(c, "number"), 64)
-	if err != nil {
-		return problem("not_a_number")
-	}
-	from, err := units.Find(field(c, "unit"))
-	if err != nil {
-		return problem("unknown_unit")
-	}
-	to, err := units.Find(param(c, "to", ""))
-	if err != nil {
-		return problem("unknown_unit")
-	}
-	r, err := units.ConvertFloat(v, from, to)
-	if err != nil {
-		return problem("incompatible_units")
-	}
-	return floatAnswer(c, r.Float())
-}
 
 type scaled struct {
 	dim    string
 	factor float64
 }
 
-var martinlindheUnits = sync.OnceValue(func() map[string]scaled {
+var table = sync.OnceValue(func() map[string]scaled {
 	m := map[string]scaled{}
 	add := func(dim string, us map[string]float64) {
 		for id, f := range us {
@@ -137,25 +86,33 @@ var martinlindheTemperatures = map[string][2]func(float64) float64{
 	"rankine":    {func(v float64) float64 { return unit.FromRankine(v).Kelvin() }, func(k float64) float64 { return unit.FromKelvin(k).Rankine() }},
 }
 
-func martinlindheConvert(c map[string]any) string {
-	v, err := strconv.ParseFloat(field(c, "number"), 64)
+var temperatures = map[string][2]func(float64) float64{
+	"celsius":    {func(v float64) float64 { return unit.FromCelsius(v).Kelvin() }, func(k float64) float64 { return unit.FromKelvin(k).Celsius() }},
+	"fahrenheit": {func(v float64) float64 { return unit.FromFahrenheit(v).Kelvin() }, func(k float64) float64 { return unit.FromKelvin(k).Fahrenheit() }},
+	"kelvin":     {func(v float64) float64 { return v }, func(k float64) float64 { return k }},
+	"rankine":    {func(v float64) float64 { return unit.FromRankine(v).Kelvin() }, func(k float64) float64 { return unit.FromKelvin(k).Rankine() }},
+}
+
+func Convert(in any) any {
+	c := kit.Case(in)
+	v, err := strconv.ParseFloat(kit.Field(c, "number"), 64)
 	if err != nil {
-		return problem("not_a_number")
+		return kit.Problem("not_a_number")
 	}
-	from, to := field(c, "unit"), param(c, "to", "")
-	if tf, ok := martinlindheTemperatures[from]; ok {
-		if tt, ok := martinlindheTemperatures[to]; ok {
-			return floatAnswer(c, tt[1](tf[0](v)))
+	from, to := kit.Field(c, "unit"), kit.Param(c, "to")
+	if tf, ok := temperatures[from]; ok {
+		if tt, ok := temperatures[to]; ok {
+			return kit.FloatAnswer(c, tt[1](tf[0](v)))
 		}
-		return problem("incompatible_units")
+		return kit.Problem("incompatible_units")
 	}
-	f, ok := martinlindheUnits()[from]
-	t, ok2 := martinlindheUnits()[to]
+	f, ok := table()[from]
+	t, ok2 := table()[to]
 	switch {
 	case !ok || !ok2:
-		return problem("unknown_unit")
+		return kit.Problem("unknown_unit")
 	case f.dim != t.dim:
-		return problem("incompatible_units")
+		return kit.Problem("incompatible_units")
 	}
-	return floatAnswer(c, v*f.factor/t.factor)
+	return kit.FloatAnswer(c, v*f.factor/t.factor)
 }

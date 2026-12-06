@@ -6,7 +6,7 @@
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
 - Go：`github.com/ZhijieGears/quantity`；`quantity.New(dataDir, config)` 读数据包目录、实现生成的 `gen.Handler`，并给出它的加载单位（`*gearkit.Units`）；`quantity.Open(dataDir, config)` 给出 `http.Handler`。launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
 - 单独运行：`gear-quantity serve --data DIR` 加 `--socket PATH` 或 `--port N`，`--config FILE` 给配置；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
-- 加载单位：数据包 `iso4217`、`units`、`spellout-common` 与每个 `spellout-lang-<语言>`（各自连同从它读出的表），加上自己的表 `decimal`（大数的常数与 10 的幂）与 `chinese`（大写日期的读法）。默认都在启动时加载，配置的 `lazy` 列出第一次用到时才加载的（例如 `["spellout-lang-*"]`）。
+- 加载单位：数据包 `iso4217`、`units` 与 `spellout`（各自连同从它读出的表），加上自己的表 `decimal`（大数的常数与 10 的幂）与 `chinese`（大写日期的读法）。默认都在启动时加载，配置的 `lazy` 列出第一次用到时才加载的（例如 `["spellout"]`）。
 
 | 操作 | 做什么 |
 | --- | --- |
@@ -44,9 +44,9 @@
 | 数据包 | 来源 | 更新 |
 | --- | --- | --- |
 | `units` | cldr-json 48.0.0 的 `cldr-core`（`supplemental/units.json`，Unicode License v3）加上 `ops/units_traditional.go` 的传统单位 | CLDR 每年两版；换版本时改 `data/units.go` 的版本号，`go run ./data/build fetch units data/units/sources`，再 `go run ./data/build build units data/units/sources dist`、`go run ./data/build list units dist https://github.com/ZhijieGears/quantity gear.yaml`，跑测试；在这个提交上打 `data/units/<版本>`，CI 发布 Release。CLDR 改正了上面两处错误时，构建报错提示去掉改正 |
-| `spellout` | cldr-json 48.0.0 的 `cldr-rbnf`（RBNF 规则文件）、`cldr-core`（复数规则、父区域、likely subtags、记数系统）与 `cldr-numbers-full`（各区域的数字符号），Unicode License v3 | 与 `units` 一样跟 CLDR 换版本（fetch、build、list 都换成 `spellout`），跑测试（用例来自 ICU，换版本时用同一版 CLDR 的 ICU 重新对照），打 `data/spellout/<版本>`。CLDR 的语言变了时，构建报错列出多出或缺少的语言，照着改 [`data/spellout_languages.go`](data/spellout_languages.go) |
+| `spellout` | cldr-json 48.0.0 的 `cldr-rbnf`（RBNF 规则文件）、`cldr-core`（复数规则、父区域、likely subtags、记数系统）与 `cldr-numbers-full`（各区域的数字符号），Unicode License v3 | 与 `units` 一样跟 CLDR 换版本（fetch、build、list 都换成 `spellout`），跑测试（用例来自 ICU，换版本时用同一版 CLDR 的 ICU 重新对照），打 `data/spellout/<版本>`。|
 
-`spellout` 按语言拆开（launchpad `docs/platform/gears.md` 3.3 节）：`spellout-common` 是 root（罗马、希伯来等记数法），每种语言一个 `spellout-lang-<语言>`，放这种语言各区域的规则文件、复数规则与数字符号，连同解析它的标签要的 likely subtags 与父区域，以及它的区域退到的别的语言的区域（CLDR 48 的 parentLocales：`nb`、`nn` 退到 `no`，`hi-Latn` 退到 `en-IN`）。CLDR 48 有 330 种语言，一种语言的包 1–62 KB（`ru` 最大），全部约 0.9 MB。一次请求只打开它的语言的包：清单列了而没装的语言报 `data_missing`（503），清单里没有的语言只有 root 的规则（默认规则集报 `unsupported_locale`，`roman-upper` 这类照常）。
+`spellout` 整张发布（launchpad `docs/platform/gears.md` 3.3 节：不到 8 MB 的表不拆）：一个约 0.57 MB 的包，每行是一份规则文件、复数规则、数字符号、父区域或 likely subtags，按键（`rules/<区域>/<规则集组>`、`plural/<语言>/<种类>`、`symbols/<区域>`、`parent/<区域>`、`likely/<标签>`）精确索引。包读时映射，一次请求只读它的语言要的那几行；规则在某个区域第一次用到时编译，之后留着。没装这个包时报 `data_missing`（503）；CLDR 没有规则的语言只有 root 的规则（默认规则集报 `unsupported_locale`，`roman-upper` 这类照常）。
 
 来源存档在 `data/<数据包>/sources/`，`sources.json` 记着网址、取回日期与 sha256。
 
@@ -58,35 +58,24 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 | --- | --- | --- |
 | `iso4217` | 项目的 CSV：`go run github.com/ZhijieGears/quantity/data/build@<版本> csv iso4217 <文件.csv> <目录>`，表头是 `valid_from,valid_to,code,numeric,minor_units,name`；`minor_units` 是小数位数，没有小数位的写 `N.A.`（与 ISO 的表一样） | 项目写进 CSV 的期间：ISO 的表一（现行）不写起止，表三（已停用）的停用年月写成 `valid_to`；小数位改过的币种，每段一行 |
 
-没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例现场构建。
+没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例构建它，`units` 与 `spellout` 从存档的来源构建；构建结果按输入（`data/`、`ops/`、`gen/`、`tests/data/`、`gear.yaml`、`go.mod`、`go.sum`）的哈希缓存在用户缓存目录（`internal/buildcache`），输入没变的再跑不重建。
+
+用例：修约、分摊、币种、单位与计算、中文大写的期望值由 [`tests/make/`](tests/make/) 生成——按契约与它引用的标准、法规另写的参照实现（`math/big` 的精确有理数，不调用 Gear 的代码），抄自公开示例的用例（GB/T 8170、ISO 80000-1、Java 的 `RoundingMode`、人民银行的票据填写规定）在生成时核对公开的结果，用例的 `source` 写出处，其余写 `reference`；`go run ./tests/make tests` 重新生成。带单位的计算另与 pint 0.26.2 的结果逐条比（[`tests/sources/pint-calculate-quantities.json`](tests/sources/pint-calculate-quantities.json)，由 `bench/reference/calculate_pint.py` 写出；两处定义不同的跳过并写明原因）。数的文字读写的用例来自 ICU4J 78.3 的输出。
 
 ## 候选与选择
 
 服务的需求：launchpad 在同一进程里调，用在单据的金额计算、导入与报表上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖）；每个候选从用例的原始值开始计时，库不支持的修约方式或方法直接返回、算作不对。
+每个候选跑同一批用例（`bench/compare`，适配在 `bench/adapt/<候选>`），全部对的才有资格计时（launchpad `docs/platform/gears.md` 2.3 节）。八个部分都只有自己写的全部对，所以都用自己写的、按适配定，不计时；各候选过了多少、缺什么，以及以前量过的读数（`bench/results/` 里的几次，性能模式、两轮），写在 [`candidates.yaml`](candidates.yaml)。以前的读数里自己写的每个值都在 1 µs、1 KiB 以内，只有带单位的计算约 1.8 µs、1 KiB（一次请求 1000 个表达式约 2 ms）；那时 `spellout` 还按语言拆成包，改成一个映射的包以后没有重测。什么时候该复测：出现第二个全部对的候选，或自己写的热路径改了而要拿来比较时。
 
-量过两次，都是两轮、性能模式：第一次在 `9eaf5b7`（`bench/results/2026-12-05-9eaf5b7/`，别的程序占约 1.1 核），改了常驻内存与分配后在 `f3f0652` 再量（`bench/results/2026-12-05-f3f0652/`，约 1.3 核）。下面的耗时先写第二次的两轮，括号里是第一次。六个部分都只有自己写的全部用例都对，都用自己写的；每个值的耗时都在 1 µs 以内，分配都在 1 KiB 以内。
+加载的读数（`gearbench -load`，在 `candidates.yaml` 的 `load`）在 `spellout` 改成一个包以后要重新量。
 
-- 数值修约：169/169（shopspring/decimal 141、apd 162、govalues/decimal 88，缺修约方式或位数）；272、270 ns（277、271），shopspring 慢约 1.4 倍，apd 慢约 8.6 倍，govalues 快约 1.6 倍但只对一半。
-- 单位换算：122/122（martinlindhe/unit 42、go-units 22，都是 float64，没有传统单位）；879、866 ns（1601、1591），分配 368 B（948 B）：同量纲、不带偏移的换算合成一个分数只约分一次。martinlindhe 快约 5 倍，但只对三分之一；go-units 慢约 24 倍。
-- 数字的读法：2104/2104（number-to-words 156、num2words 27，只有少数语言的整数）；558、553 ns（530、528，在波动之内）。
-- 按比例分摊：8/8（bojanz/currency 6、go-money 5，只有 in_order）；719、711 ns（1533、1499），分配 451 B（1275 B）：金额放得进 64 位时用 uint64 算。bojanz 快约 1.3 倍。
-- 按币种的小数位舍入：11/11（bojanz/currency 7，小数位是 CLDR 的）；420、431 ns（516、514），bojanz 快约 1.4 倍。
-- 按汇率换算：10/10（bojanz/currency 6）；626、627 ns（780、781），bojanz 快约 1.4 倍。
-
-常驻内存（整个 Gear 的 footprint，跑过全部部分的全部用例）：3.97、3.95 MB（第一次 20.6 MB：全部规则文本一开始就读进来，一份规则文件按不同的数字符号与复数规则编译多次）。现在规则文件、复数规则与数字符号在某个语言第一次用到时才从数据包读出、编译，每份规则文件只编译一次；单位也在第一次用到时才建。只用一种语言时多几十 KB（en）到约 240 KB（ru，规则最多的语言之一；按编译前后的堆读数）；3.97 MB 是 90 种语言的 129 份规则文件全部编译过的情形（按堆剖析，其中约 2.9 MB 是编译好的规则）。与 lexical 的 collation、dates 一样，全部语言都建过的情形只记下、不算超出“包文件 2 倍”的目标：那些规则只在有人用到那种语言时才建。
-
-这些读数量在 `spellout` 按语言拆开之前（f3f0652）：拆开只改了从哪个包读规则，编译与计算没变，没有重测（launchpad `docs/platform/gears.md` 2.3 节“什么时候量”）。六个部分都已足够强（`candidates.yaml` 的 `strong`），复查时不再找新候选。
-
-中文大写与带单位的计算在 `6aab235` 量（`bench/results/2026-12-05-6aab235/`，两轮、性能模式，别的程序占约 3.6 核，差别远在这之外）：
-
-- 中文大写金额与票据日期：80/80（MouXiaoJun/cny 18，只写金额）；715、808 ns，分配 187 B。在 MouXiaoJun/cny 写对的 18 个用例上它 803–820 ns，自己写的 871–894 ns，快约 8%，每个值只差几十纳秒。
-- 带单位的计算：24/24，没有别的候选不明显落后，差分参照是 pint（22/24 一致，另两个是定义不同，见 `candidates.yaml`）；每个表达式 1795、1855 ns，分配 1034 B，超过上面“每个值 1 µs、1 KiB”的目标：一个表达式要解析，再做几次换算与运算，按一次请求 1000 个表达式算约 2 ms。
-
-这一次起常驻内存的程序也跑这两部分的用例：5.35 MB（之前六个部分的 3.97 MB 没有它们，旧的读数没有重测）。
-
-加载（`gearbench -load`，启动时加载）：装上的全部单位约 17 ms、0.91 MB 堆，其中 330 个语言包各建一份行的索引；一个单位最多约 0.7 ms（`units`，建单位表），一个语言包约 0.1 ms。读数在 `candidates.yaml` 的 `load`。
+自己写的部分跟随的上游，与多久对照一次：
+- 单位：CLDR 的 `units.json`（每年两个版本）；换版本时重新构建 `units`，构建会在 CLDR 改正日本的尺与金衡盎司时报错。传统单位的法定定义（`ops/units_traditional.go` 写着每个的出处）没有定期的更新，各地修订度量衡法规时改。
+- 数的文字读写：CLDR 的 RBNF 规则文件与 ICU4J 的 RuleBasedNumberFormat；CLDR 出新版本时重新构建 `spellout`，用同一版 CLDR 的 ICU 重新生成用例、全量对照。
+- 修约：ISO 80000-1 与 GB/T 8170；分摊与按汇率换算：契约本身；币种：由项目提供的 ISO 4217 表。标准换版时补用例。
+- 中文大写：人民银行《正确填写票据和结算凭证的基本规定》；规定修订时补用例。
+- 带单位的计算：pint 当差分参照，pint 出新版本时重新跑 `bench/reference/calculate_pint.py` 比对。
 
 ## 版本
 

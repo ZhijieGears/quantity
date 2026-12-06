@@ -1,8 +1,12 @@
 package main
 
 import (
+	"encoding/json"
+	"fmt"
 	"maps"
 	"math/big"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 )
@@ -11,8 +15,8 @@ var calcToken = regexp.MustCompile(`^\s*(?:([0-9.]+(?:[eE][-+]?[0-9]+)?)(?:\s+([
 
 type calcError string
 
-// calc evaluates an expression of contract paths./units/calculate by recursive descent: expr = term {(+|-) term},
-// term = factor {(*|/) factor}, factor = - factor | ( expr ) | number [unit].
+// calc evaluates an expression of https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/calculate by recursive descent:
+// expr = term {(+|-) term}, term = factor {(*|/) factor}, factor = - factor | ( expr ) | number [unit].
 type calc struct {
 	tokens [][]string
 	pos    int
@@ -102,7 +106,7 @@ func (c *calc) factor() quantity {
 }
 
 // number reads a number and its unit; sign is the minus written before it, which a unit with an offset takes as
-// part of the number (-20 celsius is 253.15 kelvin).
+// part of the number (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/calculate: -20 celsius is 253.15 kelvin).
 func (c *calc) number(sign string) quantity {
 	t := c.peek()
 	if t == nil || t[1] == "" {
@@ -144,9 +148,9 @@ func boolInt(b bool) int {
 	return 0
 }
 
-// opCalculate: contract paths./units/calculate.
+// opCalculate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/calculate.
 func opCalculate(p obj, v any) (out obj) {
-	text := v.(string)
+	text := asText(v)
 	c := &calc{}
 	for rest := text; strings.TrimSpace(rest) != ""; {
 		m := calcToken.FindStringSubmatch(rest)
@@ -177,4 +181,60 @@ func opCalculate(p obj, v any) (out obj) {
 		return problem("not_an_expression")
 	}
 	return express(q, to, p)
+}
+
+// pintDifferences are the cases where pint 0.26.2 defines the units otherwise, skipped with why: pint has no beaufort,
+// which CLDR 48 defines by a scale (UTS #35 part 6 section 4, special); pint's parsec is 1 au / tan(1 arcsecond),
+// CLDR's 3.0857e16 m through its 8-digit PI, which differ by 7.8·10^-12 of the value. Results through pi otherwise
+// agree to 13 significant digits (checked below).
+var pintDifferences = map[string]string{"1 beaufort": "no beaufort in pint", "1 meter|parsec": "parsec defined otherwise"}
+
+// checkPint compares the results of calculateQuantities with pint's in tests/sources/pint-calculate-quantities.json
+// (launchpad docs/platform/gears.md section 2.4: the differential check is kept as vectors and repeated).
+func checkPint(results []obj, values []any) error {
+	b, err := os.ReadFile(filepath.Join("tests", "sources", "pint-calculate-quantities.json"))
+	if err != nil {
+		return err
+	}
+	var f struct {
+		Cases []struct {
+			Value  string `json:"value"`
+			Params struct {
+				To string `json:"to"`
+			} `json:"params"`
+			Number  string `json:"number"`
+			Problem string `json:"problem"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		return err
+	}
+	if len(f.Cases) != len(results) {
+		return fmt.Errorf("pint has %d results for %d cases: run bench/reference/calculate_pint.py", len(f.Cases), len(results))
+	}
+	for i, r := range results {
+		p := f.Cases[i]
+		if p.Value != values[i] {
+			return fmt.Errorf("pint case %d is %q, not %q: run bench/reference/calculate_pint.py", i, p.Value, values[i])
+		}
+		if _, ok := pintDifferences[p.Value]; ok {
+			continue
+		}
+		if _, ok := pintDifferences[p.Value+"|"+p.Params.To]; ok {
+			continue
+		}
+		if p.Problem != "" || r["problem"] != nil {
+			if r["problem"] != p.Problem {
+				return fmt.Errorf("%q: pint %s, reference %v", p.Value, p.Problem, r)
+			}
+			continue
+		}
+		got, _ := new(big.Rat).SetString(str(r, "number"))
+		want, _ := new(big.Rat).SetString(p.Number)
+		diff := new(big.Rat).Abs(new(big.Rat).Sub(got, want))
+		if r["exact"] == true && diff.Sign() != 0 || diff.Cmp(new(big.Rat).Mul(new(big.Rat).Abs(want), pow10(-13))) > 0 {
+			return fmt.Errorf("%q: pint %s, reference %v", p.Value, p.Number, r)
+		}
+	}
+	return nil
 }

@@ -13,9 +13,6 @@ import (
 
 var ruleFileNames = []string{"spellout", "ordinal", "numbering"}
 
-// SpelloutKey is the key of a row of the spellout package (data.spelloutPackage): rules and plural rows are named
-// within their locale (rules/en/spellout, plural/en/ordinal); a locale has one row of symbols, parent and likely
-// subtags (symbols/en, parent/nb, likely/zh-TW).
 func SpelloutKey(kind, locale, name string) string {
 	if kind == "rules" || kind == "plural" {
 		return kind + "/" + locale + "/" + name
@@ -44,7 +41,8 @@ func NewSpellout(p *datapack.Pack) *Spellout {
 	}
 }
 
-// row finds the row of a key: the keys are unique (datapack.Build rejects overlapping periods of one key).
+// row finds the row of a key: the keys are unique (gearkit v0.4.5 datapack.Build rejects overlapping periods of
+// one key).
 func (s *Spellout) row(key string) (int, bool) {
 	var buf [1]int
 	rows := s.p.Find("key", key, buf[:0])

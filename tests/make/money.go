@@ -12,8 +12,6 @@ import (
 	"time"
 )
 
-// currencyRow is a row of the sample table tests/data/iso4217.csv, in the columns README.md gives for the provided
-// table iso4217: valid_from,valid_to,code,numeric,minor_units,name (valid_to is the first day it no longer holds).
 type currencyRow struct {
 	from, to, code, numeric, minor, name string
 }
@@ -35,7 +33,7 @@ var currencyTable = sync.OnceValue(func() []currencyRow {
 	return out
 })
 
-// lookup finds a code on a date as contract components.schemas.CurrencyResult.status says.
+// lookup finds a code on a date as https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.CurrencyResult.status says.
 func lookup(value, date string) (string, currencyRow) {
 	value = strings.ToUpper(strings.TrimSpace(value))
 	var rows []currencyRow
@@ -66,9 +64,9 @@ func dateOf(p obj) string {
 	return time.Now().UTC().Format(time.DateOnly)
 }
 
-// opDescribeCurrency: contract paths./currencies/describe.
+// opDescribeCurrency: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./currencies/describe.
 func opDescribeCurrency(p obj, v any) obj {
-	status, r := lookup(v.(string), dateOf(p))
+	status, r := lookup(asText(v), dateOf(p))
 	out := obj{"status": status}
 	if status == "unknown" {
 		return out
@@ -86,7 +84,7 @@ func opDescribeCurrency(p obj, v any) obj {
 	return out
 }
 
-// inUse gives the minor units of a currency in use on a date, or the problem of contract
+// inUse gives the minor units of a currency in use on a date, or the problem of https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml
 // components.schemas.ValueProblem.
 func inUse(code, date string) (currencyRow, int, string) {
 	status, r := lookup(code, date)
@@ -104,9 +102,9 @@ func inUse(code, date string) (currencyRow, int, string) {
 	return r, n, ""
 }
 
-// opRoundAmount: contract paths./currencies/round.
+// opRoundAmount: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./currencies/round.
 func opRoundAmount(p obj, v any) obj {
-	a := v.(obj)
+	a := asObject(v)
 	x, prob := parseDec(str(a, "amount"))
 	if prob != "" {
 		return problem(prob)
@@ -118,9 +116,9 @@ func opRoundAmount(p obj, v any) obj {
 	return obj{"amount": format(roundAt(x.r, minor, str(p, "mode")), minor), "currency": r.code}
 }
 
-// opConvertCurrency: contract paths./currencies/convert.
+// opConvertCurrency: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./currencies/convert.
 func opConvertCurrency(p obj, v any) obj {
-	c := v.(obj)
+	c := asObject(v)
 	x, prob := parseDec(str(c, "amount"))
 	if prob != "" {
 		return problem(prob)
@@ -141,9 +139,9 @@ func opConvertCurrency(p obj, v any) obj {
 	return obj{"amount": format(roundAt(product, minor, str(p, "mode")), minor), "currency": to.code}
 }
 
-// opAllocate: contract paths./amounts/allocate and components.schemas.AllocateRequest.method.
+// opAllocate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/allocate and components.schemas.AllocateRequest.method.
 func opAllocate(p obj, v any) obj {
-	a := v.(obj)
+	a := asObject(v)
 	places, _ := integer(p, "places")
 	total, prob := parseDec(str(a, "total"))
 	if prob != "" {
@@ -151,8 +149,8 @@ func opAllocate(p obj, v any) obj {
 	}
 	var weights []*big.Rat
 	sum := new(big.Rat)
-	for _, w := range a["weights"].([]any) {
-		d, prob := parseDec(w.(string))
+	for _, w := range asList(a["weights"]) {
+		d, prob := parseDec(asText(w))
 		if prob != "" {
 			return problem(prob)
 		}

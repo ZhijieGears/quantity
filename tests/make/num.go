@@ -6,8 +6,8 @@ import (
 	"strings"
 )
 
-// dec is a decimal number of the contract (components.schemas.Decimal): its exact value and the decimal places it
-// is written with (negative for an exponent beyond its digits).
+// dec is a decimal number of the contract (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.Decimal): its exact value and the
+// decimal places it is written with (negative for an exponent beyond its digits).
 type dec struct {
 	r     *big.Rat
 	scale int
@@ -15,8 +15,8 @@ type dec struct {
 
 const maxExponent = 1000
 
-// parseDec reads an optional sign, digits with an optional decimal point and an optional exponent; it gives
-// not_a_number or out_of_range (an exponent beyond ±1000) instead of a number.
+// parseDec reads a number as https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.Decimal writes it; it gives not_a_number or out_of_range
+// (an exponent beyond ±1000) instead of a number.
 func parseDec(s string) (dec, string) {
 	body := s
 	if body != "" && (body[0] == '+' || body[0] == '-') {
@@ -66,7 +66,7 @@ func abs(n int) int {
 	return n
 }
 
-// roundInt rounds q to an integer by a rounding mode of the contract (components.schemas.RoundingMode).
+// roundInt rounds q to an integer by a rounding mode of https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.RoundingMode.
 func roundInt(q *big.Rat, mode string) *big.Int {
 	floor := new(big.Int).Div(q.Num(), q.Denom())
 	frac := new(big.Rat).Sub(q, new(big.Rat).SetInt(floor))
@@ -113,12 +113,10 @@ func roundInt(q *big.Rat, mode string) *big.Int {
 	panic("rounding mode " + mode)
 }
 
-// roundAt rounds r to a multiple of 10^-places; the result is that multiple's count.
 func roundAt(r *big.Rat, places int, mode string) *big.Int {
 	return roundInt(new(big.Rat).Mul(r, pow10(places)), mode)
 }
 
-// format writes n·10^-places with places decimals (none when places is negative), without a minus on zero.
 func format(n *big.Int, places int) string {
 	if places <= 0 {
 		return new(big.Int).Mul(n, pow10(-places).Num()).String()
@@ -134,7 +132,6 @@ func format(n *big.Int, places int) string {
 	return s
 }
 
-// exponent is floor(log10 |r|) for r ≠ 0.
 func exponent(r *big.Rat) int {
 	a := new(big.Rat).Abs(r)
 	e := len(new(big.Int).Div(a.Num(), a.Denom()).String()) - 1
@@ -147,7 +144,6 @@ func exponent(r *big.Rat) int {
 	return e
 }
 
-// significantDigits rounds r to n significant digits; it gives the result and its decimal places.
 func significantDigits(r *big.Rat, n int, mode string) (*big.Int, int) {
 	places := n - 1 - exponent(r)
 	q := roundAt(r, places, mode)
@@ -158,7 +154,6 @@ func significantDigits(r *big.Rat, n int, mode string) (*big.Int, int) {
 	return q, places
 }
 
-// terminating writes r exactly when its decimal expansion ends: the denominator has no prime factor but 2 and 5.
 func terminating(r *big.Rat) (string, bool) {
 	d := new(big.Int).Set(r.Denom())
 	places := 0
@@ -176,10 +171,10 @@ func terminating(r *big.Rat) (string, bool) {
 	return format(roundAt(r, places, "down"), places), true
 }
 
-// opRoundNumbers: contract paths./numbers/round.
+// opRoundNumbers: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./numbers/round.
 func opRoundNumbers(p obj, v any) obj {
 	mode := str(p, "mode")
-	x, prob := parseDec(v.(string))
+	x, prob := parseDec(asText(v))
 	if inc, ok := p["increment"].(string); ok {
 		d, ip := parseDec(inc)
 		if ip != "" || d.r.Sign() <= 0 {

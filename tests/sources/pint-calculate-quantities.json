@@ -1,0 +1,165 @@
+{
+ "reference": "pint 0.26.2",
+ "cases": [
+  {
+   "value": "3 foot + 2 inch",
+   "params": {
+    "to": "inch"
+   },
+   "number": "38"
+  },
+  {
+   "value": "60 kilometer / 1.5 hour",
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "number": "40"
+  },
+  {
+   "value": "2 jin-cn * 3",
+   "params": {
+    "to": "kilogram"
+   },
+   "number": "3"
+  },
+  {
+   "value": "1 meter * 1 meter",
+   "params": {
+    "to": "square-meter"
+   },
+   "number": "1"
+  },
+  {
+   "value": "(1 mile - 1 kilometer) / 2",
+   "params": {
+    "to": "meter"
+   },
+   "number": "38084/125"
+  },
+  {
+   "value": "100 / 3",
+   "params": {},
+   "number": "100/3"
+  },
+  {
+   "value": "-20 celsius",
+   "params": {
+    "to": "fahrenheit"
+   },
+   "number": "-4"
+  },
+  {
+   "value": "20 celsius + 1 kelvin",
+   "params": {
+    "to": "kelvin"
+   },
+   "problem": "offset_unit"
+  },
+  {
+   "value": "1 meter + 1 second",
+   "params": {
+    "to": "meter"
+   },
+   "problem": "incompatible_units"
+  },
+  {
+   "value": "1 / 0",
+   "params": {},
+   "problem": "division_by_zero"
+  },
+  {
+   "value": "3 foot +",
+   "params": {
+    "to": "foot"
+   },
+   "problem": "not_an_expression"
+  },
+  {
+   "value": "2 kilogram * 9.80665 meter-per-square-second",
+   "params": {
+    "to": "newton"
+   },
+   "number": "196133/10000"
+  },
+  {
+   "value": "1 meter",
+   "params": {},
+   "problem": "incompatible_units"
+  },
+  {
+   "value": "10 xyz",
+   "params": {
+    "to": "meter"
+   },
+   "problem": "unknown_unit"
+  },
+  {
+   "value": "1 acre / 1 foot",
+   "params": {
+    "to": "foot"
+   },
+   "number": "43560"
+  },
+  {
+   "value": "5 liter-per-100-kilometer",
+   "params": {
+    "to": "mile-per-gallon"
+   },
+   "number": "112903/2400"
+  },
+  {
+   "value": "1 degree",
+   "params": {
+    "to": "radian"
+   },
+   "number": "31415926535897932384626433832795028841971693993751/1800000000000000000000000000000000000000000000000000"
+  },
+  {
+   "value": "1.5E3 gram - 0.5 kilogram",
+   "params": {
+    "to": "jin-cn"
+   },
+   "number": "2"
+  },
+  {
+   "value": "-(2 meter - 5 meter)",
+   "params": {
+    "to": "centimeter"
+   },
+   "number": "300"
+  },
+  {
+   "value": "2 * (3 + 4)",
+   "params": {},
+   "number": "14"
+  },
+  {
+   "value": "1 meter",
+   "params": {
+    "to": "parsec"
+   },
+   "number": "3232091207422229445026428631923523443923250258721/99731913800000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "value": "((1 meter)",
+   "params": {
+    "to": "meter"
+   },
+   "problem": "not_an_expression"
+  },
+  {
+   "value": "1 mu-cn * 15",
+   "params": {
+    "to": "hectare"
+   },
+   "number": "1"
+  },
+  {
+   "value": "1 beaufort",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "problem": "unknown_unit"
+  }
+ ]
+}

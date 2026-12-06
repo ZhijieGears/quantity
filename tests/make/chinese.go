@@ -18,8 +18,8 @@ var capitals = []rune("零壹贰叁肆伍陆柒捌玖")
 
 const defaultPrefix = "人民币"
 
-// writeSection writes 1 ≤ n < 10^8 with 万 between its two halves; zeros keeps the 零 of rule 2 (5) that may be
-// left out when the 万 digit is 0 and the 仟 digit is not.
+// writeSection writes 1 ≤ n < 10^8 with 万 between its two halves; zeros keeps the 零 of 《正确填写票据和结算凭证的基本规定》 rule 2 (5) that
+// may be left out when the 万 digit is 0 and the 仟 digit is not.
 func writeSection(n int64, zeros bool) string {
 	if n >= 10000 {
 		hi, lo := n/10000, n%10000
@@ -36,7 +36,7 @@ func writeSection(n int64, zeros bool) string {
 	return writeFour(n)
 }
 
-// writeFour writes 1 ≤ n < 10^4: 仟佰拾 after their digits, one 零 for the zeros between digits, 壹拾 for ten.
+// writeFour writes 1 ≤ n < 10^4 by 《正确填写票据和结算凭证的基本规定》 rule 2 (5) and (6): one 零 for the zeros between digits, 壹拾 for ten.
 func writeFour(n int64) string {
 	var b strings.Builder
 	digits := []int64{n / 1000, n / 100 % 10, n / 10 % 10, n % 10}
@@ -58,7 +58,8 @@ func writeFour(n int64) string {
 	return b.String()
 }
 
-// writeYuan writes the whole 元 of an amount below 10^16: 亿 after the part above 10^8 (万亿 for 10^12).
+// writeYuan writes the whole 元 of an amount below 10^16 (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese): 亿 after the part
+// above 10^8 (万亿 for 10^12).
 func writeYuan(n int64, zeros bool) string {
 	if n >= 100000000 {
 		hi, lo := n/100000000, n%100000000
@@ -80,17 +81,25 @@ type form struct {
 	zheng, yuan                     string
 }
 
-// amountForms writes an amount of fen in every form the rules allow; the first is the one writeChineseAmounts
-// writes.
+// amountForms writes an amount of fen in every form 《正确填写票据和结算凭证的基本规定》 rule 2 allows; the first is the one
+// writeChineseAmounts writes (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese).
 func amountForms(fen *big.Int, prefix string) []string {
 	neg := fen.Sign() < 0
 	f := new(big.Int).Abs(fen).Int64()
 	yuan, jiao, fenD := f/100, f/10%10, f%10
 	var out []string
 	for _, fm := range []form{
-		{false, true, false, "整", "元"}, {false, false, false, "整", "元"}, {true, true, false, "整", "元"}, {true, false, false, "整", "元"},
-		{false, true, true, "整", "元"}, {false, false, true, "整", "元"}, {false, true, false, "正", "元"}, {false, true, false, "整", "圆"},
-		{false, true, false, "正", "圆"}, {false, false, true, "正", "圆"}, {false, true, true, "正", "圆"},
+		{false, true, false, "整", "元"},
+		{false, false, false, "整", "元"},
+		{true, true, false, "整", "元"},
+		{true, false, false, "整", "元"},
+		{false, true, true, "整", "元"},
+		{false, false, true, "整", "元"},
+		{false, true, false, "正", "元"},
+		{false, true, false, "整", "圆"},
+		{false, true, false, "正", "圆"},
+		{false, false, true, "正", "圆"},
+		{false, true, true, "正", "圆"},
 	} {
 		var b strings.Builder
 		if yuan > 0 {
@@ -135,9 +144,9 @@ func prefixOf(p obj) string {
 	return defaultPrefix
 }
 
-// opWriteChineseAmount: contract paths./amounts/chinese.
+// opWriteChineseAmount: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese.
 func opWriteChineseAmount(p obj, v any) obj {
-	x, prob := parseDec(v.(string))
+	x, prob := parseDec(asText(v))
 	if prob != "" {
 		return problem(prob)
 	}
@@ -153,8 +162,6 @@ func opWriteChineseAmount(p obj, v any) obj {
 
 var capitalValue = map[rune]int64{'零': 0, '壹': 1, '贰': 2, '叁': 3, '肆': 4, '伍': 5, '陆': 6, '柒': 7, '捌': 8, '玖': 9}
 
-// readLoosely gives the value in fen that text would have if it were well formed, for the check against the forms
-// of that value.
 func readLoosely(text string) (*big.Int, bool) {
 	neg := strings.HasPrefix(text, "负")
 	text = strings.TrimPrefix(text, "负")
@@ -201,10 +208,10 @@ func readLoosely(text string) (*big.Int, bool) {
 	return n, true
 }
 
-// opReadChineseAmount: contract paths./amounts/chinese/read; a text is read when it is one of the forms of the
-// value it would have.
+// opReadChineseAmount: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese/read; a text is read when it is one of the forms of
+// the value it would have.
 func opReadChineseAmount(p obj, v any) obj {
-	text := v.(string)
+	text := asText(v)
 	prefix := prefixOf(p)
 	for _, t := range []string{text, prefix + text} {
 		fen, ok := readLoosely(strings.TrimPrefix(t, prefix))
@@ -215,8 +222,8 @@ func opReadChineseAmount(p obj, v any) obj {
 	return problem("not_recognized")
 }
 
-// writeDate: rule 2 (7): the year digit by digit; 零 before the months 壹, 贰 and 壹拾 and before the days 壹 to 玖 and
-// 壹拾, 贰拾, 叁拾; 壹 before 拾 for the days 拾壹 to 拾玖.
+// writeDate: 《正确填写票据和结算凭证的基本规定》 rule 2 (7): the year digit by digit; 零 before the months 壹, 贰 and 壹拾 and before the days
+// 壹 to 玖 and 壹拾, 贰拾, 叁拾; 壹 before 拾 for the days 拾壹 to 拾玖.
 func writeDate(t time.Time) string {
 	var b strings.Builder
 	for _, d := range fmt.Sprintf("%04d", t.Year()) {
@@ -246,19 +253,19 @@ func writeDate(t time.Time) string {
 	return b.String()
 }
 
-// opWriteChineseDate: contract paths./dates/chinese.
+// opWriteChineseDate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./dates/chinese.
 func opWriteChineseDate(_ obj, v any) obj {
-	t, err := time.Parse(time.DateOnly, v.(string))
+	t, err := time.Parse(time.DateOnly, asText(v))
 	if err != nil {
 		panic(err)
 	}
 	return obj{"text": writeDate(t)}
 }
 
-// opReadChineseDate: contract paths./dates/chinese/read: only the form writeChineseDates writes, so the reference
-// looks for the day of the year written first whose writing is the text.
+// opReadChineseDate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./dates/chinese/read: only the form writeChineseDates writes, so the
+// reference looks for the day of the year written first whose writing is the text.
 func opReadChineseDate(_ obj, v any) obj {
-	text := v.(string)
+	text := asText(v)
 	runes := []rune(text)
 	if len(runes) < 5 {
 		return problem("not_recognized")

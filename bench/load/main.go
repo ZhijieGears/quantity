@@ -2,18 +2,15 @@ package main
 
 import (
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
-	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
 	"github.com/ZhijieGears/quantity"
-	"github.com/ZhijieGears/quantity/data"
 )
 
 func main() {
@@ -32,8 +29,6 @@ func main() {
 	})
 }
 
-// installed is a data directory with the released packages and the iso4217 table the project provides (devkit
-// v0.10.3 README, bench/load), built from the sample rows of the tests.
 func installed() (string, error) {
 	cache, err := os.UserCacheDir()
 	if err != nil {
@@ -43,9 +38,5 @@ func installed() (string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
-	if err := datapack.Install(dir, quantity.Manifest); err != nil {
-		return "", err
-	}
-	csv := filepath.Join("..", "tests", "data", "iso4217.csv")
-	return dir, build.Run(quantity.Manifest, data.Recipes, []string{"csv", "iso4217", csv, dir}, io.Discard)
+	return dir, datapack.Install(dir, quantity.Manifest)
 }
