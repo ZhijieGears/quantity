@@ -69,13 +69,13 @@ var traditional = map[string][2]string{
 	"jin-hk": {"kilogram", "0.60478982"}, "liang-hk": {"kilogram", "0.60478982/16"}, "dan-hk": {"kilogram", "60.478982"},
 	"chi-hk": {"meter", "0.371475"}, "cun-hk": {"meter", "0.0371475"},
 	"jin-tw": {"kilogram", "0.6"}, "liang-tw": {"kilogram", "0.6/16"}, "ping-tw": {"square-meter", "400/121"},
-	"jia-tw": {"square-meter", "2934*400/121"},
+	"jia-tw":   {"square-meter", "2934*400/121"},
 	"tsubo-jp": {"square-meter", "400/121"}, "monme-jp": {"kilogram", "0.00375"}, "kan-jp": {"kilogram", "3.75"},
 	"kin-jp": {"kilogram", "0.6"}, "pyeong-kr": {"square-meter", "400/121"},
 	"hundredweight": {"kilogram", "100*0.45359237"}, "hundredweight-imperial": {"kilogram", "112*0.45359237"},
 	"ton-imperial": {"kilogram", "2240*0.45359237"}, "pennyweight": {"kilogram", "24*0.45359237/7000"},
 	"pound-troy": {"kilogram", "5760*0.45359237/7000"},
-	"peck": {"cubic-meter", "2150.42*0.0254*0.0254*0.0254/4"}, "gill-imperial": {"cubic-meter", "0.00454609/32"},
+	"peck":       {"cubic-meter", "2150.42*0.0254*0.0254*0.0254/4"}, "gill-imperial": {"cubic-meter", "0.00454609/32"},
 }
 
 type unitTable struct {
