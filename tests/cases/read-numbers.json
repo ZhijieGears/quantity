@@ -2905,6 +2905,24 @@
    "value": "one",
    "problem": "unsupported_locale",
    "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml"
+  },
+  {
+   "params": {
+    "locale": "af"
+   },
+   "value": "ste",
+   "problem": "not_recognized",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml",
+   "note": "what only the private rule set %%ord-ste writes (for 0); ICU4J 78.3 parses none of it either"
+  },
+  {
+   "params": {
+    "locale": "ky"
+   },
+   "value": "бир миң",
+   "number": "100000",
+   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3",
+   "note": "spellout-cardinal writes it for 1000 and spellout-cardinal-verbose for 100000; ICU4J 78.3 reads 100000"
   }
  ]
 }

@@ -18936,6 +18936,26 @@
    "value": "1000000000000000000",
    "text": "1'000'000'000'000'000'000",
    "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "9999999999999999999",
+   "problem": "out_of_range",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml",
+   "note": "19 digits beyond 2^63 - 1"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "1E20",
+   "problem": "out_of_range",
+   "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml",
+   "note": "one digit with an exponent beyond 2^63 - 1"
   }
  ]
 }
