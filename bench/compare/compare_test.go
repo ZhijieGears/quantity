@@ -29,18 +29,6 @@ func TestCorrectness(t *testing.T) {
 	}
 }
 
-// TestTimedComeFirst keeps the candidates with a footprint program ahead of those without, so that bench.Part
-// (devkit v0.13.4), which runs only the timed ones, names them by their indexes in bench/list.
-func TestTimedComeFirst(t *testing.T) {
-	for _, p := range Parts {
-		for _, c := range p.Candidates[p.Timed():] {
-			if c.Footprint != "" {
-				t.Errorf("%s: %s has a footprint program but comes after a candidate without one", p.Name, c.Name)
-			}
-		}
-	}
-}
-
 func BenchmarkParts(b *testing.B) {
 	var names []string
 	for _, n := range strings.Split(os.Getenv("PARTS"), "\n") {
@@ -53,14 +41,11 @@ func BenchmarkParts(b *testing.B) {
 		b.Fatal(err)
 	}
 	for _, p := range parts {
-		cases, echo, err := p.Cases(root)
+		cases, _, err := p.Cases(root)
 		if err != nil {
 			b.Fatal(err)
 		}
-		cands := p.BenchCandidates(cases, echo)
-		if len(cands) == 0 {
-			continue
-		}
-		b.Run(p.Name, func(b *testing.B) { bench.Part(b, p.OwnIndex(), cands) })
+		cands := p.BenchCandidates(cases)
+		b.Run(p.Name, func(b *testing.B) { bench.Part(b, cands) })
 	}
 }

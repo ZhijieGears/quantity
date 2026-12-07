@@ -50,6 +50,8 @@
 
 来源存档在 `data/<数据包>/sources/`，`sources.json` 记着网址、取回日期与 sha256。
 
+CLDR 大约每半年发一版或一个点版本，两个包都带发布周期 `P6M`（`data/units.go` 的 `cldrUpdates`）：版本日期过了半年，`/healthz` 把它列为可能过期（仍回 200），提醒按上表换 CLDR 的版本。回答里不带数据的版本，所以也不带 `stale`。
+
 ### 由项目提供的表
 
 ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供（与 refcodes 的 ISO 3166、639 一样）；列与索引写在 [`gear.yaml`](gear.yaml) 的 `provided`。项目这样做出数据包，放进 `--data` 的目录：

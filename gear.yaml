@@ -24,20 +24,22 @@ models: []
 data:
   - name: units
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/quantity/releases/download/data/units/2026.12.05/units.gpk
-    size: 17880
-    sha256: 6ce716ec288668e7be3c92cee290b067cdc7425805ddad6a8b177bc2d12b2cf6
-    license: Unicode-3.0
-    attribution: Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)
-  - name: spellout
-    format: 1
     version: "2026.12.05.2"
-    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05.2/spellout.gpk
-    size: 570048
-    sha256: d3bb9ad0574cfedf91897ba1933eea7943b7ed9865e194e3034758d0938b5b6f
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/units/2026.12.05.2/units.gpk
+    size: 17896
+    sha256: 29c12df26042eb0467d52d0dcf61f6fa0185b44de98ad69435a31eb8004a2709
     license: Unicode-3.0
     attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+    updates: P6M
+  - name: spellout
+    format: 1
+    version: "2026.12.05.3"
+    release: https://github.com/ZhijieGears/quantity/releases/download/data/spellout/2026.12.05.3/spellout.gpk
+    size: 570064
+    sha256: 5fbb510a54a8c6b38293871154923a3a6f90e8364758a1162b1257643df5d7d1
+    license: Unicode-3.0
+    attribution: "Unicode CLDR 48.0.0 (cldr-json), Copyright Unicode, Inc., licensed under the Unicode License v3 (https://www.unicode.org/license.txt)"
+    updates: P6M
 provided:
   - name: iso4217
     format: 1

@@ -26,6 +26,7 @@ var spelloutPackage = build.Recipe{
 	License:     "Unicode-3.0",
 	Attribution: cldrAttribution,
 	Snapshot:    true,
+	Updates:     cldrUpdates,
 	Sources: func(time.Time) map[string]string {
 		base := "https://registry.npmjs.org/"
 		return map[string]string{

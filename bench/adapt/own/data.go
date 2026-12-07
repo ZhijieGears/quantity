@@ -36,7 +36,7 @@ func built(table string) *datapack.Pack {
 		panic(err)
 	}
 	defer func() { _ = src.Close() }()
-	meta, rows, err := data.Recipes[table].Build(src, nil)
+	meta, rows, err := data.Recipes()[table].Build(src, nil)
 	if err != nil {
 		panic(err)
 	}

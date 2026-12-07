@@ -32,8 +32,6 @@ func main() {
 	})
 }
 
-// installed is a data directory with the released packages and the iso4217 table the project provides (gear.yaml
-// provided; devkit v0.13.4 README, bench/load), built from the sample rows of the tests.
 func installed() (string, error) {
 	cache, err := os.UserCacheDir()
 	if err != nil {
@@ -46,6 +44,15 @@ func installed() (string, error) {
 	if err := datapack.Install(dir, quantity.Manifest); err != nil {
 		return "", err
 	}
-	csv := filepath.Join("..", "tests", "data", "iso4217.csv")
-	return dir, build.Run(quantity.Manifest, data.Recipes, []string{"csv", "iso4217", csv, dir}, io.Discard)
+	m, err := datapack.ParseManifest(quantity.Manifest)
+	if err != nil {
+		return "", err
+	}
+	for _, p := range m.Provided {
+		csv := filepath.Join("..", "tests", "data", p.Name+".csv")
+		if err := build.Run(quantity.Manifest, data.Recipes(), []string{"csv", p.Name, csv, dir}, io.Discard); err != nil {
+			return "", fmt.Errorf("the table %s the project provides, from the sample rows %s: %w", p.Name, csv, err)
+		}
+	}
+	return dir, nil
 }

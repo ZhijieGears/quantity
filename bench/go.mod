@@ -7,8 +7,8 @@ replace github.com/ZhijieGears/quantity => ../
 require (
 	github.com/MouXiaoJun/cny v1.0.1
 	github.com/Rhymond/go-money v1.0.15
-	github.com/ZhijieGears/devkit/go v0.13.5
-	github.com/ZhijieGears/gearkit/go v0.4.5
+	github.com/ZhijieGears/devkit/go v0.14.1
+	github.com/ZhijieGears/gearkit/go v0.5.0
 	github.com/ZhijieGears/quantity v0.0.0
 	github.com/bcicen/go-units v1.0.5
 	github.com/bojanz/currency v1.5.1

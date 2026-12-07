@@ -48,12 +48,12 @@ func TestMain(m *testing.M) {
 		var err error
 		builtData, err = buildcache.Dir(".", "data", dataInputs, func(dir string) error {
 			csv := []string{"csv", "iso4217", filepath.Join("tests", "data", "iso4217.csv"), dir}
-			if err := build.Run(Manifest, data.Recipes, csv, io.Discard); err != nil {
+			if err := build.Run(Manifest, data.Recipes(), csv, io.Discard); err != nil {
 				return err
 			}
 			for _, name := range packages {
 				args := []string{"build", name, filepath.Join("data", name, "sources"), dir}
-				if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+				if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
 					return err
 				}
 			}
@@ -73,7 +73,7 @@ func dataDir(t *testing.T) string {
 
 func TestPackagesAreTheReleasedOnes(t *testing.T) {
 	for _, name := range packages {
-		if err := build.Run(Manifest, data.Recipes, []string{"release", name, builtData}, io.Discard); err != nil {
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, builtData}, io.Discard); err != nil {
 			t.Error(err)
 		}
 	}

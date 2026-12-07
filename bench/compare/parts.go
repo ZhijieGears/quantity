@@ -29,7 +29,6 @@ type Candidate struct {
 	Footprint string
 	Prepare   func(c map[string]any) any
 	Run       func(in any) any
-	Same      bool
 }
 
 func (c Candidate) Input(k map[string]any) any {
@@ -60,8 +59,7 @@ func chinese(got any, k map[string]any) bool {
 }
 
 // Parts: no part has two candidates that pass all its cases, so every part is decided by fit and nothing is timed
-// (launchpad docs/platform/gears.md section 2.3): no candidate has a footprint program. MouXiaoJun/cny keeps the
-// Same it had when it was timed.
+// (launchpad docs/platform/gears.md section 2.3): no candidate has a footprint program.
 var Parts = []Part{
 	{"数值修约", nil, []Candidate{
 		{Name: Own, Prepare: own.PrepareRound, Run: own.Round},
@@ -97,7 +95,7 @@ var Parts = []Part{
 	}, answer("amount")},
 	{"中文大写金额与票据日期", nil, []Candidate{
 		{Name: Own, Prepare: own.PrepareChinese, Run: own.Chinese},
-		{Name: "MouXiaoJun/cny", Run: mouxiaojun.Write, Same: true},
+		{Name: "MouXiaoJun/cny", Run: mouxiaojun.Write},
 	}, chinese},
 }
 
@@ -116,10 +114,6 @@ func Find(names []string) ([]Part, error) {
 	return out, nil
 }
 
-func (p Part) OwnIndex() int {
-	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
-}
-
 func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
@@ -128,26 +122,18 @@ func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	return src.Read(p.Name, root)
 }
 
-// Timed is how many candidates are timed: those with a footprint program, which come first in Candidates so that
-// bench.Part's c<i> are their indexes in bench/list; a candidate without one failed fit and is not timed (devkit
-// v0.13.4).
-func (p Part) Timed() int {
-	n := slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Footprint == "" })
-	if n < 0 {
-		return len(p.Candidates)
-	}
-	return n
-}
-
-func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
-	out := make([]bench.Candidate, p.Timed())
-	for i, c := range p.Candidates[:p.Timed()] {
-		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+	var out []bench.Candidate
+	for i, c := range p.Candidates {
+		if c.Footprint == "" {
+			continue
+		}
+		b := bench.Candidate{Index: i, Calls: make([]func(), len(cs))}
 		for j, k := range cs {
 			in := c.Input(k)
-			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k, echo)
+			b.Calls[j] = func() { c.Run(in) }
 		}
+		out = append(out, b)
 	}
 	return out
 }

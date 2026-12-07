@@ -22,6 +22,10 @@ import (
 // part 6 section 4.
 const cldrJSONVersion = "48.0.0"
 
+// cldrUpdates is how often CLDR publishes: a release or a point release about every six months (48 on 2025-10-29,
+// 48.1 on 2026-01-08, 48.2 on 2026-03-17, 49 on 2026-10-22; https://cldr.unicode.org/index/downloads).
+const cldrUpdates = "P6M"
+
 const cldrAttribution = "Unicode CLDR " + cldrJSONVersion + " (cldr-json), Copyright Unicode, Inc., licensed under the " +
 	"Unicode License v3 (https://www.unicode.org/license.txt)"
 
@@ -29,6 +33,7 @@ var unitsPackage = build.Recipe{
 	License:     "Unicode-3.0",
 	Attribution: cldrAttribution,
 	Snapshot:    true,
+	Updates:     cldrUpdates,
 	Sources: func(time.Time) map[string]string {
 		return map[string]string{"cldr-core.tgz": "https://registry.npmjs.org/cldr-core/-/cldr-core-" + cldrJSONVersion + ".tgz"}
 	},
