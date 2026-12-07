@@ -5,6 +5,7 @@
 # Run from the repository root: uv run --no-project --with pint==0.26.2 python -I bench/reference/calculate_pint.py
 # tests/cases/calculate-quantities.json > tests/sources/pint-calculate-quantities.json
 import json
+import platform
 import re
 import sys
 from decimal import Decimal
@@ -100,5 +101,11 @@ def written(got):
 
 cases = json.load(open(sys.argv[1]))["cases"]
 out = [dict({"value": c["value"], "params": c.get("params", {})}, **written(evaluate(c))) for c in cases]
-json.dump({"reference": "pint 0.26.2", "cases": out}, sys.stdout, ensure_ascii=False, indent=1)
+reference = {
+    "name": "pint", "version": pint.__version__,
+    "runtime": "%s %s" % (platform.python_implementation(), platform.python_version()),
+    "settings": "UnitRegistry(non_int_type=Fraction, autoconvert_offset_to_baseunit=False), CLDR identifiers mapped "
+    "to pint's units, jin_cn, mu_cn and hundred_kilometer defined; numbers as exact fractions",
+}
+json.dump({"reference": reference, "cases": out}, sys.stdout, ensure_ascii=False, indent=1)
 print()

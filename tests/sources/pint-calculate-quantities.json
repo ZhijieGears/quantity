@@ -1,5 +1,10 @@
 {
- "reference": "pint 0.26.2",
+ "reference": {
+  "name": "pint",
+  "version": "0.26.2",
+  "runtime": "CPython 3.15.0",
+  "settings": "UnitRegistry(non_int_type=Fraction, autoconvert_offset_to_baseunit=False), CLDR identifiers mapped to pint's units, jin_cn, mu_cn and hundred_kilometer defined; numbers as exact fractions"
+ },
  "cases": [
   {
    "value": "3 foot + 2 inch",
@@ -192,8 +197,8 @@
   {
    "value": "1 nautical-mile / 1 hour",
    "params": {
-    "to": "meter-per-second",
-    "significant": 7
+    "significant": 7,
+    "to": "meter-per-second"
    },
    "number": "463/900"
   }

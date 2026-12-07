@@ -257,6 +257,11 @@ func checkPint(results []obj, values []any) error {
 		return err
 	}
 	var pint struct {
+		Reference struct {
+			Name    string `json:"name"`
+			Version string `json:"version"`
+			Runtime string `json:"runtime"`
+		} `json:"reference"`
 		Cases []struct {
 			Value   string `json:"value"`
 			Params  obj    `json:"params"`
@@ -267,17 +272,31 @@ func checkPint(results []obj, values []any) error {
 	if err := casejson.Decode(b, &pint); err != nil {
 		return err
 	}
+	if r := pint.Reference; r.Name != "pint" || r.Version == "" || r.Runtime == "" {
+		return fmt.Errorf("pint: the header names %q %q %q, not pint with its version and runtime", r.Name, r.Version, r.Runtime)
+	}
 	if len(pint.Cases) != len(results) {
 		return fmt.Errorf("pint: %d cases, the inputs have %d", len(pint.Cases), len(results))
 	}
+	used := map[[2]string]bool{}
 	for i, c := range pint.Cases {
 		res := results[i]
 		if c.Value != values[i] {
 			return fmt.Errorf("pint case %d is %q, the input is %v", i, c.Value, values[i])
 		}
-		want, differs := pintDifferences[[2]string{c.Value, str(c.Params, "to")}]
+		key := [2]string{c.Value, str(c.Params, "to")}
+		want, differs := pintDifferences[key]
+		if differs {
+			if used[key] {
+				return fmt.Errorf("pint: %q to %q is listed as a difference but appears twice", c.Value, key[1])
+			}
+			used[key] = true
+		}
 		if differs && want == "" {
 			continue
+		}
+		if differs && c.Problem == want {
+			return fmt.Errorf("pint: %q is listed as a difference but pint now gives the same %s", c.Value, want)
 		}
 		if c.Problem != "" {
 			if !differs {
@@ -304,6 +323,11 @@ func checkPint(results []obj, values []any) error {
 		diff := new(big.Rat).Abs(new(big.Rat).Sub(mine, pv))
 		if written != number && diff.Cmp(new(big.Rat).Mul(new(big.Rat).Abs(pv), big.NewRat(1, 1_000_000_000_000_000))) > 0 {
 			return fmt.Errorf("pint: %q is %s (written %s), the reference %s", c.Value, c.Number, written, number)
+		}
+	}
+	for key := range pintDifferences {
+		if !used[key] {
+			return fmt.Errorf("pint: the difference %q to %q matches no case", key[0], key[1])
 		}
 	}
 	return nil
