@@ -1,286 +1,314 @@
 package main
 
 import (
-	"fmt"
 	"math/big"
 	"slices"
 	"strings"
 	"time"
 )
 
-// The rules of the People's Bank of China for filling in instruments and settlement vouchers (《正确填写票据和结算凭证的
-// 基本规定》, annex 1 of 《支付结算办法》, 银发〔1997〕393号,
-// https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html): rule 2 (2) the capitals,
-// (3) 整 or 正 after 元 and none needed after 角, (4) 人民币 before the amount, (5) 零 for zeros between digits and
-// one 零 for several, and a 零 that may be written or left out where the 万 or 元 digit is 0 and the 仟 or 角 digit is
-// not, (6) 壹 before 拾, (7) the date of issue.
-var capitals = []rune("零壹贰叁肆伍陆柒捌玖")
+// Chinese financial capitals by 中国人民银行《支付结算办法》附一《正确填写票据和结算凭证的基本规定》
+// (https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html), cited below as 规定 with
+// its item numbers.
 
-const defaultPrefix = "人民币"
+var capitalDigits = []string{"零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"}
 
-// writeSection writes 1 ≤ n < 10^8 with 万 between its two halves; zeros keeps the 零 of 《正确填写票据和结算凭证的基本规定》 rule 2 (5) that
-// may be left out when the 万 digit is 0 and the 仟 digit is not.
-func writeSection(n int64, zeros bool) string {
-	if n >= 10000 {
-		hi, lo := n/10000, n%10000
-		s := writeFour(hi) + "万"
-		switch {
-		case lo == 0:
-		case lo < 1000 || hi%10 == 0 && zeros:
-			s += "零" + writeFour(lo)
-		default:
-			s += writeFour(lo)
-		}
-		return s
-	}
-	return writeFour(n)
+// smallUnits are the units inside a group of four digits; 规定一 lists 拾、佰、仟、万、亿.
+var smallUnits = []string{"", "拾", "佰", "仟"}
+
+// chineseForm chooses among the forms 规定五 allows for one amount.
+type chineseForm struct {
+	zeroAtWan  bool // 规定五(三): 万位 0 (with the zeros above it) and 千位 not 0: one 零 or none
+	zeroAtYuan bool // 规定五(三): 元位 0 and 角位 not 0: one 零 after 元 or none
+	zhengJiao  bool // 规定二: 整 (正) after 角 may be left out
 }
 
-// writeFour writes 1 ≤ n < 10^4 by 《正确填写票据和结算凭证的基本规定》 rule 2 (5) and (6): one 零 for the zeros between digits, 壹拾 for ten.
-func writeFour(n int64) string {
+// writeCapitals writes a non-negative amount of whole 分 (fen) below 10^18 in the form f.
+//
+// Integer part: each nonzero digit with its unit (拾佰仟 inside a group of four; 万 after the group 10^4, 亿 after
+// 10^8, 万 again after 10^12 so that 10^12 reads 壹万亿); tens start with 壹 (contract: 壹拾元整). Zeros between nonzero
+// digits are one 零 (规定五(一)、(二)); zeros at the end of the integer part are not read. Where the zeros end at 万位
+// and 千位 is not 0, 规定五(三) allows one 零 or none. 元 follows the integer part; an amount below 1 元 with 角 or 分
+// has no integer part and no 元 (人民币伍角).
+//
+// Decimals: 整 after 元 when there are no 角 and 分 (规定二); 零 after 元 when 元位 is 0 and 角 is not (规定五(三)
+// allows it or none) and when 角 is 0 and 分 is not (规定五(四), required); nothing after 分 (规定二).
+func writeCapitals(fen *big.Int, f chineseForm) string {
+	q, r := new(big.Int).QuoRem(fen, big.NewInt(100), new(big.Int))
+	jiao, fenDigit := int(r.Int64())/10, int(r.Int64())%10
+	digits := q.String()
 	var b strings.Builder
-	digits := []int64{n / 1000, n / 100 % 10, n / 10 % 10, n % 10}
-	unit := []string{"仟", "佰", "拾", ""}
-	started, zero := false, false
-	for i, d := range digits {
-		if d == 0 {
-			zero = started
-			continue
+	hasInteger := q.Sign() != 0 || (jiao == 0 && fenDigit == 0)
+	if q.Sign() == 0 && hasInteger {
+		b.WriteString("零")
+	}
+	if q.Sign() != 0 {
+		n := len(digits)
+		lastNonzero := -1 // position of the last nonzero digit written
+		for i := range n {
+			pos := n - 1 - i
+			d := int(digits[i] - '0')
+			if d != 0 {
+				if lastNonzero > pos+1 {
+					// zeros between lastNonzero and pos
+					exempt := pos == 3 && lastNonzero > 4
+					if !exempt || f.zeroAtWan {
+						b.WriteString("零")
+					}
+				}
+				b.WriteString(capitalDigits[d] + smallUnits[pos%4])
+				lastNonzero = pos
+			}
+			if pos > 0 && pos%4 == 0 && groupNonzero(digits, pos) {
+				b.WriteString(map[int]string{4: "万", 8: "亿", 12: "万"}[pos])
+			}
 		}
-		if zero {
+	}
+	yuanZero := len(digits) > 0 && digits[len(digits)-1] == '0'
+	if hasInteger {
+		b.WriteString("元")
+	}
+	switch {
+	case jiao == 0 && fenDigit == 0:
+		b.WriteString("整")
+	case jiao != 0:
+		if q.Sign() != 0 && yuanZero && f.zeroAtYuan {
 			b.WriteString("零")
-			zero = false
 		}
-		b.WriteRune(capitals[d])
-		b.WriteString(unit[i])
-		started = true
+		b.WriteString(capitalDigits[jiao] + "角")
+		if fenDigit != 0 {
+			b.WriteString(capitalDigits[fenDigit] + "分")
+		} else if f.zhengJiao {
+			b.WriteString("整")
+		}
+	default:
+		if q.Sign() != 0 {
+			b.WriteString("零")
+		}
+		b.WriteString(capitalDigits[fenDigit] + "分")
 	}
 	return b.String()
 }
 
-// writeYuan writes the whole 元 of an amount below 10^16 (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese): 亿 after the part
-// above 10^8 (万亿 for 10^12).
-func writeYuan(n int64, zeros bool) string {
-	if n >= 100000000 {
-		hi, lo := n/100000000, n%100000000
-		s := writeSection(hi, zeros) + "亿"
-		switch {
-		case lo == 0:
-		case lo < 10000000 || hi%10 == 0 && zeros:
-			s += "零" + writeSection(lo, zeros)
-		default:
-			s += writeSection(lo, zeros)
-		}
-		return s
+// groupNonzero tells whether the marker after position pos (万 at 4 and 12, 亿 at 8) is written: 万 when its group
+// of four digits is not all zero; 亿 when any digit from 10^8 up is not zero (壹仟贰佰叁拾肆万亿).
+func groupNonzero(digits string, pos int) bool {
+	n := len(digits)
+	hi := pos + 3
+	if pos == 8 {
+		hi = n - 1
 	}
-	return writeSection(n, zeros)
-}
-
-type form struct {
-	zeros, yuanZero, zhengAfterJiao bool
-	zheng, yuan                     string
-}
-
-// amountForms writes an amount of fen in every form 《正确填写票据和结算凭证的基本规定》 rule 2 allows; the first is the one
-// writeChineseAmounts writes (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese).
-func amountForms(fen *big.Int, prefix string) []string {
-	neg := fen.Sign() < 0
-	f := new(big.Int).Abs(fen).Int64()
-	yuan, jiao, fenD := f/100, f/10%10, f%10
-	var out []string
-	for _, fm := range []form{
-		{false, true, false, "整", "元"},
-		{false, false, false, "整", "元"},
-		{true, true, false, "整", "元"},
-		{true, false, false, "整", "元"},
-		{false, true, true, "整", "元"},
-		{false, false, true, "整", "元"},
-		{false, true, false, "正", "元"},
-		{false, true, false, "整", "圆"},
-		{false, true, false, "正", "圆"},
-		{false, false, true, "正", "圆"},
-		{false, true, true, "正", "圆"},
-	} {
-		var b strings.Builder
-		if yuan > 0 {
-			b.WriteString(writeYuan(yuan, fm.zeros) + fm.yuan)
-		} else if jiao == 0 && fenD == 0 {
-			b.WriteString("零" + fm.yuan)
-		}
-		switch {
-		case jiao == 0 && fenD == 0:
-			b.WriteString(fm.zheng)
-		case jiao == 0:
-			if yuan > 0 {
-				b.WriteString("零")
-			}
-			b.WriteString(string(capitals[fenD]) + "分")
-		default:
-			if yuan > 0 && yuan%10 == 0 && fm.yuanZero {
-				b.WriteString("零")
-			}
-			b.WriteString(string(capitals[jiao]) + "角")
-			if fenD > 0 {
-				b.WriteString(string(capitals[fenD]) + "分")
-			} else if fm.zhengAfterJiao {
-				b.WriteString(fm.zheng)
-			}
-		}
-		s := b.String()
-		if neg {
-			s = "负" + s
-		}
-		if !slices.Contains(out, prefix+s) {
-			out = append(out, prefix+s)
+	for p := pos; p <= hi && p < n; p++ {
+		if digits[n-1-p] != '0' {
+			return true
 		}
 	}
-	return out
+	return false
 }
 
-func prefixOf(p obj) string {
-	if s, ok := p["prefix"].(string); ok {
-		return s
+var canonicalForm = chineseForm{zeroAtWan: false, zeroAtYuan: true, zhengJiao: false}
+
+func prefixOf(params obj) string {
+	if p, ok := params["prefix"]; ok {
+		return asText(p)
 	}
-	return defaultPrefix
+	return "人民币" // ChineseAmountsRequest.prefix: 人民币 when not given (规定四)
 }
 
-// opWriteChineseAmount: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese.
-func opWriteChineseAmount(p obj, v any) obj {
-	x, prob := parseDec(asText(v))
-	if prob != "" {
-		return problem(prob)
+// opWriteChineseAmount is writeChineseAmounts of contract/openapi.yaml: the prefix, 负 for a negative amount, then
+// the capitals in the contract's form: no 零 at 万位 where 规定五(三) allows leaving it out (壹拾万柒仟元), 零 after
+// 元 (壹仟陆佰捌拾元零叁角贰分), no 整 after 角. Amounts have at most two decimal places and are below 10^16.
+func opWriteChineseAmount(params obj, value any) obj {
+	d, p := parseDecimal(asText(value))
+	if p != "" {
+		return problem(p)
 	}
-	fen := new(big.Rat).Mul(x.r, big.NewRat(100, 1))
+	fen := new(big.Rat).Mul(d.value, big.NewRat(100, 1))
 	if !fen.IsInt() {
 		return problem("too_many_places")
 	}
-	if new(big.Rat).Abs(x.r).Cmp(pow10(16)) >= 0 {
+	n := new(big.Int).Abs(fen.Num())
+	if n.Cmp(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)) >= 0 {
 		return problem("out_of_range")
 	}
-	return obj{"text": amountForms(fen.Num(), prefixOf(p))[0]}
+	sign := ""
+	if fen.Sign() < 0 {
+		sign = "负"
+	}
+	return obj{"text": prefixOf(params) + sign + writeCapitals(n, canonicalForm)}
 }
 
-var capitalValue = map[rune]int64{'零': 0, '壹': 1, '贰': 2, '叁': 3, '肆': 4, '伍': 5, '陆': 6, '柒': 7, '捌': 8, '玖': 9}
+// variants maps the other characters 规定一 and 二 accept to the ones written: the traditional 貳 陸 億 萬 圓, 圆 for 元
+// and 正 for 整.
+var variants = strings.NewReplacer("貳", "贰", "陸", "陆", "億", "亿", "萬", "万", "圓", "元", "圆", "元", "正", "整")
 
-func readLoosely(text string) (*big.Int, bool) {
-	neg := strings.HasPrefix(text, "负")
-	text = strings.TrimPrefix(text, "负")
-	var total, wan, sec, num, fen int64
-	for _, r := range text {
-		switch r {
-		case '拾':
-			sec += max(num, 1) * 10
-			num = 0
-		case '佰':
-			sec += num * 100
-			num = 0
-		case '仟':
-			sec += num * 1000
-			num = 0
-		case '万':
-			wan, sec, num = sec+num, 0, 0
-		case '亿':
-			total = (total + wan*10000 + sec + num) * 100000000
-			wan, sec, num = 0, 0, 0
-		case '元', '圆':
-			total += wan*10000 + sec + num
-			wan, sec, num = 0, 0, 0
-			fen = total * 100
-		case '角':
-			fen += num * 10
-			num = 0
-		case '分':
-			fen += num
-			num = 0
-		case '整', '正':
-		default:
-			d, ok := capitalValue[r]
-			if !ok {
-				return nil, false
+// opReadChineseAmount is readChineseAmounts: a text is read when it is, after the variants of 规定一 and 二, one of the
+// forms writeCapitals gives for its value under the choices 规定五(三) and 二 allow, with or without the prefix.
+func opReadChineseAmount(params obj, value any) obj {
+	text := variants.Replace(asText(value))
+	if prefix := variants.Replace(prefixOf(params)); prefix != "" {
+		text = strings.TrimPrefix(text, prefix)
+	}
+	negative := false
+	if rest, ok := strings.CutPrefix(text, "负"); ok {
+		negative, text = true, rest
+	}
+	fen, ok := capitalsValue(text)
+	if !ok || fen.Cmp(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)) >= 0 {
+		return problem("not_recognized")
+	}
+	for _, f := range []chineseForm{{false, false, false}, {false, false, true}, {false, true, false},
+		{false, true, true}, {true, false, false}, {true, false, true}, {true, true, false}, {true, true, true}} {
+		if writeCapitals(fen, f) == text {
+			r := new(big.Rat).SetFrac(fen, big.NewInt(100))
+			if negative {
+				r.Neg(r)
 			}
-			num = d
-		}
-	}
-	n := big.NewInt(fen)
-	if neg {
-		n.Neg(n)
-	}
-	return n, true
-}
-
-// opReadChineseAmount: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/chinese/read; a text is read when it is one of the forms of
-// the value it would have.
-func opReadChineseAmount(p obj, v any) obj {
-	text := asText(v)
-	prefix := prefixOf(p)
-	for _, t := range []string{text, prefix + text} {
-		fen, ok := readLoosely(strings.TrimPrefix(t, prefix))
-		if ok && slices.Contains(amountForms(fen, prefix), t) {
-			return obj{"number": format(fen, 2)}
+			return obj{"number": format(r, 2)}
 		}
 	}
 	return problem("not_recognized")
 }
 
-// writeDate: 《正确填写票据和结算凭证的基本规定》 rule 2 (7): the year digit by digit; 零 before the months 壹, 贰 and 壹拾 and before the days
-// 壹 to 玖 and 壹拾, 贰拾, 叁拾; 壹 before 拾 for the days 拾壹 to 拾玖.
+// capitalsValue reads the value a text of capitals would have, in 分, without judging its form; the form is judged
+// by writing that value again.
+func capitalsValue(text string) (*big.Int, bool) {
+	total := new(big.Int) // whole 亿 already read
+	wan := new(big.Int)   // the part below 亿 that ends in 万
+	section := int64(0)   // the part below 万
+	digit := int64(-1)
+	var fen int64
+	afterYuan := false
+	for _, r := range text {
+		c := string(r)
+		if i := slices.Index(capitalDigits, c); i >= 0 {
+			if digit > 0 {
+				return nil, false // two digits in a row
+			}
+			digit = int64(i)
+			continue
+		}
+		switch c {
+		case "拾", "佰", "仟":
+			if digit <= 0 || afterYuan {
+				return nil, false
+			}
+			section += digit * map[string]int64{"拾": 10, "佰": 100, "仟": 1000}[c]
+			digit = -1
+		case "万":
+			if afterYuan {
+				return nil, false
+			}
+			v := section + max(digit, 0)
+			wan.Add(wan, big.NewInt(v))
+			wan.Mul(wan, big.NewInt(10000))
+			section, digit = 0, -1
+		case "亿":
+			if afterYuan {
+				return nil, false
+			}
+			total.Add(total, wan)
+			total.Add(total, big.NewInt(section+max(digit, 0)))
+			total.Mul(total, big.NewInt(100000000))
+			wan.SetInt64(0)
+			section, digit = 0, -1
+		case "元":
+			if afterYuan {
+				return nil, false
+			}
+			total.Add(total, wan)
+			total.Add(total, big.NewInt(section+max(digit, 0)))
+			section, digit, afterYuan = 0, -1, true
+		case "角", "分":
+			if digit <= 0 {
+				return nil, false
+			}
+			fen += digit * map[string]int64{"角": 10, "分": 1}[c]
+			digit = -1
+		case "整":
+		default:
+			return nil, false
+		}
+	}
+	if !afterYuan {
+		total.Add(total, wan)
+		total.Add(total, big.NewInt(section))
+		if digit > 0 {
+			return nil, false
+		}
+	}
+	return total.Mul(total, big.NewInt(100)).Add(total, big.NewInt(fen)), true
+}
+
+// datePart writes a month or day of the date of issue by 规定七: 零 before the months 壹, 贰 and 壹拾 and before the
+// days 壹 to 玖 and 壹拾, 贰拾, 叁拾; 壹 before 拾壹 to 拾玖 (and, by the contract, before the months 拾壹 and 拾贰).
+func datePart(n int) string {
+	tens, ones := n/10, n%10
+	s := ""
+	if tens > 0 {
+		s = capitalDigits[tens] + "拾"
+	}
+	if ones > 0 {
+		s += capitalDigits[ones]
+	}
+	return s
+}
+
 func writeDate(t time.Time) string {
 	var b strings.Builder
-	for _, d := range fmt.Sprintf("%04d", t.Year()) {
-		b.WriteRune(capitals[d-'0'])
+	for _, c := range t.Format("2006") {
+		b.WriteString(capitalDigits[c-'0']) // 规定七 and contract: the year digit by digit
 	}
+	m, d := int(t.Month()), t.Day()
 	b.WriteString("年")
-	two := func(n int) string {
-		s := ""
-		if n >= 10 {
-			s = string(capitals[n/10]) + "拾"
-		}
-		if n%10 > 0 {
-			s += string(capitals[n%10])
-		}
-		return s
-	}
-	m := int(t.Month())
 	if m == 1 || m == 2 || m == 10 {
 		b.WriteString("零")
 	}
-	b.WriteString(two(m) + "月")
-	d := t.Day()
-	if d < 10 || d%10 == 0 {
+	b.WriteString(datePart(m) + "月")
+	if d <= 9 || d == 10 || d == 20 || d == 30 {
 		b.WriteString("零")
 	}
-	b.WriteString(two(d) + "日")
-	return b.String()
+	return b.String() + datePart(d) + "日"
 }
 
-// opWriteChineseDate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./dates/chinese.
-func opWriteChineseDate(_ obj, v any) obj {
-	t, err := time.Parse(time.DateOnly, asText(v))
+// opWriteChineseDate is writeChineseDates of contract/openapi.yaml.
+func opWriteChineseDate(_ obj, value any) obj {
+	t, err := time.Parse(time.DateOnly, asText(value))
 	if err != nil {
-		panic(err)
+		panic("the input has no date: " + asText(value))
 	}
 	return obj{"text": writeDate(t)}
 }
 
-// opReadChineseDate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./dates/chinese/read: only the form writeChineseDates writes, so the
-// reference looks for the day of the year written first whose writing is the text.
-func opReadChineseDate(_ obj, v any) obj {
-	text := asText(v)
-	runes := []rune(text)
-	if len(runes) < 5 {
+// opReadChineseDate is readChineseDates: only the form writeChineseDates writes; anything else, a date that does not
+// exist included, is not_recognized. Every date of four-digit years is tried by its year, month and day.
+func opReadChineseDate(_ obj, value any) obj {
+	text := asText(value)
+	year, rest, ok := strings.Cut(text, "年")
+	if !ok {
 		return problem("not_recognized")
 	}
-	year := 0
-	for _, r := range runes[:4] {
-		d, ok := capitalValue[r]
-		if !ok {
+	y := 0
+	runes := []rune(year)
+	if len(runes) != 4 {
+		return problem("not_recognized")
+	}
+	for _, r := range runes {
+		i := slices.Index(capitalDigits, string(r))
+		if i < 0 {
 			return problem("not_recognized")
 		}
-		year = year*10 + int(d)
+		y = y*10 + i
 	}
-	for t := time.Date(year, 1, 1, 0, 0, 0, 0, time.UTC); t.Year() == year; t = t.AddDate(0, 0, 1) {
-		if writeDate(t) == text {
-			return obj{"date": t.Format(time.DateOnly)}
+	for m := 1; m <= 12; m++ {
+		for d := 1; d <= 31; d++ {
+			t := time.Date(y, time.Month(m), d, 0, 0, 0, 0, time.UTC)
+			if t.Month() != time.Month(m) {
+				break
+			}
+			if writeDate(t) == year+"年"+rest {
+				return obj{"date": t.Format(time.DateOnly)}
+			}
 		}
 	}
 	return problem("not_recognized")

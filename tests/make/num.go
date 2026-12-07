@@ -2,55 +2,55 @@ package main
 
 import (
 	"math/big"
+	"regexp"
 	"strconv"
 	"strings"
 )
 
-// dec is a decimal number of the contract (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.Decimal): its exact value and the
-// decimal places it is written with (negative for an exponent beyond its digits).
-type dec struct {
-	r     *big.Rat
-	scale int
+// Decimal numbers, rounding modes and the written form of results, shared by every operation.
+
+// decimalSyntax is the number syntax of the contract (info.description and components.schemas.Decimal): an optional
+// sign, digits with an optional decimal point, and an optional exponent. ".5" and "5." are digits with a decimal
+// point, so both are read.
+var decimalSyntax = regexp.MustCompile(`^([+-]?)(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+))?$`)
+
+// decimal is a parsed decimal number: its exact value and the decimal places it is written with (digits after the
+// point less the exponent; negative for 1.5E3).
+type decimal struct {
+	value  *big.Rat
+	places int
 }
 
-const maxExponent = 1000
-
-// parseDec reads a number as https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.Decimal writes it; it gives not_a_number or out_of_range
-// (an exponent beyond ±1000) instead of a number.
-func parseDec(s string) (dec, string) {
-	body := s
-	if body != "" && (body[0] == '+' || body[0] == '-') {
-		body = body[1:]
+// parseDecimal reads a contract Decimal. The problem is not_a_number when the text is not one, out_of_range when its
+// exponent is beyond ±1000 (components.schemas.Decimal).
+func parseDecimal(s string) (decimal, string) {
+	m := decimalSyntax.FindStringSubmatch(s)
+	if m == nil {
+		return decimal{}, "not_a_number"
 	}
-	mant, exp, hasExp := strings.Cut(strings.ToLower(body), "e")
-	whole, frac, _ := strings.Cut(mant, ".")
-	if whole+frac == "" || !digitsOnly(whole) || !digitsOnly(frac) || strings.Count(mant, ".") > 1 {
-		return dec{}, "not_a_number"
-	}
-	e := 0
-	if hasExp {
-		digits := strings.TrimLeft(exp, "+-")
-		if digits == "" || !digitsOnly(digits) || len(exp)-len(digits) > 1 {
-			return dec{}, "not_a_number"
+	exp := 0
+	if m[3] != "" {
+		digits := strings.TrimLeft(strings.TrimLeft(m[3], "+-"), "0")
+		if len(digits) > 5 {
+			return decimal{}, "out_of_range"
 		}
-		n, err := strconv.Atoi(exp)
-		if err != nil || n > maxExponent || n < -maxExponent {
-			return dec{}, "out_of_range"
+		e, _ := strconv.Atoi(strings.TrimPrefix(m[3], "+"))
+		if e > 1000 || e < -1000 {
+			return decimal{}, "out_of_range"
 		}
-		e = n
+		exp = e
 	}
-	n, _ := new(big.Int).SetString("0"+whole+frac, 10)
-	if s[0] == '-' {
-		n.Neg(n)
+	intPart, frac, _ := strings.Cut(m[2], ".")
+	v, _ := new(big.Int).SetString("0"+intPart+frac, 10)
+	r := new(big.Rat).SetInt(v)
+	r.Mul(r, pow10(exp-len(frac)))
+	if m[1] == "-" {
+		r.Neg(r)
 	}
-	scale := len(frac) - e
-	return dec{r: new(big.Rat).Mul(new(big.Rat).SetInt(n), pow10(-scale)), scale: scale}, ""
+	return decimal{value: r, places: len(frac) - exp}, ""
 }
 
-func digitsOnly(s string) bool {
-	return strings.Trim(s, "0123456789") == ""
-}
-
+// pow10 is 10^n as an exact rational, n of either sign.
 func pow10(n int) *big.Rat {
 	p := new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(abs(n))), nil)
 	if n < 0 {
@@ -66,138 +66,136 @@ func abs(n int) int {
 	return n
 }
 
-// roundInt rounds q to an integer by a rounding mode of https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.RoundingMode.
-func roundInt(q *big.Rat, mode string) *big.Int {
-	floor := new(big.Int).Div(q.Num(), q.Denom())
-	frac := new(big.Rat).Sub(q, new(big.Rat).SetInt(floor))
+var modes = map[string]bool{"half_even": true, "half_up": true, "half_down": true, "half_ceiling": true,
+	"half_floor": true, "up": true, "down": true, "ceiling": true, "floor": true}
+
+// roundToInteger rounds x to an integer by the modes of components.schemas.RoundingMode: half_even is ISO 80000-1
+// annex B rule A and GB/T 8170-2008 3.1 (四舍六入五成双); half_up is rule B, a tie away from zero, negative numbers by
+// their absolute value (GB/T 8170-2008 3.3.3 example); the directed modes are those of java.math.RoundingMode.
+func roundToInteger(x *big.Rat, mode string) *big.Int {
+	floor := new(big.Int).Div(x.Num(), x.Denom()) // Euclidean division: floor for a positive denominator
+	frac := new(big.Rat).Sub(x, new(big.Rat).SetInt(floor))
 	if frac.Sign() == 0 {
 		return floor
 	}
-	up := new(big.Int).Add(floor, big.NewInt(1))
-	neg := q.Sign() < 0
-	away, toward := up, floor
-	if neg {
-		away, toward = floor, up
+	ceil := new(big.Int).Add(floor, big.NewInt(1))
+	negative := x.Sign() < 0
+	towardZero, awayFromZero := floor, ceil
+	if negative {
+		towardZero, awayFromZero = ceil, floor
 	}
 	switch mode {
-	case "up":
-		return away
-	case "down":
-		return toward
-	case "ceiling":
-		return up
 	case "floor":
 		return floor
+	case "ceiling":
+		return ceil
+	case "down":
+		return towardZero
+	case "up":
+		return awayFromZero
 	}
 	switch frac.Cmp(big.NewRat(1, 2)) {
 	case -1:
 		return floor
 	case 1:
-		return up
+		return ceil
 	}
 	switch mode {
-	case "half_even":
-		if floor.Bit(0) == 0 {
-			return floor
-		}
-		return up
 	case "half_up":
-		return away
+		return awayFromZero
 	case "half_down":
-		return toward
+		return towardZero
 	case "half_ceiling":
-		return up
+		return ceil
 	case "half_floor":
 		return floor
 	}
-	panic("rounding mode " + mode)
+	if floor.Bit(0) == 0 { // half_even: the even neighbour
+		return floor
+	}
+	return ceil
 }
 
-func roundAt(r *big.Rat, places int, mode string) *big.Int {
-	return roundInt(new(big.Rat).Mul(r, pow10(places)), mode)
+// roundTo rounds x to a multiple of the interval q by the mode: x/q rounded to an integer and multiplied back
+// (contract roundNumbers; GB/T 8170-2008 3.3 for the 0.5 and 0.2 units).
+func roundTo(x, q *big.Rat, mode string) *big.Rat {
+	n := roundToInteger(new(big.Rat).Quo(x, q), mode)
+	return new(big.Rat).Mul(new(big.Rat).SetInt(n), q)
 }
 
-func format(n *big.Int, places int) string {
-	if places <= 0 {
-		return new(big.Int).Mul(n, pow10(-places).Num()).String()
-	}
-	s := new(big.Int).Abs(n).String()
-	if len(s) <= places {
-		s = strings.Repeat("0", places-len(s)+1) + s
-	}
-	s = s[:len(s)-places] + "." + s[len(s)-places:]
-	if n.Sign() < 0 {
-		s = "-" + s
-	}
-	return s
-}
-
-func exponent(r *big.Rat) int {
-	a := new(big.Rat).Abs(r)
+// magnitude is the exponent e with 10^e <= |x| < 10^(e+1), for x not zero.
+func magnitude(x *big.Rat) int {
+	a := new(big.Rat).Abs(x)
 	e := len(new(big.Int).Div(a.Num(), a.Denom()).String()) - 1
 	if a.Cmp(big.NewRat(1, 1)) < 0 {
-		e = 0
-		for p := new(big.Rat).Set(a); p.Cmp(big.NewRat(1, 1)) < 0; p.Mul(p, big.NewRat(10, 1)) {
+		e = -1
+		for new(big.Rat).Mul(a, pow10(-e)).Cmp(big.NewRat(1, 1)) < 0 {
 			e--
 		}
 	}
 	return e
 }
 
-func significantDigits(r *big.Rat, n int, mode string) (*big.Int, int) {
-	places := n - 1 - exponent(r)
-	q := roundAt(r, places, mode)
-	if len(new(big.Int).Abs(q).String()) > n {
-		places--
-		q = roundAt(r, places, mode)
+// roundSignificant rounds x to sig significant digits and gives the decimal places the digits reach. When rounding
+// carries into a new leading digit (999.96 to 4 digits is 1000), the result keeps sig digits, so it reaches one place
+// less (ISO 80000-1 annex B counts the significant digits of the rounded value). Zero has no significant digit and
+// keeps the places it was written with (zeroPlaces).
+func roundSignificant(x *big.Rat, sig int, mode string, zeroPlaces int) (*big.Rat, int) {
+	if x.Sign() == 0 {
+		return new(big.Rat), zeroPlaces
 	}
-	return q, places
+	e := magnitude(x)
+	places := sig - 1 - e
+	r := roundTo(x, pow10(-places), mode)
+	if r.Sign() != 0 && magnitude(r) > e {
+		places--
+	}
+	return r, places
 }
 
-func terminating(r *big.Rat) (string, bool) {
-	d := new(big.Int).Set(r.Denom())
-	places := 0
-	for _, p := range []int64{2, 5} {
-		n := 0
-		for new(big.Int).Mod(d, big.NewInt(p)).Sign() == 0 {
-			d.Div(d, big.NewInt(p))
-			n++
-		}
-		places = max(places, n)
+// format writes x, a multiple of 10^-places, with max(0, places) decimal places and no exponent; a zero never carries
+// a minus sign (contract info.description).
+func format(x *big.Rat, places int) string {
+	if places < 0 {
+		places = 0
+	}
+	scaled := new(big.Rat).Mul(x, pow10(places))
+	if !scaled.IsInt() {
+		panic("format: " + x.RatString() + " has more than " + strconv.Itoa(places) + " places")
+	}
+	n := new(big.Int).Set(scaled.Num())
+	sign := ""
+	if n.Sign() < 0 {
+		sign = "-"
+		n.Neg(n)
+	}
+	digits := n.String()
+	if places == 0 {
+		return sign + digits
+	}
+	for len(digits) <= places {
+		digits = "0" + digits
+	}
+	return sign + digits[:len(digits)-places] + "." + digits[len(digits)-places:]
+}
+
+// terminatingPlaces gives the decimal places of x's finite decimal expansion, or false when it does not end
+// (the reduced denominator has a prime factor other than 2 and 5).
+func terminatingPlaces(x *big.Rat) (int, bool) {
+	d := new(big.Int).Set(x.Denom())
+	twos, fives := 0, 0
+	two, five, zero := big.NewInt(2), big.NewInt(5), big.NewInt(0)
+	m := new(big.Int)
+	for new(big.Int).DivMod(d, two, m); m.Cmp(zero) == 0; new(big.Int).DivMod(d, two, m) {
+		d.Quo(d, two)
+		twos++
+	}
+	for new(big.Int).DivMod(d, five, m); m.Cmp(zero) == 0; new(big.Int).DivMod(d, five, m) {
+		d.Quo(d, five)
+		fives++
 	}
 	if d.Cmp(big.NewInt(1)) != 0 {
-		return "", false
+		return 0, false
 	}
-	return format(roundAt(r, places, "down"), places), true
-}
-
-// opRoundNumbers: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./numbers/round.
-func opRoundNumbers(p obj, v any) obj {
-	mode := str(p, "mode")
-	x, prob := parseDec(asText(v))
-	if inc, ok := p["increment"].(string); ok {
-		d, ip := parseDec(inc)
-		if ip != "" || d.r.Sign() <= 0 {
-			return problem("not_a_number")
-		}
-		if prob != "" {
-			return problem(prob)
-		}
-		q := roundInt(new(big.Rat).Quo(x.r, d.r), mode)
-		places := max(d.scale, 0)
-		return obj{"number": format(roundAt(new(big.Rat).Mul(new(big.Rat).SetInt(q), d.r), places, "down"), places)}
-	}
-	if prob != "" {
-		return problem(prob)
-	}
-	if n, ok := integer(p, "significant"); ok {
-		if x.r.Sign() == 0 {
-			places := max(x.scale, 0)
-			return obj{"number": format(big.NewInt(0), places)}
-		}
-		q, places := significantDigits(x.r, n, mode)
-		return obj{"number": format(q, places)}
-	}
-	places, _ := integer(p, "places")
-	return obj{"number": format(roundAt(x.r, places, mode), places)}
+	return max(twos, fives), true
 }

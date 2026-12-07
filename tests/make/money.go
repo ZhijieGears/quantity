@@ -5,225 +5,158 @@ import (
 	"math/big"
 	"os"
 	"path/filepath"
-	"slices"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 )
 
-type currencyRow struct {
-	from, to, code, numeric, minor, name string
+// period is one row of the provided ISO 4217 table: a code in use from validFrom (empty: before the table's
+// history) up to validTo, the first day it no longer holds (empty: still holds). minorUnits is -1 for N.A.
+type period struct {
+	validFrom, validTo, code, numeric, name string
+	minorUnits                              int
 }
 
-var currencyTable = sync.OnceValue(func() []currencyRow {
-	f, err := os.Open(filepath.Join("tests", "data", "iso4217.csv"))
+var iso4217 []period
+
+// loadCurrencies reads the sample table tests/data/iso4217.csv the cases are written against (contract
+// describeCurrencies: the project provides the table iso4217). Its header is
+// valid_from,valid_to,code,numeric,minor_units,name.
+func loadCurrencies(testsDir string) error {
+	f, err := os.Open(filepath.Join(testsDir, "data", "iso4217.csv"))
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer func() { _ = f.Close() }()
 	rows, err := csv.NewReader(f).ReadAll()
 	if err != nil {
-		panic(err)
+		return err
 	}
-	var out []currencyRow
 	for _, r := range rows[1:] {
-		out = append(out, currencyRow{r[0], r[1], r[2], r[3], r[4], r[5]})
-	}
-	return out
-})
-
-// lookup finds a code on a date as https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml components.schemas.CurrencyResult.status says.
-func lookup(value, date string) (string, currencyRow) {
-	value = strings.ToUpper(strings.TrimSpace(value))
-	var rows []currencyRow
-	for _, r := range currencyTable() {
-		if r.code == value || r.numeric == value {
-			rows = append(rows, r)
+		minor := -1
+		if r[4] != "N.A." {
+			if minor, err = strconv.Atoi(r[4]); err != nil {
+				return err
+			}
 		}
+		iso4217 = append(iso4217, period{validFrom: r[0], validTo: r[1], code: r[2], numeric: r[3], minorUnits: minor, name: r[5]})
 	}
-	if len(rows) == 0 {
-		return "unknown", currencyRow{}
-	}
-	slices.SortFunc(rows, func(a, b currencyRow) int { return strings.Compare(a.from, b.from) })
-	for _, r := range rows {
-		if (r.from == "" || r.from <= date) && (r.to == "" || date < r.to) {
-			return "valid", r
-		}
-	}
-	if rows[0].from > date {
-		return "not_yet_valid", rows[0]
-	}
-	return "withdrawn", rows[len(rows)-1]
+	return nil
 }
 
-func dateOf(p obj) string {
-	if d := str(p, "date"); d != "" {
+// lookup finds the period of an alphabetic (any letter case) or numeric code on the date and its status
+// (CurrencyResult.status): valid when the date is in a period; withdrawn when a period ended on or before the date
+// (its last such period); not_yet_valid when every period starts after it (the first); unknown when the table
+// never had the code.
+func lookup(code, date string) (period, string) {
+	key := strings.ToUpper(code)
+	var last, first *period
+	for i := range iso4217 {
+		p := &iso4217[i]
+		if p.code != key && p.numeric != key {
+			continue
+		}
+		started := p.validFrom == "" || p.validFrom <= date
+		ended := p.validTo != "" && p.validTo <= date
+		switch {
+		case started && !ended:
+			return *p, "valid"
+		case ended:
+			if last == nil || p.validTo > last.validTo {
+				last = p
+			}
+		default:
+			if first == nil || p.validFrom < first.validFrom {
+				first = p
+			}
+		}
+	}
+	switch {
+	case last != nil:
+		return *last, "withdrawn"
+	case first != nil:
+		return *first, "not_yet_valid"
+	}
+	return period{}, "unknown"
+}
+
+func requestDate(params obj) string {
+	if d := str(params, "date"); d != "" {
 		return d
 	}
-	return time.Now().UTC().Format(time.DateOnly)
+	return time.Now().UTC().Format(time.DateOnly) // CurrencyRequest.date: today (UTC) by default
 }
 
-// opDescribeCurrency: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./currencies/describe.
-func opDescribeCurrency(p obj, v any) obj {
-	status, r := lookup(asText(v), dateOf(p))
-	out := obj{"status": status}
+// opDescribeCurrency is describeCurrencies: the fields of the period the status names; minor_units left out for
+// N.A., valid_from and valid_to left out when the table has none (CurrencyResult).
+func opDescribeCurrency(params obj, value any) obj {
+	p, status := lookup(asText(value), requestDate(params))
 	if status == "unknown" {
-		return out
+		return obj{"status": status}
 	}
-	out["code"], out["numeric"], out["name"] = r.code, r.numeric, r.name
-	if n, err := strconv.Atoi(r.minor); err == nil {
-		out["minor_units"] = n
+	r := obj{"status": status, "code": p.code, "numeric": p.numeric, "name": p.name}
+	if p.minorUnits >= 0 {
+		r["minor_units"] = p.minorUnits
 	}
-	if r.from != "" {
-		out["valid_from"] = r.from
+	if p.validFrom != "" {
+		r["valid_from"] = p.validFrom
 	}
-	if r.to != "" {
-		out["valid_to"] = r.to
+	if p.validTo != "" {
+		r["valid_to"] = p.validTo
 	}
-	return out
+	return r
 }
 
-// inUse gives the minor units of a currency in use on a date, or the problem of https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml
-// components.schemas.ValueProblem.
-func inUse(code, date string) (currencyRow, int, string) {
-	status, r := lookup(code, date)
-	switch status {
-	case "unknown":
-		return r, 0, "unknown_currency"
-	case "valid":
-	default:
-		return r, 0, "currency_not_in_use"
+// inUse gives the period of a currency that must be in use on the date and have a minor unit when needMinor
+// (ValueProblem: unknown_currency, currency_not_in_use, no_minor_unit).
+func inUse(code, date string, needMinor bool) (period, string) {
+	p, status := lookup(code, date)
+	switch {
+	case status == "unknown":
+		return p, "unknown_currency"
+	case status != "valid":
+		return p, "currency_not_in_use"
+	case needMinor && p.minorUnits < 0:
+		return p, "no_minor_unit"
 	}
-	n, err := strconv.Atoi(r.minor)
-	if err != nil {
-		return r, 0, "no_minor_unit"
-	}
-	return r, n, ""
+	return p, ""
 }
 
-// opRoundAmount: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./currencies/round.
-func opRoundAmount(p obj, v any) obj {
-	a := asObject(v)
-	x, prob := parseDec(str(a, "amount"))
-	if prob != "" {
-		return problem(prob)
+// opRoundAmount is roundAmounts: the amount rounded by the mode to the minor units its currency has on the date.
+func opRoundAmount(params obj, value any) obj {
+	v := asObject(value)
+	amount, p := parseDecimal(asText(v["amount"]))
+	if p != "" {
+		return problem(p)
 	}
-	r, minor, prob := inUse(str(a, "currency"), dateOf(p))
-	if prob != "" {
-		return problem(prob)
+	cur, p := inUse(asText(v["currency"]), requestDate(params), true)
+	if p != "" {
+		return problem(p)
 	}
-	return obj{"amount": format(roundAt(x.r, minor, str(p, "mode")), minor), "currency": r.code}
+	return obj{"amount": format(roundTo(amount.value, pow10(-cur.minorUnits), str(params, "mode")), cur.minorUnits), "currency": cur.code}
 }
 
-// opConvertCurrency: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./currencies/convert.
-func opConvertCurrency(p obj, v any) obj {
-	c := asObject(v)
-	x, prob := parseDec(str(c, "amount"))
-	if prob != "" {
-		return problem(prob)
+// opConvertCurrency is convertCurrencies: amount times rate (units of the target for one unit of the source), the
+// exact product rounded by the mode to the target's minor units on the date. Both currencies must be in use on the
+// date; only the target needs a minor unit.
+func opConvertCurrency(params obj, value any) obj {
+	v := asObject(value)
+	amount, p := parseDecimal(asText(v["amount"]))
+	if p != "" {
+		return problem(p)
 	}
-	rate, prob := parseDec(str(c, "rate"))
-	if prob != "" {
-		return problem(prob)
+	rate, p := parseDecimal(asText(v["rate"]))
+	if p != "" {
+		return problem(p)
 	}
-	date := dateOf(p)
-	if _, _, prob := inUse(str(c, "from"), date); prob != "" && prob != "no_minor_unit" {
-		return problem(prob)
+	date := requestDate(params)
+	if _, p := inUse(asText(v["from"]), date, false); p != "" {
+		return problem(p)
 	}
-	to, minor, prob := inUse(str(c, "to"), date)
-	if prob != "" {
-		return problem(prob)
+	to, p := inUse(asText(v["to"]), date, true)
+	if p != "" {
+		return problem(p)
 	}
-	product := new(big.Rat).Mul(x.r, rate.r)
-	return obj{"amount": format(roundAt(product, minor, str(p, "mode")), minor), "currency": to.code}
-}
-
-// opAllocate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./amounts/allocate and components.schemas.AllocateRequest.method.
-func opAllocate(p obj, v any) obj {
-	a := asObject(v)
-	places, _ := integer(p, "places")
-	total, prob := parseDec(str(a, "total"))
-	if prob != "" {
-		return problem(prob)
-	}
-	var weights []*big.Rat
-	sum := new(big.Rat)
-	for _, w := range asList(a["weights"]) {
-		d, prob := parseDec(asText(w))
-		if prob != "" {
-			return problem(prob)
-		}
-		weights = append(weights, d.r)
-		sum.Add(sum, d.r)
-	}
-	for _, w := range weights {
-		if w.Sign() < 0 {
-			return problem("negative_weight")
-		}
-	}
-	if sum.Sign() == 0 {
-		return problem("zero_weights")
-	}
-	unitsRat := new(big.Rat).Mul(new(big.Rat).Abs(total.r), pow10(places))
-	if !unitsRat.IsInt() {
-		return problem("total_not_on_places")
-	}
-	units := unitsRat.Num()
-	exact := make([]*big.Rat, len(weights))
-	for i, w := range weights {
-		exact[i] = new(big.Rat).Quo(new(big.Rat).Mul(unitsRat, w), sum)
-	}
-	shares := make([]*big.Int, len(weights))
-	switch str(p, "method") {
-	case "largest_remainder", "in_order":
-		left := new(big.Int).Set(units)
-		for i, e := range exact {
-			shares[i] = roundInt(e, "floor")
-			left.Sub(left, shares[i])
-		}
-		order := make([]int, 0, len(weights))
-		for i, w := range weights {
-			if w.Sign() > 0 {
-				order = append(order, i)
-			}
-		}
-		if str(p, "method") == "largest_remainder" {
-			rem := func(i int) *big.Rat { return new(big.Rat).Sub(exact[i], new(big.Rat).SetInt(shares[i])) }
-			slices.SortStableFunc(order, func(i, j int) int { return rem(j).Cmp(rem(i)) })
-		}
-		for k := 0; left.Sign() > 0; k++ {
-			shares[order[k]].Add(shares[order[k]], big.NewInt(1))
-			left.Sub(left, big.NewInt(1))
-		}
-	case "to_last", "to_largest":
-		mode := str(p, "mode")
-		if mode == "" {
-			mode = "half_up"
-		}
-		taker := -1
-		for i, w := range weights {
-			switch {
-			case w.Sign() == 0:
-			case str(p, "method") == "to_last", taker < 0 || w.Cmp(weights[taker]) > 0:
-				taker = i
-			}
-		}
-		left := new(big.Int).Set(units)
-		for i, e := range exact {
-			shares[i] = roundInt(e, mode)
-			if i != taker {
-				left.Sub(left, shares[i])
-			}
-		}
-		shares[taker] = left
-	}
-	out := make([]any, len(shares))
-	for i, s := range shares {
-		if total.r.Sign() < 0 {
-			s.Neg(s)
-		}
-		out[i] = format(s, places)
-	}
-	return obj{"shares": out}
+	product := new(big.Rat).Mul(amount.value, rate.value)
+	return obj{"amount": format(roundTo(product, pow10(-to.minorUnits), str(params, "mode")), to.minorUnits), "currency": to.code}
 }

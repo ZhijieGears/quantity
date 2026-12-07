@@ -2,202 +2,267 @@ package main
 
 import (
 	"fmt"
-	"maps"
 	"math/big"
 	"os"
 	"path/filepath"
 	"regexp"
-	"strings"
 
 	"github.com/ZhijieGears/quantity/internal/casejson"
 )
 
-var calcToken = regexp.MustCompile(`^\s*(?:([0-9.]+(?:[eE][-+]?[0-9]+)?)(?:\s+([a-z][a-z0-9-]*))?|([-+*/()]))`)
+// testsDir is the directory the cases are written into (go run ./tests/make tests); the reference reads the sample
+// table and the Pint vectors from it.
+var testsDir string
 
-type calcError string
-
-// calc evaluates an expression of https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/calculate by recursive descent:
-// expr = term {(+|-) term}, term = factor {(*|/) factor}, factor = - factor | ( expr ) | number [unit].
-type calc struct {
-	tokens [][]string
-	pos    int
+// node is a parsed expression of calculateQuantities: a number with an optional unit, a sign, or an operation.
+type node struct {
+	op          byte // 'n' a number, 'u' a unary sign, or + - * /
+	number      string
+	unit        string
+	left, right *node
 }
 
-func (c *calc) peek() []string {
-	if c.pos < len(c.tokens) {
-		return c.tokens[c.pos]
-	}
-	return nil
+var (
+	numberToken = regexp.MustCompile(`^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?`)
+	unitToken   = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9]*(-[A-Za-z0-9]+)*`)
+)
+
+type parser struct {
+	s   string
+	pos int
 }
 
-func (c *calc) op(o string) bool {
-	if t := c.peek(); t != nil && t[3] == o {
-		c.pos++
-		return true
-	}
-	return false
-}
-
-func (c *calc) expr() quantity {
-	q := c.term()
-	for {
-		plus := c.op("+")
-		if !plus && !c.op("-") {
-			return q
-		}
-		r := c.term()
-		if !maps.Equal(q.dims, r.dims) {
-			panic(calcError("incompatible_units"))
-		}
-		if plus {
-			q.v = new(big.Rat).Add(q.v, r.v)
-		} else {
-			q.v = new(big.Rat).Sub(q.v, r.v)
-		}
-		q.approx = q.approx || r.approx
+func (p *parser) skip() {
+	for p.pos < len(p.s) && (p.s[p.pos] == ' ' || p.s[p.pos] == '\t') {
+		p.pos++
 	}
 }
 
-func (c *calc) term() quantity {
-	q := c.factor()
-	for {
-		mul := c.op("*")
-		if !mul && !c.op("/") {
-			return q
-		}
-		r := c.factor()
-		dims := maps.Clone(q.dims)
-		sign := 1
-		if mul {
-			q.v = new(big.Rat).Mul(q.v, r.v)
-		} else {
-			if r.v.Sign() == 0 {
-				panic(calcError("division_by_zero"))
-			}
-			q.v = new(big.Rat).Quo(q.v, r.v)
-			sign = -1
-		}
-		for b, n := range r.dims {
-			dims[b] += sign * n
-			if dims[b] == 0 {
-				delete(dims, b)
-			}
-		}
-		q.dims, q.approx = dims, q.approx || r.approx
-	}
-}
-
-func (c *calc) factor() quantity {
-	if c.op("-") {
-		if t := c.peek(); t != nil && t[1] != "" {
-			return c.number("-")
-		}
-		q := c.factor()
-		q.v = new(big.Rat).Neg(q.v)
-		return q
-	}
-	if c.op("(") {
-		q := c.expr()
-		if !c.op(")") {
-			panic(calcError("not_an_expression"))
-		}
-		return q
-	}
-	return c.number("")
-}
-
-// number reads a number and its unit; sign is the minus written before it, which a unit with an offset takes as
-// part of the number (https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/calculate: -20 celsius is 253.15 kelvin).
-func (c *calc) number(sign string) quantity {
-	t := c.peek()
-	if t == nil || t[1] == "" {
-		panic(calcError("not_an_expression"))
-	}
-	c.pos++
-	x, prob := parseDec(sign + t[1])
-	if prob != "" {
-		panic(calcError(prob))
-	}
-	q := quantity{v: x.r, dims: map[string]int{}}
-	if t[2] != "" {
-		u, prob := parseUnit(t[2])
-		if prob != "" {
-			panic(calcError(prob))
-		}
-		if u.special {
-			panic(calcError("unsupported_unit"))
-		}
-		if u.offset != nil {
-			if len(c.tokens) > 1+boolInt(c.tokens[0][3] == "-") {
-				panic(calcError("offset_unit"))
-			}
-			q.offsets = true
-		}
-		q.v = new(big.Rat).Mul(q.v, u.factor)
-		if u.offset != nil {
-			q.v.Add(q.v, u.offset)
-		}
-		q.dims, q.approx = u.dims, u.approx
-	}
-	return q
-}
-
-func boolInt(b bool) int {
-	if b {
-		return 1
+func (p *parser) peek() byte {
+	p.skip()
+	if p.pos < len(p.s) {
+		return p.s[p.pos]
 	}
 	return 0
 }
 
-// opCalculate: https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml paths./units/calculate.
-func opCalculate(p obj, v any) (out obj) {
-	text := asText(v)
-	c := &calc{}
-	for rest := text; strings.TrimSpace(rest) != ""; {
-		m := calcToken.FindStringSubmatch(rest)
-		if m == nil {
-			return problem("not_an_expression")
+// expr := term (("+" | "-") term)*; term := unary (("*" | "/") unary)*; unary := ("+" | "-") unary | primary;
+// primary := "(" expr ")" | number [unit] (contract calculateQuantities: numbers each with an optional unit, joined
+// by + - * / and parentheses).
+func (p *parser) expr() *node {
+	n := p.term()
+	for n != nil && (p.peek() == '+' || p.peek() == '-') {
+		op := p.s[p.pos]
+		p.pos++
+		r := p.term()
+		if r == nil {
+			return nil
 		}
-		c.tokens = append(c.tokens, m)
-		rest = rest[len(m[0]):]
+		n = &node{op: op, left: n, right: r}
 	}
-	to := compound{factor: big.NewRat(1, 1), dims: map[string]int{}}
-	if id := str(p, "to"); id != "" {
-		var prob string
-		if to, prob = parseUnit(id); prob != "" {
-			return problem(prob)
-		}
-	}
-	defer func() {
-		switch e := recover().(type) {
-		case nil:
-		case calcError:
-			out = problem(string(e))
-		default:
-			panic(e)
-		}
-	}()
-	q := c.expr()
-	if c.pos != len(c.tokens) {
-		return problem("not_an_expression")
-	}
-	return express(q, to, p)
+	return n
 }
 
-// pintDifferences are the cases where pint 0.26.2 defines the units otherwise, skipped with why: pint has no beaufort,
-// which CLDR 48 defines by a scale (UTS #35 part 6 section 4, special); pint's parsec is 1 au / tan(1 arcsecond),
-// CLDR's 3.0857e16 m through its 8-digit PI, which differ by 7.8·10^-12 of the value. Results through pi otherwise
-// agree to 13 significant digits (checked below).
-var pintDifferences = map[string]string{"1 beaufort": "no beaufort in pint", "1 meter|parsec": "parsec defined otherwise"}
+func (p *parser) term() *node {
+	n := p.unary()
+	for n != nil && (p.peek() == '*' || p.peek() == '/') {
+		op := p.s[p.pos]
+		p.pos++
+		r := p.unary()
+		if r == nil {
+			return nil
+		}
+		n = &node{op: op, left: n, right: r}
+	}
+	return n
+}
 
-// checkPint compares the results of calculateQuantities with pint's in tests/sources/pint-calculate-quantities.json
-// (launchpad docs/platform/gears.md section 2.4: the differential check is kept as vectors and repeated).
+func (p *parser) unary() *node {
+	switch c := p.peek(); c {
+	case '+', '-':
+		p.pos++
+		n := p.unary()
+		if n == nil {
+			return nil
+		}
+		return &node{op: 'u', number: string(c), left: n}
+	case '(':
+		p.pos++
+		n := p.expr()
+		if n == nil || p.peek() != ')' {
+			return nil
+		}
+		p.pos++
+		return n
+	}
+	m := numberToken.FindString(p.s[p.pos:])
+	if m == "" {
+		return nil
+	}
+	p.pos += len(m)
+	n := &node{op: 'n', number: m}
+	p.skip()
+	if u := unitToken.FindString(p.s[p.pos:]); u != "" {
+		p.pos += len(u)
+		n.unit = u
+	}
+	return n
+}
+
+// quantity is an exact value in base units with its dimension.
+type quantity struct {
+	value *big.Rat
+	dims  map[string]int
+}
+
+// literals lists the numbers of an expression in order.
+func literals(n *node, out []*node) []*node {
+	if n == nil {
+		return out
+	}
+	if n.op == 'n' {
+		return append(out, n)
+	}
+	return literals(n.right, literals(n.left, out))
+}
+
+func evaluate(n *node, unitsOf map[*node]unitValue) (quantity, string) {
+	switch n.op {
+	case 'n':
+		d, _ := parseDecimal(n.number)
+		u := unitsOf[n]
+		return quantity{new(big.Rat).Mul(d.value, u.factor), u.dims}, ""
+	case 'u':
+		q, p := evaluate(n.left, unitsOf)
+		if p == "" && n.number == "-" {
+			q.value = new(big.Rat).Neg(q.value)
+		}
+		return q, p
+	}
+	a, p := evaluate(n.left, unitsOf)
+	if p != "" {
+		return a, p
+	}
+	b, p := evaluate(n.right, unitsOf)
+	if p != "" {
+		return b, p
+	}
+	switch n.op {
+	case '+', '-':
+		// Sums and differences need the same dimension.
+		if !sameDims(a.dims, b.dims, 1) {
+			return a, "incompatible_units"
+		}
+		if n.op == '+' {
+			return quantity{new(big.Rat).Add(a.value, b.value), a.dims}, ""
+		}
+		return quantity{new(big.Rat).Sub(a.value, b.value), a.dims}, ""
+	}
+	// Products and quotients combine the dimensions.
+	dims := map[string]int{}
+	sign := 1
+	if n.op == '/' {
+		if b.value.Sign() == 0 {
+			return a, "division_by_zero"
+		}
+		sign = -1
+	}
+	for k, v := range a.dims {
+		dims[k] += v
+	}
+	for k, v := range b.dims {
+		dims[k] += sign * v
+		if dims[k] == 0 {
+			delete(dims, k)
+		}
+	}
+	if n.op == '*' {
+		return quantity{new(big.Rat).Mul(a.value, b.value), dims}, ""
+	}
+	return quantity{new(big.Rat).Quo(a.value, b.value), dims}, ""
+}
+
+// opCalculate is calculateQuantities of contract/openapi.yaml. The problems come in the order the expression is
+// read: its syntax (not_an_expression), its numbers, its units, a unit with an offset among several numbers
+// (offset_unit), the arithmetic (incompatible_units, division_by_zero), then the unit to. A single number keeps
+// its unit's offset, so "-20 celsius" is a temperature; without to the result must have no dimension.
+func opCalculate(params obj, value any) obj {
+	p := &parser{s: asText(value)}
+	tree := p.expr()
+	if tree == nil || p.peek() != 0 {
+		return problem("not_an_expression")
+	}
+	lits := literals(tree, nil)
+	unitsOf := map[*node]unitValue{}
+	approximate := false
+	for _, l := range lits {
+		if _, pr := parseDecimal(l.number); pr != "" {
+			return problem(pr)
+		}
+		u := unitValue{factor: big.NewRat(1, 1), offset: new(big.Rat), dims: map[string]int{}}
+		if l.unit != "" {
+			var pr string
+			if u, pr = parseUnit(l.unit); pr != "" {
+				return problem(pr)
+			}
+		}
+		unitsOf[l] = u
+		approximate = approximate || u.approximate
+	}
+	var q quantity
+	if len(lits) == 1 {
+		// One number: signs and parentheses only; its offset applies after the sign.
+		var pr string
+		if q, pr = evaluate(tree, unitsOf); pr != "" {
+			return problem(pr)
+		}
+		q.value.Add(q.value, unitsOf[lits[0]].offset)
+	} else {
+		for _, l := range lits {
+			if unitsOf[l].offset.Sign() != 0 {
+				return problem("offset_unit")
+			}
+		}
+		var pr string
+		if q, pr = evaluate(tree, unitsOf); pr != "" {
+			return problem(pr)
+		}
+	}
+	result := q.value
+	if to := str(params, "to"); to != "" {
+		u, pr := parseUnit(to)
+		if pr != "" {
+			return problem(pr)
+		}
+		approximate = approximate || u.approximate
+		if result, pr = convert(q.value, q.dims, u); pr != "" {
+			return problem(pr)
+		}
+	} else if len(q.dims) != 0 {
+		return problem("incompatible_units")
+	}
+	number, exact := roundWritten(result, params)
+	return obj{"number": number, "exact": exact && !approximate}
+}
+
+// pintDifferences are the cases (value, then to) where Pint (tests/sources) answers differently from the contract for
+// a reason outside the arithmetic, with the reference's answer: a problem, or "" for a number the check skips.
+var pintDifferences = map[[2]string]string{
+	// Pint has no Beaufort scale and calls it an unknown unit; the contract makes CLDR's scale unit unsupported_unit.
+	{"1 beaufort", "meter-per-second"}: "unsupported_unit",
+	// Pint's parsec is 1 au / tan(1″); CLDR's, as IAU 2015 resolution B2 defines it, 648000/π au, 8e-12 apart.
+	{"1 meter", "parsec"}: "",
+}
+
+// checkPint compares the reference with Pint 0.26.2's exact results (tests/sources/pint-calculate-quantities.json,
+// launchpad docs/platform/gears.md 2.4, differential check): an exact result must be Pint's value; a rounded one must
+// be Pint's value written the same way, or within 1e-15 of it where CLDR's approximate π differs from Pint's.
 func checkPint(results []obj, values []any) error {
-	b, err := os.ReadFile(filepath.Join("tests", "sources", "pint-calculate-quantities.json"))
+	b, err := os.ReadFile(filepath.Join(testsDir, "sources", "pint-calculate-quantities.json"))
 	if err != nil {
 		return err
 	}
-	var f struct {
+	var pint struct {
 		Cases []struct {
 			Value   string `json:"value"`
 			Params  obj    `json:"params"`
@@ -205,40 +270,46 @@ func checkPint(results []obj, values []any) error {
 			Problem string `json:"problem"`
 		} `json:"cases"`
 	}
-	if err := casejson.Decode(b, &f); err != nil {
+	if err := casejson.Decode(b, &pint); err != nil {
 		return err
 	}
-	if len(f.Cases) != len(results) {
-		return fmt.Errorf("pint has %d results for %d cases: run bench/reference/calculate_pint.py", len(f.Cases), len(results))
+	if len(pint.Cases) != len(results) {
+		return fmt.Errorf("pint: %d cases, the inputs have %d", len(pint.Cases), len(results))
 	}
-	for i, r := range results {
-		p := f.Cases[i]
-		if p.Value != values[i] {
-			return fmt.Errorf("pint case %d is %q, not %q: run bench/reference/calculate_pint.py", i, p.Value, values[i])
+	for i, c := range pint.Cases {
+		res := results[i]
+		if c.Value != values[i] {
+			return fmt.Errorf("pint case %d is %q, the input is %v", i, c.Value, values[i])
 		}
-		if _, ok := pintDifferences[p.Value]; ok {
+		want, differs := pintDifferences[[2]string{c.Value, str(c.Params, "to")}]
+		if differs && want == "" {
 			continue
 		}
-		if _, ok := pintDifferences[p.Value+"|"+str(p.Params, "to")]; ok {
-			continue
-		}
-		if p.Problem != "" || r["problem"] != nil {
-			if r["problem"] != p.Problem {
-				return fmt.Errorf("%q: pint %s, reference %v", p.Value, p.Problem, r)
+		if c.Problem != "" {
+			if !differs {
+				want = c.Problem
+			}
+			if res["problem"] != want {
+				return fmt.Errorf("pint: %q gives %s, the reference %v", c.Value, want, res)
 			}
 			continue
 		}
-		want, _ := new(big.Rat).SetString(p.Number)
-		if hasInt(p.Params, "places") || hasInt(p.Params, "significant") {
-			if w := written(want, false, p.Params)["number"]; r["number"] != w {
-				return fmt.Errorf("%q: pint %s, written %s, reference %v", p.Value, p.Number, w, r)
+		pv, ok := new(big.Rat).SetString(c.Number)
+		number, _ := res["number"].(string)
+		mine, ok2 := new(big.Rat).SetString(number)
+		if !ok || !ok2 {
+			return fmt.Errorf("pint: %q gives %s, the reference %v", c.Value, c.Number, res)
+		}
+		if res["exact"] == true {
+			if mine.Cmp(pv) != 0 {
+				return fmt.Errorf("pint: %q is exactly %s, the reference %s", c.Value, c.Number, number)
 			}
 			continue
 		}
-		got, _ := new(big.Rat).SetString(str(r, "number"))
-		diff := new(big.Rat).Abs(new(big.Rat).Sub(got, want))
-		if r["exact"] == true && diff.Sign() != 0 || diff.Cmp(new(big.Rat).Mul(new(big.Rat).Abs(want), pow10(-13))) > 0 {
-			return fmt.Errorf("%q: pint %s, reference %v", p.Value, p.Number, r)
+		written, _ := roundWritten(pv, c.Params)
+		diff := new(big.Rat).Abs(new(big.Rat).Sub(mine, pv))
+		if written != number && diff.Cmp(new(big.Rat).Mul(new(big.Rat).Abs(pv), big.NewRat(1, 1_000_000_000_000_000))) > 0 {
+			return fmt.Errorf("pint: %q is %s (written %s), the reference %s", c.Value, c.Number, written, number)
 		}
 	}
 	return nil
