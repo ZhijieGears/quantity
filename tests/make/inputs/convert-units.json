@@ -1,36 +1,50 @@
 {
  "operation": "convertUnits",
- "note": "Expected results from tests/make: the CLDR 48 factors of the archived cldr-core (with the two corrections README.md names) and the legal definitions of the traditional units, in exact rationals.",
+ "note": "Expected results from tests/make: the CLDR 48 factors of the archived cldr-core (with the two corrections README.md names) and the legal definitions of the traditional units, in exact rationals. The factors of NIST SP 811 (2008) appendix B.9 are published values whose figures are checked.",
  "cases": [
   {
-   "note": "1 foot in meters",
-   "source": "reference",
+   "note": "NIST SP 811 B.9: foot to meter, 0.3048 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
    "params": {
     "to": "meter"
    },
    "value": {
     "number": "1",
     "unit": "foot"
+   },
+   "check": {
+    "number": "0.3048",
+    "exact": true
    }
   },
   {
-   "source": "reference",
+   "note": "NIST SP 811 B.9: inch to centimeter, 2.54 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
    "params": {
     "to": "centimeter"
    },
    "value": {
     "number": "1",
     "unit": "inch"
+   },
+   "check": {
+    "number": "2.54",
+    "exact": true
    }
   },
   {
-   "source": "reference",
+   "note": "NIST SP 811 B.9: mile to kilometer, 1.609 344 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
    "params": {
     "to": "kilometer"
    },
    "value": {
     "number": "1",
     "unit": "mile"
+   },
+   "check": {
+    "number": "1.609344",
+    "exact": true
    }
   },
   {
@@ -64,13 +78,18 @@
    }
   },
   {
-   "source": "reference",
+   "note": "NIST SP 811 B.9: gallon (Imperial) to liter, 4.546 09 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
    "params": {
     "to": "liter"
    },
    "value": {
     "number": "1",
     "unit": "gallon-imperial"
+   },
+   "check": {
+    "number": "4.54609",
+    "exact": true
    }
   },
   {
@@ -1232,6 +1251,67 @@
    "value": {
     "number": "1",
     "unit": "foot"
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: yard to meter, 0.9144 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "meter"
+   },
+   "value": {
+    "number": "1",
+    "unit": "yard"
+   },
+   "check": {
+    "number": "0.9144",
+    "exact": true
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: gallon (U.S.) to liter, 3.785 412 (rounded to seven digits)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "liter",
+    "significant": 7
+   },
+   "value": {
+    "number": "1",
+    "unit": "gallon"
+   },
+   "check": {
+    "number": "3.785412",
+    "exact": false
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: kilowatt hour to megajoule, 3.6 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "megajoule"
+   },
+   "value": {
+    "number": "1",
+    "unit": "kilowatt-hour"
+   },
+   "check": {
+    "number": "3.6",
+    "exact": true
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: t/°C = (t/°F - 32)/1.8 at 212 °F",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "celsius"
+   },
+   "value": {
+    "number": "212",
+    "unit": "fahrenheit"
+   },
+   "check": {
+    "number": "100",
+    "exact": true
    }
   }
  ]

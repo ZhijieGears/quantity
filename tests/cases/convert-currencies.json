@@ -145,8 +145,104 @@
     "rate": "1,1",
     "to": "EUR"
    }
+  },
+  {
+   "amount": "0.75",
+   "currency": "HRK",
+   "note": "Croatian euro changeover, EUR 0.10 at the fixed rate HRK 7.53450, rounded to the lipa",
+   "params": {
+    "date": "2022-12-21",
+    "mode": "half_up"
+   },
+   "source": "https://web.archive.org/web/20221221001003/https://euro.hr/wp-content/uploads/2022/12/Engleski-EURO-%E2%80%93-OUR-MONEY.pdf",
+   "value": {
+    "amount": "0.10",
+    "from": "EUR",
+    "rate": "7.53450",
+    "to": "HRK"
+   }
+  },
+  {
+   "amount": "3.77",
+   "currency": "HRK",
+   "note": "Croatian euro changeover, EUR 0.50 at the fixed rate HRK 7.53450, rounded to the lipa",
+   "params": {
+    "date": "2022-12-21",
+    "mode": "half_up"
+   },
+   "source": "https://web.archive.org/web/20221221001003/https://euro.hr/wp-content/uploads/2022/12/Engleski-EURO-%E2%80%93-OUR-MONEY.pdf",
+   "value": {
+    "amount": "0.50",
+    "from": "EUR",
+    "rate": "7.53450",
+    "to": "HRK"
+   }
+  },
+  {
+   "amount": "7.53",
+   "currency": "HRK",
+   "note": "Croatian euro changeover, EUR 1 at the fixed rate HRK 7.53450, rounded to the lipa",
+   "params": {
+    "date": "2022-12-21",
+    "mode": "half_up"
+   },
+   "source": "https://web.archive.org/web/20221221001003/https://euro.hr/wp-content/uploads/2022/12/Engleski-EURO-%E2%80%93-OUR-MONEY.pdf",
+   "value": {
+    "amount": "1",
+    "from": "EUR",
+    "rate": "7.53450",
+    "to": "HRK"
+   }
+  },
+  {
+   "amount": "22.60",
+   "currency": "HRK",
+   "note": "Croatian euro changeover, EUR 3 at the fixed rate HRK 7.53450, rounded to the lipa",
+   "params": {
+    "date": "2022-12-21",
+    "mode": "half_up"
+   },
+   "source": "https://web.archive.org/web/20221221001003/https://euro.hr/wp-content/uploads/2022/12/Engleski-EURO-%E2%80%93-OUR-MONEY.pdf",
+   "value": {
+    "amount": "3",
+    "from": "EUR",
+    "rate": "7.53450",
+    "to": "HRK"
+   }
+  },
+  {
+   "amount": "376.73",
+   "currency": "HRK",
+   "note": "Croatian euro changeover, EUR 50 at the fixed rate HRK 7.53450, rounded to the lipa",
+   "params": {
+    "date": "2022-12-21",
+    "mode": "half_up"
+   },
+   "source": "https://web.archive.org/web/20221221001003/https://euro.hr/wp-content/uploads/2022/12/Engleski-EURO-%E2%80%93-OUR-MONEY.pdf",
+   "value": {
+    "amount": "50",
+    "from": "EUR",
+    "rate": "7.53450",
+    "to": "HRK"
+   }
+  },
+  {
+   "amount": "3767.25",
+   "currency": "HRK",
+   "note": "Croatian euro changeover, EUR 500 at the fixed rate HRK 7.53450, rounded to the lipa",
+   "params": {
+    "date": "2022-12-21",
+    "mode": "half_up"
+   },
+   "source": "https://web.archive.org/web/20221221001003/https://euro.hr/wp-content/uploads/2022/12/Engleski-EURO-%E2%80%93-OUR-MONEY.pdf",
+   "value": {
+    "amount": "500",
+    "from": "EUR",
+    "rate": "7.53450",
+    "to": "HRK"
+   }
   }
  ],
- "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv.",
+ "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv. The euro to kuna table of the Croatian government's leaflet (fixed rate 7.53450, rounded by the Act on the Introduction of the Euro) holds published examples whose figures are checked.",
  "operation": "convertCurrencies"
 }

@@ -1,6 +1,6 @@
 {
  "operation": "roundAmounts",
- "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv.",
+ "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv. The euro amounts the Bulgarian Ministry of Finance's instructions round (Law on the Introduction of the Euro, Art. 13 and Art. 45) are published examples whose figures are checked.",
  "cases": [
   {
    "source": "reference",
@@ -120,6 +120,86 @@
    },
    "value": {
     "amount": "1.2.3",
+    "currency": "EUR"
+   }
+  },
+  {
+   "note": "Bulgarian euro introduction, Art. 13 (a): EUR 334.36443",
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "334.36443",
+    "currency": "EUR"
+   },
+   "check": {
+    "amount": "334.36",
+    "currency": "EUR"
+   }
+  },
+  {
+   "note": "Bulgarian euro introduction, Art. 13 (b): EUR 334.95753",
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "334.95753",
+    "currency": "EUR"
+   },
+   "check": {
+    "amount": "334.96",
+    "currency": "EUR"
+   }
+  },
+  {
+   "note": "Bulgarian euro introduction, Art. 45 (1), wages rounded up to the cent: EUR 523.82364",
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "params": {
+    "mode": "up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "523.82364",
+    "currency": "EUR"
+   },
+   "check": {
+    "amount": "523.83",
+    "currency": "EUR"
+   }
+  },
+  {
+   "note": "Bulgarian euro introduction, Art. 13: capital EUR 25 564.59406",
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "25564.59406",
+    "currency": "EUR"
+   },
+   "check": {
+    "amount": "25564.59",
+    "currency": "EUR"
+   }
+  },
+  {
+   "note": "Bulgarian euro introduction, Art. 13: shareholding EUR 869.1964",
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "params": {
+    "mode": "half_up",
+    "date": "2026-12-05"
+   },
+   "value": {
+    "amount": "869.1964",
+    "currency": "EUR"
+   },
+   "check": {
+    "amount": "869.20",
     "currency": "EUR"
    }
   }

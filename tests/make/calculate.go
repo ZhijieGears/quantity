@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"maps"
 	"math/big"
@@ -9,6 +8,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/ZhijieGears/quantity/internal/casejson"
 )
 
 var calcToken = regexp.MustCompile(`^\s*(?:([0-9.]+(?:[eE][-+]?[0-9]+)?)(?:\s+([a-z][a-z0-9-]*))?|([-+*/()]))`)
@@ -198,15 +199,13 @@ func checkPint(results []obj, values []any) error {
 	}
 	var f struct {
 		Cases []struct {
-			Value  string `json:"value"`
-			Params struct {
-				To string `json:"to"`
-			} `json:"params"`
+			Value   string `json:"value"`
+			Params  obj    `json:"params"`
 			Number  string `json:"number"`
 			Problem string `json:"problem"`
 		} `json:"cases"`
 	}
-	if err := json.Unmarshal(b, &f); err != nil {
+	if err := casejson.Decode(b, &f); err != nil {
 		return err
 	}
 	if len(f.Cases) != len(results) {
@@ -220,7 +219,7 @@ func checkPint(results []obj, values []any) error {
 		if _, ok := pintDifferences[p.Value]; ok {
 			continue
 		}
-		if _, ok := pintDifferences[p.Value+"|"+p.Params.To]; ok {
+		if _, ok := pintDifferences[p.Value+"|"+str(p.Params, "to")]; ok {
 			continue
 		}
 		if p.Problem != "" || r["problem"] != nil {
@@ -229,8 +228,15 @@ func checkPint(results []obj, values []any) error {
 			}
 			continue
 		}
-		got, _ := new(big.Rat).SetString(str(r, "number"))
 		want, _ := new(big.Rat).SetString(p.Number)
+		if hasInt(p.Params, "places") || hasInt(p.Params, "significant") {
+			// pint's exact value written at the precision the case asks for.
+			if w := written(want, false, p.Params)["number"]; r["number"] != w {
+				return fmt.Errorf("%q: pint %s, written %s, reference %v", p.Value, p.Number, w, r)
+			}
+			continue
+		}
+		got, _ := new(big.Rat).SetString(str(r, "number"))
 		diff := new(big.Rat).Abs(new(big.Rat).Sub(got, want))
 		if r["exact"] == true && diff.Sign() != 0 || diff.Cmp(new(big.Rat).Mul(new(big.Rat).Abs(want), pow10(-13))) > 0 {
 			return fmt.Errorf("%q: pint %s, reference %v", p.Value, p.Number, r)

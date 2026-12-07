@@ -1,6 +1,6 @@
 {
  "operation": "calculateQuantities",
- "note": "Expected results from tests/make, with the units of convertUnits.",
+ "note": "Expected results from tests/make, with the units of convertUnits. The factors of NIST SP 811 (2008) appendix B.9 for units that are quotients or products of others are published values whose figures are checked.",
  "cases": [
   {
    "source": "reference",
@@ -157,6 +157,67 @@
     "to": "meter-per-second"
    },
    "value": "1 beaufort"
+  },
+  {
+   "note": "NIST SP 811 B.9: mile per hour to meter per second, 0.447 04 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "value": "1 mile / 1 hour",
+   "check": {
+    "number": "0.44704",
+    "exact": true
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: mile per hour to kilometer per hour, 1.609 344 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "value": "1 mile / 1 hour",
+   "check": {
+    "number": "1.609344",
+    "exact": true
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: foot per second to meter per second, 0.3048 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "value": "1 foot / 1 second",
+   "check": {
+    "number": "0.3048",
+    "exact": true
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: kilowatt hour to megajoule, 3.6 (exact)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "megajoule"
+   },
+   "value": "1 kilowatt * 1 hour",
+   "check": {
+    "number": "3.6",
+    "exact": true
+   }
+  },
+  {
+   "note": "NIST SP 811 B.9: knot (nautical mile per hour) to meter per second, 0.514 444 4 (rounded to seven digits)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "params": {
+    "to": "meter-per-second",
+    "significant": 7
+   },
+   "value": "1 nautical-mile / 1 hour",
+   "check": {
+    "number": "0.5144444",
+    "exact": false
+   }
   }
  ]
 }

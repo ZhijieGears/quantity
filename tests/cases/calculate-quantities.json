@@ -195,8 +195,59 @@
    "problem": "unsupported_unit",
    "source": "reference",
    "value": "1 beaufort"
+  },
+  {
+   "exact": true,
+   "note": "NIST SP 811 B.9: mile per hour to meter per second, 0.447 04 (exact)",
+   "number": "0.44704",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "value": "1 mile / 1 hour"
+  },
+  {
+   "exact": true,
+   "note": "NIST SP 811 B.9: mile per hour to kilometer per hour, 1.609 344 (exact)",
+   "number": "1.609344",
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "value": "1 mile / 1 hour"
+  },
+  {
+   "exact": true,
+   "note": "NIST SP 811 B.9: foot per second to meter per second, 0.3048 (exact)",
+   "number": "0.3048",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "value": "1 foot / 1 second"
+  },
+  {
+   "exact": true,
+   "note": "NIST SP 811 B.9: kilowatt hour to megajoule, 3.6 (exact)",
+   "number": "3.6",
+   "params": {
+    "to": "megajoule"
+   },
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "value": "1 kilowatt * 1 hour"
+  },
+  {
+   "exact": false,
+   "note": "NIST SP 811 B.9: knot (nautical mile per hour) to meter per second, 0.514 444 4 (rounded to seven digits)",
+   "number": "0.5144444",
+   "params": {
+    "significant": 7,
+    "to": "meter-per-second"
+   },
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+   "value": "1 nautical-mile / 1 hour"
   }
  ],
- "note": "Expected results from tests/make, with the units of convertUnits.",
+ "note": "Expected results from tests/make, with the units of convertUnits. The factors of NIST SP 811 (2008) appendix B.9 for units that are quotients or products of others are published values whose figures are checked.",
  "operation": "calculateQuantities"
 }

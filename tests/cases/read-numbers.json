@@ -1,6 +1,6 @@
 {
  "operation": "readNumbers",
- "note": "Each text is what RuleBasedNumberFormat of ICU4J 78.3 writes for the number (its strict parse reads it back); with a rule_set, the text that rule set writes. The problems are those the contract defines.",
+ "note": "Each text is what RuleBasedNumberFormat of ICU4J 78.3 writes for the number (its strict parse reads it back); with a rule_set, the text that rule set writes. The problems are those the contract defines. The texts of the U.S. GPO Style Manual (2016) and the RAE's Diccionario de la lengua española that the cases cite are published examples.",
  "cases": [
   {
    "params": {
@@ -2811,7 +2811,8 @@
    },
    "value": "twenty-first",
    "number": "21",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-8.pdf",
+   "note": "GPO Style Manual (2016) 6.36"
   },
   {
    "params": {
@@ -2923,6 +2924,53 @@
    "number": "100000",
    "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3",
    "note": "spellout-cardinal writes it for 1000 and spellout-cardinal-verbose for 100000; ICU4J 78.3 reads 100000"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "twenty-one",
+   "number": "21",
+   "source": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-8.pdf",
+   "note": "GPO Style Manual (2016) 6.36"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "one hundred twenty-one",
+   "number": "121",
+   "source": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-8.pdf",
+   "note": "GPO Style Manual (2016) 6.36"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "veintiuno",
+   "number": "21",
+   "source": "https://dle.rae.es/veintiuno",
+   "note": "RAE, Diccionario de la lengua española: veintiuno, veinte más uno"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "dieciséis",
+   "number": "16",
+   "source": "https://dle.rae.es/diecis%C3%A9is",
+   "note": "RAE, Diccionario de la lengua española: dieciséis, diez más seis"
+  },
+  {
+   "params": {
+    "locale": "es"
+   },
+   "value": "doscientos",
+   "number": "200",
+   "source": "https://dle.rae.es/doscientos",
+   "note": "RAE, Diccionario de la lengua española: doscientos, dos veces cien"
   }
  ]
 }

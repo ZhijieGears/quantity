@@ -62,7 +62,7 @@ ISO 4217 的代码表转载整张表要 ISO 书面许可，所以由项目提供
 
 没有 `units` 数据包时，`convertUnits` 与 `calculateQuantities` 报 `data_missing`（503），没有 `spellout` 时 `spellNumbers`、`readNumbers` 与 `describeSpellout` 也是；中文大写不用数据包。没有这张表时，`describeCurrencies`、`roundAmounts` 与 `convertCurrencies` 报 `data_missing`（503），其余操作照常。测试用 [`tests/data/iso4217.csv`](tests/data/iso4217.csv) 的几行示例构建它，`units` 与 `spellout` 从存档的来源构建；构建结果按构建读的输入（`data/`、`ops/spellout_key.go`、`tests/data/`、`gear.yaml`、`go.mod`、`go.sum`）的哈希缓存在用户缓存目录（`internal/buildcache`），输入没变的再跑不重建，变异检查改 `ops/` 时也不重建。
 
-用例：修约、分摊、币种、单位与计算、中文大写的期望值由 [`tests/make/`](tests/make/) 生成——按契约与它引用的标准、法规另写的参照实现（`math/big` 的精确有理数，不调用 Gear 的代码），抄自公开示例的用例（GB/T 8170、ISO 80000-1、Java 的 `RoundingMode`、人民银行的票据填写规定）在生成时核对公开的结果，用例的 `source` 写出处，其余写 `reference`；`go run ./tests/make tests` 重新生成。带单位的计算另与 pint 0.26.2 的结果逐条比（[`tests/sources/pint-calculate-quantities.json`](tests/sources/pint-calculate-quantities.json)，由 `bench/reference/calculate_pint.py` 写出；两处定义不同的跳过并写明原因）。数的文字读写的用例来自 ICU4J 78.3 的输出。
+用例：修约、分摊、币种、单位与计算、中文大写的期望值由 [`tests/make/`](tests/make/) 生成——按契约与它引用的标准、法规另写的参照实现（`math/big` 的精确有理数，不调用 Gear 的代码），抄自公开示例的用例（GB/T 8170、ISO 80000-1、Java 的 `RoundingMode`、人民银行的票据填写规定、NIST SP 811 附录 B.9 的换算系数、德国联邦与黑森州选举官员按 Hare/Niemeyer 分配议席的算例、保加利亚与克罗地亚换用欧元时官方的换算与修约示例、ISO 4217 维护机构 SIX 公布的表一与表三）在生成时核对公开的结果，用例的 `source` 写出处，其余写 `reference`；`go run ./tests/make tests` 重新生成。带单位的计算另与 pint 0.26.2 的结果逐条比（[`tests/sources/pint-calculate-quantities.json`](tests/sources/pint-calculate-quantities.json)，由 `bench/reference/calculate_pint.py` 写出；两处定义不同的跳过并写明原因）。数的文字读写的用例来自 ICU4J 78.3 的输出，另有美国 GPO Style Manual（2016）与西班牙皇家学院词典里的几个写法。
 
 ## 候选与选择
 

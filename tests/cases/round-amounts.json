@@ -138,8 +138,78 @@
     "amount": "1.2.3",
     "currency": "EUR"
    }
+  },
+  {
+   "amount": "334.36",
+   "currency": "EUR",
+   "note": "Bulgarian euro introduction, Art. 13 (a): EUR 334.36443",
+   "params": {
+    "date": "2026-12-05",
+    "mode": "half_up"
+   },
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "value": {
+    "amount": "334.36443",
+    "currency": "EUR"
+   }
+  },
+  {
+   "amount": "334.96",
+   "currency": "EUR",
+   "note": "Bulgarian euro introduction, Art. 13 (b): EUR 334.95753",
+   "params": {
+    "date": "2026-12-05",
+    "mode": "half_up"
+   },
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "value": {
+    "amount": "334.95753",
+    "currency": "EUR"
+   }
+  },
+  {
+   "amount": "523.83",
+   "currency": "EUR",
+   "note": "Bulgarian euro introduction, Art. 45 (1), wages rounded up to the cent: EUR 523.82364",
+   "params": {
+    "date": "2026-12-05",
+    "mode": "up"
+   },
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "value": {
+    "amount": "523.82364",
+    "currency": "EUR"
+   }
+  },
+  {
+   "amount": "25564.59",
+   "currency": "EUR",
+   "note": "Bulgarian euro introduction, Art. 13: capital EUR 25 564.59406",
+   "params": {
+    "date": "2026-12-05",
+    "mode": "half_up"
+   },
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "value": {
+    "amount": "25564.59406",
+    "currency": "EUR"
+   }
+  },
+  {
+   "amount": "869.20",
+   "currency": "EUR",
+   "note": "Bulgarian euro introduction, Art. 13: shareholding EUR 869.1964",
+   "params": {
+    "date": "2026-12-05",
+    "mode": "half_up"
+   },
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "value": {
+    "amount": "869.1964",
+    "currency": "EUR"
+   }
   }
  ],
- "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv.",
+ "note": "Expected results from tests/make, with the minor units of the sample table tests/data/iso4217.csv. The euro amounts the Bulgarian Ministry of Finance's instructions round (Law on the Introduction of the Euro, Art. 13 and Art. 45) are published examples whose figures are checked.",
  "operation": "roundAmounts"
 }

@@ -160,6 +160,42 @@
     "to": "meter-per-second"
    },
    "problem": "unknown_unit"
+  },
+  {
+   "value": "1 mile / 1 hour",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "number": "1397/3125"
+  },
+  {
+   "value": "1 mile / 1 hour",
+   "params": {
+    "to": "kilometer-per-hour"
+   },
+   "number": "25146/15625"
+  },
+  {
+   "value": "1 foot / 1 second",
+   "params": {
+    "to": "meter-per-second"
+   },
+   "number": "381/1250"
+  },
+  {
+   "value": "1 kilowatt * 1 hour",
+   "params": {
+    "to": "megajoule"
+   },
+   "number": "18/5"
+  },
+  {
+   "value": "1 nautical-mile / 1 hour",
+   "params": {
+    "to": "meter-per-second",
+    "significant": 7
+   },
+   "number": "463/900"
   }
  ]
 }

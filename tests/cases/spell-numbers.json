@@ -1,6 +1,6 @@
 {
  "operation": "spellNumbers",
- "note": "From RuleBasedNumberFormat of ICU4J 78.3 (CLDR 48), format(java.math.BigDecimal) after setDefaultRuleSet, except: ko -7.75 in spellout-numbering, a rule set without a -x rule, where ICU writes minus eight point seven five (Math.floor of the integer part) and the gear minus seven; -0.5 there, which has no integer part to carry the sign, is out_of_range. tg has only the root rules, which write digits, so the gear reports unsupported_locale where ICU falls back to the JVM's default locale.",
+ "note": "From RuleBasedNumberFormat of ICU4J 78.3 (CLDR 48), format(java.math.BigDecimal) after setDefaultRuleSet, except: ko -7.75 in spellout-numbering, a rule set without a -x rule, where ICU writes minus eight point seven five (Math.floor of the integer part) and the gear minus seven; -0.5 there, which has no integer part to carry the sign, is out_of_range. tg has only the root rules, which write digits, so the gear reports unsupported_locale where ICU falls back to the JVM's default locale. The texts of the U.S. GPO Style Manual (2016) and the RAE's Diccionario de la lengua española that the cases cite are published examples.",
  "cases": [
   {
    "params": {
@@ -1342,7 +1342,8 @@
    },
    "value": "21",
    "text": "veintiuno",
-   "source": "https://github.com/unicode-org/icu/releases/tag/release-78.3"
+   "source": "https://dle.rae.es/veintiuno",
+   "note": "RAE, Diccionario de la lengua española: veintiuno, veinte más uno"
   },
   {
    "params": {
@@ -18956,6 +18957,56 @@
    "problem": "out_of_range",
    "source": "https://github.com/ZhijieGears/quantity/blob/main/contract/openapi.yaml",
    "note": "one digit with an exponent beyond 2^63 - 1"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "21",
+   "text": "twenty-one",
+   "source": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-8.pdf",
+   "note": "GPO Style Manual (2016) 6.36"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-cardinal"
+   },
+   "value": "121",
+   "text": "one hundred twenty-one",
+   "source": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-8.pdf",
+   "note": "GPO Style Manual (2016) 6.36"
+  },
+  {
+   "params": {
+    "locale": "en",
+    "rule_set": "spellout-ordinal"
+   },
+   "value": "21",
+   "text": "twenty-first",
+   "source": "https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016-8.pdf",
+   "note": "GPO Style Manual (2016) 6.36"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "rule_set": "spellout-numbering"
+   },
+   "value": "16",
+   "text": "dieciséis",
+   "source": "https://dle.rae.es/diecis%C3%A9is",
+   "note": "RAE, Diccionario de la lengua española: dieciséis, diez más seis"
+  },
+  {
+   "params": {
+    "locale": "es",
+    "rule_set": "spellout-numbering"
+   },
+   "value": "200",
+   "text": "doscientos",
+   "source": "https://dle.rae.es/doscientos",
+   "note": "RAE, Diccionario de la lengua española: doscientos, dos veces cien"
   }
  ]
 }

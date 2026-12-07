@@ -262,8 +262,8 @@ func TestCasesOverHTTP(t *testing.T) {
 // unitCase names, for every load unit New registers, one case that uses it: the file in tests/cases and the case's
 // note (launchpad docs/platform/performance.md section 2: one case per unit).
 var unitCase = map[string]struct{ file, note string }{
-	"iso4217":  {"describe-currencies.json", "EUR by its alphabetic code"},
-	"units":    {"convert-units.json", "1 foot in meters"},
+	"iso4217":  {"describe-currencies.json", "ISO 4217 list one: EUR"},
+	"units":    {"convert-units.json", "NIST SP 811 B.9: foot to meter, 0.3048 (exact)"},
 	"spellout": {"spell-numbers.json", "af 0 in spellout-numbering"},
 	"decimal":  {"round-numbers.json", "30 significant digits"},
 	"chinese":  {"read-chinese-dates.json", "2026-01-01"},

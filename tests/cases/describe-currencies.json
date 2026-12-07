@@ -4,12 +4,12 @@
    "code": "EUR",
    "minor_units": 2,
    "name": "Euro",
-   "note": "EUR by its alphabetic code",
+   "note": "ISO 4217 list one: EUR",
    "numeric": "978",
    "params": {
     "date": "2026-12-05"
    },
-   "source": "reference",
+   "source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
    "status": "valid",
    "value": "EUR"
   },
@@ -17,11 +17,12 @@
    "code": "EUR",
    "minor_units": 2,
    "name": "Euro",
+   "note": "ISO 4217 list one: 978",
    "numeric": "978",
    "params": {
     "date": "2026-12-05"
    },
-   "source": "reference",
+   "source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
    "status": "valid",
    "value": "978"
   },
@@ -29,22 +30,24 @@
    "code": "JPY",
    "minor_units": 0,
    "name": "Yen",
+   "note": "ISO 4217 list one: JPY",
    "numeric": "392",
    "params": {
     "date": "2026-12-05"
    },
-   "source": "reference",
+   "source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
    "status": "valid",
    "value": "jpy"
   },
   {
    "code": "XAU",
    "name": "Gold",
+   "note": "ISO 4217 list one: XAU, minor unit N.A.",
    "numeric": "959",
    "params": {
     "date": "2026-12-05"
    },
-   "source": "reference",
+   "source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml",
    "status": "valid",
    "value": "XAU"
   },
@@ -52,11 +55,12 @@
    "code": "DEM",
    "minor_units": 2,
    "name": "Deutsche Mark",
+   "note": "ISO 4217 list three: DEM, withdrawn 2002-03",
    "numeric": "276",
    "params": {
     "date": "2026-12-05"
    },
-   "source": "reference",
+   "source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml",
    "status": "withdrawn",
    "valid_to": "2002-03-01",
    "value": "DEM"
@@ -96,6 +100,6 @@
    "value": "ABC"
   }
  ],
- "note": "Expected results from tests/make, against the sample table tests/data/iso4217.csv (a few rows written after the ISO 4217 lists one and three, not the published table).",
+ "note": "Expected results from tests/make, against the sample table tests/data/iso4217.csv (a few rows written after the ISO 4217 lists one and three, not the published table). The rows the lists of the maintenance agency (SIX, list one published 2026-09-17) give are checked; a withdrawal month of list three is the valid_to of the first day of that month.",
  "operation": "describeCurrencies"
 }

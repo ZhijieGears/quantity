@@ -25,7 +25,8 @@ units = {
     "liter-per-100-kilometer": "liter / hundred_kilometer", "mile-per-gallon": "mile / gallon",
     "degree": "degree", "radian": "radian", "gram": "gram", "centimeter": "centimeter", "parsec": "parsec",
     "hectare": "hectare", "jin-cn": "jin_cn", "mu-cn": "mu_cn", "kilometer-per-hour": "kilometer / hour",
-    "meter-per-second": "meter / second",
+    "meter-per-second": "meter / second", "megajoule": "megajoule", "kilowatt": "kilowatt",
+    "nautical-mile": "nautical_mile",
 }
 
 token = re.compile(r"\s*(?:(?P<num>[0-9.]+(?:[eE][-+]?[0-9]+)?)(?:\s+(?P<unit>[a-z][a-z0-9-]*))?|(?P<op>[-+*/()]))")

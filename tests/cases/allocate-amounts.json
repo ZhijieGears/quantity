@@ -661,8 +661,100 @@
      "1e2000"
     ]
    }
+  },
+  {
+   "note": "Bundeswahlleiterin, Hare/Niemeyer: 8 seats for 10 000, 6 000 and 1 500 votes",
+   "params": {
+    "method": "largest_remainder",
+    "places": 0
+   },
+   "shares": [
+    "4",
+    "3",
+    "1"
+   ],
+   "source": "https://bundeswahlleiterin.de/service/glossar/h/hare-niemeyer.html",
+   "value": {
+    "total": "8",
+    "weights": [
+     "10000",
+     "6000",
+     "1500"
+    ]
+   }
+  },
+  {
+   "note": "Hessian Landtag 2023, Hare/Niemeyer: 110 seats",
+   "params": {
+    "method": "largest_remainder",
+    "places": 0
+   },
+   "shares": [
+    "43",
+    "19",
+    "19",
+    "23",
+    "6"
+   ],
+   "source": "https://wahlen.hessen.de/sites/wahlen.hessen.de/files/2023-11/berechnung-sitzverteilung.pdf",
+   "value": {
+    "total": "110",
+    "weights": [
+     "972876",
+     "416035",
+     "424587",
+     "518763",
+     "141644"
+    ]
+   }
+  },
+  {
+   "note": "Hessian Landtag 2023, Hare/Niemeyer: 133 seats",
+   "params": {
+    "method": "largest_remainder",
+    "places": 0
+   },
+   "shares": [
+    "52",
+    "22",
+    "23",
+    "28",
+    "8"
+   ],
+   "source": "https://wahlen.hessen.de/sites/wahlen.hessen.de/files/2023-11/berechnung-sitzverteilung.pdf",
+   "value": {
+    "total": "133",
+    "weights": [
+     "972876",
+     "416035",
+     "424587",
+     "518763",
+     "141644"
+    ]
+   }
+  },
+  {
+   "note": "Bulgarian euro introduction, capital EUR 2 556.46 among shareholdings of BGN 1 650, 1 650 and 1 700",
+   "params": {
+    "method": "to_last",
+    "places": 2
+   },
+   "shares": [
+    "843.63",
+    "843.63",
+    "869.20"
+   ],
+   "source": "https://evroto.bg/upload/815/Instructions%20-%20Accounting%20Documents%20.pdf",
+   "value": {
+    "total": "2556.46",
+    "weights": [
+     "1650",
+     "1650",
+     "1700"
+    ]
+   }
   }
  ],
- "note": "Expected results from tests/make, by the methods the contract defines.",
+ "note": "Expected results from tests/make, by the methods the contract defines. The seat allocations by Hare/Niemeyer (the largest remainder method) of the Bundeswahlleiterin and of the Hessian state returning officer, and the split of a converted capital among partners in the Bulgarian Ministry of Finance's instructions, are published examples whose figures are checked.",
  "operation": "allocateAmounts"
 }
