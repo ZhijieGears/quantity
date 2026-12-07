@@ -54,11 +54,6 @@ func main() {
 		fmt.Fprintln(os.Stderr, "usage: go run ./tests/make <directory>")
 		os.Exit(2)
 	}
-	testsDir = os.Args[1]
-	if err := loadCurrencies(testsDir); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
 	if err := write(os.Args[1]); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)

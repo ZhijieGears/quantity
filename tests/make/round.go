@@ -2,16 +2,16 @@ package main
 
 import "math/big"
 
-// opRoundNumbers is roundNumbers of contract/openapi.yaml: the interval is increment, else significant, else places
-// (default 0). With an increment the number is divided by it, the quotient rounded to an integer and multiplied back
-// (GB/T 8170-2008 3.3, rounding to 0.5 and 0.2 units); the result has the places of the interval: places (at least
-// 0), the increment's places as written, or those the significant digits reach.
+// opRoundNumbers is roundNumbers of contract/openapi.yaml (quantity 0.2.0): the interval is increment, else
+// significant, else places (default 0). With an increment the number is divided by it, the quotient rounded to an
+// integer and multiplied back (GB/T 8170-2008 3.3, rounding to 0.5 and 0.2 units); the result has the places of the
+// interval: places (at least 0), the increment's places as written, or those the significant digits reach.
 func opRoundNumbers(params obj, value any) obj {
 	mode := str(params, "mode")
 	if inc, ok := params["increment"]; ok {
 		d, p := parseDecimal(asText(inc))
 		if p != "" || d.value.Sign() <= 0 {
-			return problem("not_a_number") // RoundRequest.increment: not a positive decimal number
+			return problem("not_a_number") // RoundRequest.increment of contract quantity 0.2.0
 		}
 		x, p := parseDecimal(asText(value))
 		if p != "" {
@@ -32,8 +32,8 @@ func opRoundNumbers(params obj, value any) obj {
 }
 
 // roundWritten writes an exact result at places or significant digits by the mode, or exactly when its decimal
-// expansion ends, else at 34 significant digits (contract convertUnits). The bool is whether the written number is
-// the exact value.
+// expansion ends, else at 34 significant digits (contract quantity 0.2.0, convertUnits). The bool is whether the
+// written number is the exact value.
 func roundWritten(x *big.Rat, params obj) (string, bool) {
 	mode := str(params, "mode")
 	if mode == "" {

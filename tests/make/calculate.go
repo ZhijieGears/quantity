@@ -10,13 +10,10 @@ import (
 	"github.com/ZhijieGears/quantity/internal/casejson"
 )
 
-// testsDir is the directory the cases are written into (go run ./tests/make tests); the reference reads the sample
-// table and the Pint vectors from it.
-var testsDir string
-
-// node is a parsed expression of calculateQuantities: a number with an optional unit, a sign, or an operation.
+// node is a parsed expression of calculateQuantities (contract quantity 0.2.0): a number with an optional unit, a sign,
+// or an operation.
 type node struct {
-	op          byte // 'n' a number, 'u' a unary sign, or + - * /
+	op          byte
 	number      string
 	unit        string
 	left, right *node
@@ -46,9 +43,9 @@ func (p *parser) peek() byte {
 	return 0
 }
 
-// expr := term (("+" | "-") term)*; term := unary (("*" | "/") unary)*; unary := ("+" | "-") unary | primary;
-// primary := "(" expr ")" | number [unit] (contract calculateQuantities: numbers each with an optional unit, joined
-// by + - * / and parentheses).
+// expr := term (("+" | "-") term)*; term := unary (("*" | "/") unary)*; unary := ("+" | "-") unary | primary; primary
+// := "(" expr ")" | number [unit] (contract quantity 0.2.0, calculateQuantities: numbers each with an optional unit,
+// joined by + - * / and parentheses).
 func (p *parser) expr() *node {
 	n := p.term()
 	for n != nil && (p.peek() == '+' || p.peek() == '-') {
@@ -109,13 +106,11 @@ func (p *parser) unary() *node {
 	return n
 }
 
-// quantity is an exact value in base units with its dimension.
 type quantity struct {
 	value *big.Rat
 	dims  map[string]int
 }
 
-// literals lists the numbers of an expression in order.
 func literals(n *node, out []*node) []*node {
 	if n == nil {
 		return out
@@ -149,7 +144,6 @@ func evaluate(n *node, unitsOf map[*node]unitValue) (quantity, string) {
 	}
 	switch n.op {
 	case '+', '-':
-		// Sums and differences need the same dimension.
 		if !sameDims(a.dims, b.dims, 1) {
 			return a, "incompatible_units"
 		}
@@ -158,7 +152,6 @@ func evaluate(n *node, unitsOf map[*node]unitValue) (quantity, string) {
 		}
 		return quantity{new(big.Rat).Sub(a.value, b.value), a.dims}, ""
 	}
-	// Products and quotients combine the dimensions.
 	dims := map[string]int{}
 	sign := 1
 	if n.op == '/' {
@@ -182,9 +175,9 @@ func evaluate(n *node, unitsOf map[*node]unitValue) (quantity, string) {
 	return quantity{new(big.Rat).Quo(a.value, b.value), dims}, ""
 }
 
-// opCalculate is calculateQuantities of contract/openapi.yaml. The problems come in the order the expression is
-// read: its syntax (not_an_expression), its numbers, its units, a unit with an offset among several numbers
-// (offset_unit), the arithmetic (incompatible_units, division_by_zero), then the unit to. A single number keeps
+// opCalculate is calculateQuantities of contract/openapi.yaml (quantity 0.2.0). The problems come in the order the
+// expression is read: its syntax (not_an_expression), its numbers, its units, a unit with an offset among several
+// numbers (offset_unit), the arithmetic (incompatible_units, division_by_zero), then the unit to. A single number keeps
 // its unit's offset, so "-20 celsius" is a temperature; without to the result must have no dimension.
 func opCalculate(params obj, value any) obj {
 	p := &parser{s: asText(value)}
@@ -211,7 +204,6 @@ func opCalculate(params obj, value any) obj {
 	}
 	var q quantity
 	if len(lits) == 1 {
-		// One number: signs and parentheses only; its offset applies after the sign.
 		var pr string
 		if q, pr = evaluate(tree, unitsOf); pr != "" {
 			return problem(pr)
@@ -245,12 +237,14 @@ func opCalculate(params obj, value any) obj {
 	return obj{"number": number, "exact": exact && !approximate}
 }
 
-// pintDifferences are the cases (value, then to) where Pint (tests/sources) answers differently from the contract for
-// a reason outside the arithmetic, with the reference's answer: a problem, or "" for a number the check skips.
+// pintDifferences are the cases (value, then to) where Pint 0.26.2 (tests/sources) answers differently from the
+// contract for a reason outside the arithmetic, with the reference's answer: a problem, or "" for a number the check
+// skips.
 var pintDifferences = map[[2]string]string{
-	// Pint has no Beaufort scale and calls it an unknown unit; the contract makes CLDR's scale unit unsupported_unit.
+	// Pint 0.26.2 has no Beaufort scale and calls it an unknown unit; the contract makes CLDR's scale unit
+	// unsupported_unit.
 	{"1 beaufort", "meter-per-second"}: "unsupported_unit",
-	// Pint's parsec is 1 au / tan(1″); CLDR's, as IAU 2015 resolution B2 defines it, 648000/π au, 8e-12 apart.
+	// Pint 0.26.2's parsec is 1 au / tan(1″); CLDR's, as IAU resolution B2 (2015) defines it, 648000/π au, 8e-12 apart.
 	{"1 meter", "parsec"}: "",
 }
 
@@ -258,7 +252,7 @@ var pintDifferences = map[[2]string]string{
 // launchpad docs/platform/gears.md 2.4, differential check): an exact result must be Pint's value; a rounded one must
 // be Pint's value written the same way, or within 1e-15 of it where CLDR's approximate π differs from Pint's.
 func checkPint(results []obj, values []any) error {
-	b, err := os.ReadFile(filepath.Join(testsDir, "sources", "pint-calculate-quantities.json"))
+	b, err := os.ReadFile(filepath.Join("tests", "sources", "pint-calculate-quantities.json"))
 	if err != nil {
 		return err
 	}

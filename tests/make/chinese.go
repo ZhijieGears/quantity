@@ -7,32 +7,32 @@ import (
 	"time"
 )
 
-// Chinese financial capitals by 中国人民银行《支付结算办法》附一《正确填写票据和结算凭证的基本规定》
-// (https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html), cited below as 规定 with
-// its item numbers.
+// Chinese financial capitals by 中国人民银行《支付结算办法》附一《正确填写票据和结算凭证的基本《规定》》
+// (https://www.pbc.gov.cn/zhifujiesuansi/128525/128527/2025120610452952780/index.html), cited below as 《规定》 with its
+// item numbers.
 
 var capitalDigits = []string{"零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"}
 
-// smallUnits are the units inside a group of four digits; 规定一 lists 拾、佰、仟、万、亿.
+// smallUnits are the units inside a group of four digits; 《规定》一 lists 拾、佰、仟、万、亿.
 var smallUnits = []string{"", "拾", "佰", "仟"}
 
-// chineseForm chooses among the forms 规定五 allows for one amount.
+// chineseForm chooses among the forms 《规定》五 allows for one amount.
 type chineseForm struct {
-	zeroAtWan  bool // 规定五(三): 万位 0 (with the zeros above it) and 千位 not 0: one 零 or none
-	zeroAtYuan bool // 规定五(三): 元位 0 and 角位 not 0: one 零 after 元 or none
-	zhengJiao  bool // 规定二: 整 (正) after 角 may be left out
+	zeroAtWan  bool // 《规定》五(三): 万位 0 (with the zeros above it) and 千位 not 0: one 零 or none
+	zeroAtYuan bool // 《规定》五(三): 元位 0 and 角位 not 0: one 零 after 元 or none
+	zhengJiao  bool // 《规定》二: 整 (正) after 角 may be left out
 }
 
 // writeCapitals writes a non-negative amount of whole 分 (fen) below 10^18 in the form f.
 //
-// Integer part: each nonzero digit with its unit (拾佰仟 inside a group of four; 万 after the group 10^4, 亿 after
-// 10^8, 万 again after 10^12 so that 10^12 reads 壹万亿); tens start with 壹 (contract: 壹拾元整). Zeros between nonzero
-// digits are one 零 (规定五(一)、(二)); zeros at the end of the integer part are not read. Where the zeros end at 万位
-// and 千位 is not 0, 规定五(三) allows one 零 or none. 元 follows the integer part; an amount below 1 元 with 角 or 分
-// has no integer part and no 元 (人民币伍角).
+// Integer part: each nonzero digit with its unit (拾佰仟 inside a group of four; 万 after the group 10^4, 亿 after 10^8, 万
+// again after 10^12 so that 10^12 reads 壹万亿); tens start with 壹 (contract quantity 0.2.0: 壹拾元整). Zeros between nonzero
+// digits are one 零 (《规定》五(一)、(二)); zeros at the end of the integer part are not read. Where the zeros end at 万位 and 千位
+// is not 0, 《规定》五(三) allows one 零 or none. 元 follows the integer part; an amount below 1 元 with 角 or 分 has no integer
+// part and no 元 (人民币伍角).
 //
-// Decimals: 整 after 元 when there are no 角 and 分 (规定二); 零 after 元 when 元位 is 0 and 角 is not (规定五(三)
-// allows it or none) and when 角 is 0 and 分 is not (规定五(四), required); nothing after 分 (规定二).
+// Decimals: 整 after 元 when there are no 角 and 分 (《规定》二); 零 after 元 when 元位 is 0 and 角 is not (《规定》五(三) allows it or
+// none) and when 角 is 0 and 分 is not (《规定》五(四), required); nothing after 分 (《规定》二).
 func writeCapitals(fen *big.Int, f chineseForm) string {
 	q, r := new(big.Int).QuoRem(fen, big.NewInt(100), new(big.Int))
 	jiao, fenDigit := int(r.Int64())/10, int(r.Int64())%10
@@ -44,13 +44,12 @@ func writeCapitals(fen *big.Int, f chineseForm) string {
 	}
 	if q.Sign() != 0 {
 		n := len(digits)
-		lastNonzero := -1 // position of the last nonzero digit written
+		lastNonzero := -1
 		for i := range n {
 			pos := n - 1 - i
 			d := int(digits[i] - '0')
 			if d != 0 {
 				if lastNonzero > pos+1 {
-					// zeros between lastNonzero and pos
 					exempt := pos == 3 && lastNonzero > 4
 					if !exempt || f.zeroAtWan {
 						b.WriteString("零")
@@ -90,7 +89,7 @@ func writeCapitals(fen *big.Int, f chineseForm) string {
 	return b.String()
 }
 
-// groupNonzero tells whether the marker after position pos (万 at 4 and 12, 亿 at 8) is written: 万 when its group
+// groupNonzero tells whether the marker after position pos (万 at 4 and 12, 亿 at 8; 《规定》一) is written: 万 when its group
 // of four digits is not all zero; 亿 when any digit from 10^8 up is not zero (壹仟贰佰叁拾肆万亿).
 func groupNonzero(digits string, pos int) bool {
 	n := len(digits)
@@ -112,12 +111,12 @@ func prefixOf(params obj) string {
 	if p, ok := params["prefix"]; ok {
 		return asText(p)
 	}
-	return "人民币" // ChineseAmountsRequest.prefix: 人民币 when not given (规定四)
+	return "人民币" // ChineseAmountsRequest.prefix of contract quantity 0.2.0 (《规定》四)
 }
 
-// opWriteChineseAmount is writeChineseAmounts of contract/openapi.yaml: the prefix, 负 for a negative amount, then
-// the capitals in the contract's form: no 零 at 万位 where 规定五(三) allows leaving it out (壹拾万柒仟元), 零 after
-// 元 (壹仟陆佰捌拾元零叁角贰分), no 整 after 角. Amounts have at most two decimal places and are below 10^16.
+// opWriteChineseAmount is writeChineseAmounts of contract/openapi.yaml (quantity 0.2.0): the prefix, 负 for a negative
+// amount, then the capitals in the contract's form: no 零 at 万位 where 《规定》五(三) allows leaving it out (壹拾万柒仟元), 零 after 元
+// (壹仟陆佰捌拾元零叁角贰分), no 整 after 角. Amounts have at most two decimal places and are below 10^16.
 func opWriteChineseAmount(params obj, value any) obj {
 	d, p := parseDecimal(asText(value))
 	if p != "" {
@@ -138,12 +137,13 @@ func opWriteChineseAmount(params obj, value any) obj {
 	return obj{"text": prefixOf(params) + sign + writeCapitals(n, canonicalForm)}
 }
 
-// variants maps the other characters 规定一 and 二 accept to the ones written: the traditional 貳 陸 億 萬 圓, 圆 for 元
-// and 正 for 整.
+// variants maps the other characters 《规定》一 and 二 accept to the ones written: the traditional 貳 陸 億 萬 圓, 圆 for 元 and 正
+// for 整.
 var variants = strings.NewReplacer("貳", "贰", "陸", "陆", "億", "亿", "萬", "万", "圓", "元", "圆", "元", "正", "整")
 
-// opReadChineseAmount is readChineseAmounts: a text is read when it is, after the variants of 规定一 and 二, one of the
-// forms writeCapitals gives for its value under the choices 规定五(三) and 二 allow, with or without the prefix.
+// opReadChineseAmount is readChineseAmounts of contract/openapi.yaml (quantity 0.2.0): a text is read when it is, after
+// the variants of 《规定》一 and 二, one of the forms writeCapitals gives for its value under the choices 《规定》五(三) and 二
+// allow, with or without the prefix.
 func opReadChineseAmount(params obj, value any) obj {
 	text := variants.Replace(asText(value))
 	if prefix := variants.Replace(prefixOf(params)); prefix != "" {
@@ -157,8 +157,16 @@ func opReadChineseAmount(params obj, value any) obj {
 	if !ok || fen.Cmp(new(big.Int).Exp(big.NewInt(10), big.NewInt(18), nil)) >= 0 {
 		return problem("not_recognized")
 	}
-	for _, f := range []chineseForm{{false, false, false}, {false, false, true}, {false, true, false},
-		{false, true, true}, {true, false, false}, {true, false, true}, {true, true, false}, {true, true, true}} {
+	for _, f := range []chineseForm{
+		{false, false, false},
+		{false, false, true},
+		{false, true, false},
+		{false, true, true},
+		{true, false, false},
+		{true, false, true},
+		{true, true, false},
+		{true, true, true},
+	} {
 		if writeCapitals(fen, f) == text {
 			r := new(big.Rat).SetFrac(fen, big.NewInt(100))
 			if negative {
@@ -170,12 +178,12 @@ func opReadChineseAmount(params obj, value any) obj {
 	return problem("not_recognized")
 }
 
-// capitalsValue reads the value a text of capitals would have, in 分, without judging its form; the form is judged
-// by writing that value again.
+// capitalsValue reads (for opReadChineseAmount, 《规定》一) the value a text of capitals would have, in 分, without judging
+// its form; the form is judged by writing that value again.
 func capitalsValue(text string) (*big.Int, bool) {
-	total := new(big.Int) // whole 亿 already read
-	wan := new(big.Int)   // the part below 亿 that ends in 万
-	section := int64(0)   // the part below 万
+	total := new(big.Int)
+	wan := new(big.Int)
+	section := int64(0)
 	digit := int64(-1)
 	var fen int64
 	afterYuan := false
@@ -183,7 +191,7 @@ func capitalsValue(text string) (*big.Int, bool) {
 		c := string(r)
 		if i := slices.Index(capitalDigits, c); i >= 0 {
 			if digit > 0 {
-				return nil, false // two digits in a row
+				return nil, false
 			}
 			digit = int64(i)
 			continue
@@ -240,8 +248,8 @@ func capitalsValue(text string) (*big.Int, bool) {
 	return total.Mul(total, big.NewInt(100)).Add(total, big.NewInt(fen)), true
 }
 
-// datePart writes a month or day of the date of issue by 规定七: 零 before the months 壹, 贰 and 壹拾 and before the
-// days 壹 to 玖 and 壹拾, 贰拾, 叁拾; 壹 before 拾壹 to 拾玖 (and, by the contract, before the months 拾壹 and 拾贰).
+// datePart writes a month or day of the date of issue by 《规定》七: 零 before the months 壹, 贰 and 壹拾 and before the days 壹
+// to 玖 and 壹拾, 贰拾, 叁拾; 壹 before 拾壹 to 拾玖 (and, by the contract, before the months 拾壹 and 拾贰).
 func datePart(n int) string {
 	tens, ones := n/10, n%10
 	s := ""
@@ -257,7 +265,7 @@ func datePart(n int) string {
 func writeDate(t time.Time) string {
 	var b strings.Builder
 	for _, c := range t.Format("2006") {
-		b.WriteString(capitalDigits[c-'0']) // 规定七 and contract: the year digit by digit
+		b.WriteString(capitalDigits[c-'0']) // 《规定》七 and contract: the year digit by digit
 	}
 	m, d := int(t.Month()), t.Day()
 	b.WriteString("年")
@@ -271,7 +279,7 @@ func writeDate(t time.Time) string {
 	return b.String() + datePart(d) + "日"
 }
 
-// opWriteChineseDate is writeChineseDates of contract/openapi.yaml.
+// opWriteChineseDate is writeChineseDates of contract/openapi.yaml (quantity 0.2.0).
 func opWriteChineseDate(_ obj, value any) obj {
 	t, err := time.Parse(time.DateOnly, asText(value))
 	if err != nil {
@@ -280,8 +288,9 @@ func opWriteChineseDate(_ obj, value any) obj {
 	return obj{"text": writeDate(t)}
 }
 
-// opReadChineseDate is readChineseDates: only the form writeChineseDates writes; anything else, a date that does not
-// exist included, is not_recognized. Every date of four-digit years is tried by its year, month and day.
+// opReadChineseDate is readChineseDates of contract/openapi.yaml (quantity 0.2.0): only the form writeChineseDates
+// writes; anything else, a date that does not exist included, is not_recognized. Every date of four-digit years is
+// tried by its year, month and day.
 func opReadChineseDate(_ obj, value any) obj {
 	text := asText(value)
 	year, rest, ok := strings.Cut(text, "年")

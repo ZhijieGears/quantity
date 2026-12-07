@@ -5,10 +5,10 @@ import (
 	"sort"
 )
 
-// opAllocate is allocateAmounts of contract/openapi.yaml (AllocateRequest.method): the total is split in proportion
-// to the weights into shares that are whole units of 10^-places and add up to the total exactly; a negative total is
-// split as its absolute value and every share negated. The problems are checked in the order the value is read:
-// the total, the weights one by one, then the weights' signs and sum, then the total's places.
+// opAllocate is allocateAmounts of contract/openapi.yaml (quantity 0.2.0) (AllocateRequest.method): the total is split
+// in proportion to the weights into shares that are whole units of 10^-places and add up to the total exactly; a
+// negative total is split as its absolute value and every share negated. The problems are checked in the order the
+// value is read: the total, the weights one by one, then the weights' signs and sum, then the total's places.
 func opAllocate(params obj, value any) obj {
 	v := asObject(value)
 	total, p := parseDecimal(asText(v["total"]))
@@ -39,8 +39,7 @@ func opAllocate(params obj, value any) obj {
 	if !units.IsInt() {
 		return problem("total_not_on_places")
 	}
-	n := units.Num() // the total in whole units, |total| / 10^-places
-	// exact[i] is share i in units: n * w_i / sum.
+	n := units.Num()
 	exact := make([]*big.Rat, len(weights))
 	for i, w := range weights {
 		exact[i] = new(big.Rat).Quo(new(big.Rat).Mul(new(big.Rat).SetInt(n), w), sum)
@@ -81,9 +80,10 @@ func floors(exact []*big.Rat, n *big.Int) ([]*big.Int, int64) {
 	return shares, left.Int64()
 }
 
-// largestRemainder: every share cut down to whole units, then the units left over one each to the shares with the
-// largest remainders, the earlier share first on equal remainders (Hare/Niemeyer, largest remainder method; the
-// Bundeswahlleiterin's glossary entry "Hare/Niemeyer").
+// largestRemainder (AllocateRequest.method of contract quantity 0.2.0): every share cut down to whole units, then the
+// units left over one each to the shares with the largest remainders, the earlier share first on equal remainders
+// (Hare/Niemeyer, largest remainder method; the Bundeswahlleiterin's glossary entry,
+// https://bundeswahlleiterin.de/service/glossar/h/hare-niemeyer.html).
 func largestRemainder(exact []*big.Rat, n *big.Int) []*big.Int {
 	shares, left := floors(exact, n)
 	order := make([]int, len(exact))
@@ -99,8 +99,9 @@ func largestRemainder(exact []*big.Rat, n *big.Int) []*big.Int {
 	return shares
 }
 
-// inOrder: every share cut down to whole units, then the units left over one each to the shares in order, skipping
-// shares of weight zero (Fowler, Patterns of Enterprise Application Architecture, Money.allocate).
+// inOrder (AllocateRequest.method of contract quantity 0.2.0): every share cut down to whole units, then the units left
+// over one each to the shares in order, skipping shares of weight zero (Fowler, Patterns of Enterprise Application
+// Architecture, Money.allocate).
 func inOrder(exact, weights []*big.Rat, n *big.Int) []*big.Int {
 	shares, left := floors(exact, n)
 	for i := 0; left > 0; i = (i + 1) % len(shares) {
@@ -112,8 +113,9 @@ func inOrder(exact, weights []*big.Rat, n *big.Int) []*big.Int {
 	return shares
 }
 
-// toOne: every share rounded by the mode, and one share of non-zero weight takes the difference to the total: the
-// last one (to_last, 尾差挤到最后一项) or the one of the largest weight, the first of equal weights (to_largest).
+// toOne (AllocateRequest.method of contract quantity 0.2.0): every share rounded by the mode, and one share of non-zero
+// weight takes the difference to the total: the last one (to_last, 尾差挤到最后一项) or the one of the largest weight, the
+// first of equal weights (to_largest).
 func toOne(exact, weights []*big.Rat, n *big.Int, mode string, largest bool) []*big.Int {
 	taker := -1
 	for i, w := range weights {

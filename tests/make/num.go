@@ -7,22 +7,18 @@ import (
 	"strings"
 )
 
-// Decimal numbers, rounding modes and the written form of results, shared by every operation.
-
-// decimalSyntax is the number syntax of the contract (info.description and components.schemas.Decimal): an optional
-// sign, digits with an optional decimal point, and an optional exponent. ".5" and "5." are digits with a decimal
-// point, so both are read.
+// decimalSyntax is the number syntax of contract quantity 0.2.0 (info.description and components.schemas.Decimal): an
+// optional sign, digits with an optional decimal point, and an optional exponent. ".5" and "5." are digits with a
+// decimal point, so both are read.
 var decimalSyntax = regexp.MustCompile(`^([+-]?)(\d+\.?\d*|\.\d+)(?:[eE]([+-]?\d+))?$`)
 
-// decimal is a parsed decimal number: its exact value and the decimal places it is written with (digits after the
-// point less the exponent; negative for 1.5E3).
 type decimal struct {
 	value  *big.Rat
 	places int
 }
 
-// parseDecimal reads a contract Decimal. The problem is not_a_number when the text is not one, out_of_range when its
-// exponent is beyond ±1000 (components.schemas.Decimal).
+// parseDecimal reads a Decimal of contract quantity 0.2.0. The problem is not_a_number when the text is not one,
+// out_of_range when its exponent is beyond ±1000 (components.schemas.Decimal).
 func parseDecimal(s string) (decimal, string) {
 	m := decimalSyntax.FindStringSubmatch(s)
 	if m == nil {
@@ -50,7 +46,6 @@ func parseDecimal(s string) (decimal, string) {
 	return decimal{value: r, places: len(frac) - exp}, ""
 }
 
-// pow10 is 10^n as an exact rational, n of either sign.
 func pow10(n int) *big.Rat {
 	p := new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(abs(n))), nil)
 	if n < 0 {
@@ -66,14 +61,16 @@ func abs(n int) int {
 	return n
 }
 
-var modes = map[string]bool{"half_even": true, "half_up": true, "half_down": true, "half_ceiling": true,
-	"half_floor": true, "up": true, "down": true, "ceiling": true, "floor": true}
+var modes = map[string]bool{
+	"half_even": true, "half_up": true, "half_down": true, "half_ceiling": true,
+	"half_floor": true, "up": true, "down": true, "ceiling": true, "floor": true,
+}
 
-// roundToInteger rounds x to an integer by the modes of components.schemas.RoundingMode: half_even is ISO 80000-1
-// annex B rule A and GB/T 8170-2008 3.1 (四舍六入五成双); half_up is rule B, a tie away from zero, negative numbers by
-// their absolute value (GB/T 8170-2008 3.3.3 example); the directed modes are those of java.math.RoundingMode.
+// roundToInteger rounds x to an integer by the modes of components.schemas.RoundingMode: half_even is ISO 80000-1 annex
+// B rule A and GB/T 8170-2008 3.1 (四舍六入五成双); half_up is rule B, a tie away from zero, negative numbers by their
+// absolute value (GB/T 8170-2008 3.3.3 example); the directed modes are those of java.math.RoundingMode.
 func roundToInteger(x *big.Rat, mode string) *big.Int {
-	floor := new(big.Int).Div(x.Num(), x.Denom()) // Euclidean division: floor for a positive denominator
+	floor := new(big.Int).Div(x.Num(), x.Denom()) // https://pkg.go.dev/math/big#Int.Div: Euclidean division
 	frac := new(big.Rat).Sub(x, new(big.Rat).SetInt(floor))
 	if frac.Sign() == 0 {
 		return floor
@@ -110,20 +107,19 @@ func roundToInteger(x *big.Rat, mode string) *big.Int {
 	case "half_floor":
 		return floor
 	}
-	if floor.Bit(0) == 0 { // half_even: the even neighbour
+	if floor.Bit(0) == 0 {
 		return floor
 	}
 	return ceil
 }
 
-// roundTo rounds x to a multiple of the interval q by the mode: x/q rounded to an integer and multiplied back
-// (contract roundNumbers; GB/T 8170-2008 3.3 for the 0.5 and 0.2 units).
+// roundTo rounds x to a multiple of the interval q by the mode: x/q rounded to an integer and multiplied back (contract
+// roundNumbers; GB/T 8170-2008 3.3 for the 0.5 and 0.2 units).
 func roundTo(x, q *big.Rat, mode string) *big.Rat {
 	n := roundToInteger(new(big.Rat).Quo(x, q), mode)
 	return new(big.Rat).Mul(new(big.Rat).SetInt(n), q)
 }
 
-// magnitude is the exponent e with 10^e <= |x| < 10^(e+1), for x not zero.
 func magnitude(x *big.Rat) int {
 	a := new(big.Rat).Abs(x)
 	e := len(new(big.Int).Div(a.Num(), a.Denom()).String()) - 1
@@ -153,8 +149,8 @@ func roundSignificant(x *big.Rat, sig int, mode string, zeroPlaces int) (*big.Ra
 	return r, places
 }
 
-// format writes x, a multiple of 10^-places, with max(0, places) decimal places and no exponent; a zero never carries
-// a minus sign (contract info.description).
+// format writes x, a multiple of 10^-places, with max(0, places) decimal places and no exponent; a zero never carries a
+// minus sign (contract quantity 0.2.0, info.description).
 func format(x *big.Rat, places int) string {
 	if places < 0 {
 		places = 0
@@ -179,8 +175,6 @@ func format(x *big.Rat, places int) string {
 	return sign + digits[:len(digits)-places] + "." + digits[len(digits)-places:]
 }
 
-// terminatingPlaces gives the decimal places of x's finite decimal expansion, or false when it does not end
-// (the reduced denominator has a prime factor other than 2 and 5).
 func terminatingPlaces(x *big.Rat) (int, bool) {
 	d := new(big.Int).Set(x.Denom())
 	twos, fives := 0, 0

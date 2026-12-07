@@ -1,14 +1,14 @@
 package main
 
 // The unit table: the convertUnits and unitConstants of Unicode CLDR 48 common/supplemental/units.xml
-// (https://github.com/unicode-org/cldr/blob/release-48/common/supplemental/units.xml), transcribed row by row, then
-// the traditional units of the units data package from their legal definitions (packageUnits). Factors and offsets
-// are CLDR rational expressions (UTS #35 part 6, "Conversion Data"): terms joined by *, and everything after the
-// first / divides (ft3_to_m3/12*12*12 is ft3_to_m3 / 1728).
+// (https://github.com/unicode-org/cldr/blob/release-48/common/supplemental/units.xml), transcribed row by row, then the
+// traditional units of the units data package from their legal definitions (packageUnits). Factors and offsets are CLDR
+// rational expressions (UTS #35 part 6, "Conversion Data"): terms joined by *, and everything after the first / divides
+// (ft3_to_m3/12*12*12 is ft3_to_m3 / 1728).
 
 type cldrConstant struct {
 	name, value string
-	approximate bool // status='approximate' in CLDR
+	approximate bool // status='approximate' in CLDR 48.0
 }
 
 var cldrConstants = []cldrConstant{
@@ -26,8 +26,8 @@ var cldrConstants = []cldrConstant{
 	{"meters_per_AU", "149597870700", false},
 	{"sho_to_m3", "2401/1331*1000", false},
 	{"tsubo_to_m2", "400/121", false},
-	// CLDR 48 gives 4/121, a hundredth of tsubo_to_m2. The shaku is 10/33 m (度量衡法, 明治24年法律第3号:
-	// 1 尺 = 10/33 m; kept by 計量単位令); CLDR's own tsubo_to_m2 = 400/121 is (6 shaku)², which holds only for 10/33.
+	// CLDR 48 gives 4/121, a hundredth of tsubo_to_m2. The shaku is 10/33 m (度量衡法, 明治24年法律第3号: 1 尺 = 10/33 m; kept by
+	// 計量単位令); CLDR's own tsubo_to_m2 = 400/121 is (6 shaku)², which holds only for 10/33.
 	{"shaku_to_m", "10/33", false},
 	{"gravity", "9.80665", false},
 	{"PI", "411557987 / 131002976", true},
@@ -37,7 +37,7 @@ var cldrConstants = []cldrConstant{
 
 type cldrUnit struct {
 	source, base, factor, offset string
-	special                      bool // converted by a scale (special='beaufort'), not a factor
+	special                      bool // special='beaufort' in CLDR 48.0
 }
 
 var cldrUnits = []cldrUnit{
