@@ -230,7 +230,6 @@ func checkPint(results []obj, values []any) error {
 		}
 		want, _ := new(big.Rat).SetString(p.Number)
 		if hasInt(p.Params, "places") || hasInt(p.Params, "significant") {
-			// pint's exact value written at the precision the case asks for.
 			if w := written(want, false, p.Params)["number"]; r["number"] != w {
 				return fmt.Errorf("%q: pint %s, written %s, reference %v", p.Value, p.Number, w, r)
 			}

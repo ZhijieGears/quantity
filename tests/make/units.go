@@ -174,7 +174,7 @@ func expression(text string, constant func(string) (*big.Rat, bool)) (*big.Rat, 
 }
 
 func cldrFile(archive, name string) ([]byte, error) {
-	f, err := os.Open(archive) //nolint:gosec // the archived CLDR sources of this repository, as data/build reads them
+	f, err := os.Open(archive)
 	if err != nil {
 		return nil, err
 	}
